@@ -15,13 +15,23 @@
       "name": "🛞 Manutenção carro",
       "icon": "🏷️",
       "color": "#facc15"
+    },
+    {
+      "name": "Cartão de Crédito",
+      "icon": "🏷️",
+      "color": "#e879f9"
+    },
+    {
+      "name": "Seguro",
+      "icon": "🏷️",
+      "color": "#2dd4bf"
     }
   ],
   "months": {
     "2026-12": {
       "salaries": {
         "Wecsley": 4173.76,
-        "Bruna": 3573.6
+        "Bruna": 3500
       },
       "extraIncomes": [],
       "bills": [
@@ -61,7 +71,7 @@
         {
           "id": "61ff8b2c-8736-4cae-a4a0-7d3dbe491aea",
           "name": "CARTÃO NUBANK",
-          "category": "Outros",
+          "category": "Cartão de Crédito",
           "amount": 2150,
           "dueDate": "2026-12-07",
           "paymentDate": "2026-12-07",
@@ -83,7 +93,7 @@
         {
           "id": "c544b0a6-7ef4-46f7-a3f7-abb403ea4d75",
           "name": "CARTÃO BB",
-          "category": "Outros",
+          "category": "Cartão de Crédito",
           "amount": 1732.78,
           "dueDate": "2026-12-10",
           "paymentDate": "",
@@ -105,7 +115,7 @@
         {
           "id": "ccf031e2-b521-4652-9198-4a5966e4871c",
           "name": "SEGURO CARRO - PARC 3",
-          "category": "Transporte",
+          "category": "Seguro",
           "amount": 113.85,
           "dueDate": "2026-12-28",
           "paymentDate": "",
@@ -123,17 +133,6 @@
           "status": "unpaid",
           "method": "",
           "payer": ""
-        },
-        {
-          "id": "2df38b17-ce52-4e61-897e-c5c6a5028c0d",
-          "name": "ALTMIX (HAVAIANA DAVI E COISAS HEITOR)",
-          "category": "Avulsos",
-          "amount": 190,
-          "dueDate": "2026-12-05",
-          "paymentDate": "2026-12-05",
-          "status": "paid",
-          "method": "Pix",
-          "payer": "Bruna"
         }
       ]
     },
@@ -154,5 +153,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797535454230
+  "updatedAt": 1797535675466
 }
