@@ -129,6 +129,22 @@
       gap: 5px;
     }
 
+    .btn-save-json-pill {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 7px 12px;
+      min-height: 38px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+
     .btn-install {
       background: linear-gradient(135deg, #d4af37, #b88a1e);
       color: #081326;
@@ -218,7 +234,7 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; }
 
-    input[type="text"], input[type="number"], input[type="date"], select {
+    input[type="text"], input[type="number"], input[type="date"], input[type="password"], select {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
@@ -248,6 +264,7 @@
     }
 
     button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.65; cursor: wait; }
 
     .btn-gold {
       background: linear-gradient(135deg, #e5c158 0%, #c99e26 100%);
@@ -500,6 +517,41 @@
     .btn-unpaid-toggle { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
     .btn-del { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
 
+    .save-card {
+      background: linear-gradient(145deg, #10284c 0%, #0b1c36 100%);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-save-main {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      min-height: 50px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    }
+
+    .token-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(7, 18, 36, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
     .toast {
       position: fixed;
       top: 72px;
@@ -547,6 +599,9 @@
         <input type="month" id="monthPicker" class="month-pill" aria-label="Selecionar mês">
         <button type="button" class="btn-icon-pill" id="repeatPrevBtn" title="Repetir mês anterior">
           🔁 Repetir
+        </button>
+        <button type="button" class="btn-save-json-pill" id="saveJsonTopBtn" title="Salvar dados.json automaticamente no GitHub">
+          💾 Salvar JSON
         </button>
         <button type="button" class="btn-install" id="installAppBtn">
           📲 Instalar App
@@ -763,13 +818,40 @@
         </form>
       </section>
     </div>
+
+    <section class="card save-card" id="saveSection">
+      <button type="button" class="btn-save-main" id="saveAllBtn">
+        💾 Salvar JSON
+      </button>
+
+      <div class="token-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label for="ghTokenInput" style="font-size:0.75rem; font-weight:700; color:#cbd5e1;">
+            🔑 Token GitHub (guardado apenas neste navegador, nunca no código público)
+          </label>
+          <button type="button" class="btn-ghost" id="clearTokenBtn" style="min-height:28px; padding:3px 9px; font-size:0.72rem;">
+            Limpar Token
+          </button>
+        </div>
+        <div class="token-row">
+          <input type="password" id="ghTokenInput" placeholder="Cole seu Fine-grained PAT (Contents: Read & Write)" autocomplete="off">
+        </div>
+      </div>
+
+      <div style="font-size:0.74rem; color:var(--muted); text-align:center;" id="lastSavedText">
+        ✅ Alterações ficam salvas neste aparelho e enviam para dados.json no GitHub ao clicar em Salvar JSON.
+      </div>
+    </section>
   </main>
 
   <div id="toast" class="toast">Conta atualizada!</div>
 
-  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797460287541}</script>
+  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"teste-3-2026-12","name":"TESTE 3","category":"Outros","amount":0,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797500000000}</script>
   <script>
     const STORAGE_KEY = "contas_casa_wecsley_bruna_v1";
+    const GH_TOKEN_KEY = "contas_gh_token_v1";
+    const GH_OWNER = "wecsleyms-jpg";
+    const GH_REPO = "CONTAS_WB";
     const GH_DATA_PATH = "dados.json";
 
     const CATEGORIES = [
@@ -810,6 +892,12 @@
     let payerFilter = "all";
     let categoryFilter = "all";
 
+    const lastSavedText = document.getElementById("lastSavedText");
+    const ghTokenInput = document.getElementById("ghTokenInput");
+    const clearTokenBtn = document.getElementById("clearTokenBtn");
+    const saveJsonTopBtn = document.getElementById("saveJsonTopBtn");
+    const saveAllBtn = document.getElementById("saveAllBtn");
+
     const monthPicker = document.getElementById("monthPicker");
     const repeatPrevBtn = document.getElementById("repeatPrevBtn");
     const salaryWecsleyInput = document.getElementById("salaryWecsley");
@@ -847,6 +935,25 @@
     const billMethodInput = document.getElementById("billMethod");
     const billPayerInput = document.getElementById("billPayer");
     const toastEl = document.getElementById("toast");
+
+    try {
+      const savedToken = localStorage.getItem(GH_TOKEN_KEY);
+      if (savedToken) ghTokenInput.value = savedToken;
+    } catch (e) {}
+
+    ghTokenInput.addEventListener("input", () => {
+      try {
+        const val = ghTokenInput.value.trim();
+        if (val) localStorage.setItem(GH_TOKEN_KEY, val);
+        else localStorage.removeItem(GH_TOKEN_KEY);
+      } catch (e) {}
+    });
+
+    clearTokenBtn.addEventListener("click", () => {
+      ghTokenInput.value = "";
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+      showToast("Token removido deste navegador.");
+    });
 
     function getCurrentMonthKey() {
       const now = new Date();
@@ -954,8 +1061,100 @@
       state.updatedAt = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        lastSavedText.textContent = `✅ Alterado às ${nowStr} neste aparelho. Clique em Salvar JSON para enviar ao GitHub.`;
       } catch (e) {}
     }
+
+    function buildDadosJsonString() {
+      return JSON.stringify(state, null, 2) + "\n";
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    async function pushDadosJsonToGitHub(jsonContent, token) {
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_DATA_PATH}`;
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      };
+
+      const getResp = await fetch(apiUrl, { headers, cache: "no-store" });
+      if (!getResp.ok) {
+        const errBody = await getResp.text().catch(() => "");
+        throw new Error(`Falha ao ler dados.json (${getResp.status}): ${errBody}`);
+      }
+      const fileInfo = await getResp.json();
+
+      const putResp = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: `Atualiza dados.json (${new Date().toLocaleString("pt-BR")})`,
+          content: utf8ToBase64(jsonContent),
+          sha: fileInfo.sha
+        })
+      });
+
+      if (!putResp.ok) {
+        const errBody = await putResp.text().catch(() => "");
+        throw new Error(`Falha ao gravar dados.json (${putResp.status}): ${errBody}`);
+      }
+    }
+
+    async function handleSaveJsonToGitHub() {
+      handleSalaryChange();
+      let token = ghTokenInput.value.trim();
+      if (!token) {
+        const typed = window.prompt("Cole seu Fine-grained PAT do GitHub (salvo apenas neste navegador):");
+        if (typed && typed.trim()) {
+          token = typed.trim();
+          ghTokenInput.value = token;
+          try { localStorage.setItem(GH_TOKEN_KEY, token); } catch (e) {}
+        }
+      }
+
+      if (!token) {
+        document.getElementById("saveSection").scrollIntoView({ behavior: "smooth" });
+        ghTokenInput.focus();
+        showToast("Informe o Token do GitHub para salvar o JSON.");
+        return;
+      }
+
+      saveAllBtn.disabled = true;
+      saveJsonTopBtn.disabled = true;
+      const prevMainText = saveAllBtn.textContent;
+      const prevTopText = saveJsonTopBtn.textContent;
+      saveAllBtn.textContent = "⏳ Enviando dados.json para o GitHub...";
+      saveJsonTopBtn.textContent = "⏳ Salvando...";
+
+      try {
+        const jsonContent = buildDadosJsonString();
+        await pushDadosJsonToGitHub(jsonContent, token);
+        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        lastSavedText.textContent = `✅ dados.json enviado ao GitHub às ${nowStr}. O site atualiza em ~1-2 min.`;
+        showToast("✅ JSON salvo no GitHub!");
+      } catch (err) {
+        lastSavedText.textContent = `⚠️ Erro ao enviar ao GitHub: ${err.message}`;
+        showToast("❌ Erro ao salvar JSON no GitHub.");
+      } finally {
+        saveAllBtn.disabled = false;
+        saveJsonTopBtn.disabled = false;
+        saveAllBtn.textContent = prevMainText;
+        saveJsonTopBtn.textContent = prevTopText;
+      }
+    }
+
+    saveAllBtn.addEventListener("click", handleSaveJsonToGitHub);
+    saveJsonTopBtn.addEventListener("click", handleSaveJsonToGitHub);
 
     function ensureMonthData(monthKey) {
       if (!state.months[monthKey]) {
@@ -1005,7 +1204,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
     }
 
     function initCategories() {
