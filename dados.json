@@ -1,9 +1,16 @@
 {
   "selectedMonth": "2026-12",
+  "customCategories": [
+    {
+      "name": "Mineirinho",
+      "icon": "🏷️",
+      "color": "#60a5fa"
+    }
+  ],
   "months": {
     "2026-12": {
       "salaries": {
-        "Wecsley": 0,
+        "Wecsley": 4173.76,
         "Bruna": 0
       },
       "extraIncomes": [],
@@ -22,12 +29,12 @@
         {
           "id": "d3a7cbc0-068a-43b3-ac52-f2abe499711d",
           "name": "GEAP SAÚDE WECSLEY",
-          "category": "Saúde",
-          "amount": 626.65,
+          "category": "Saúde / Lazer",
+          "amount": 613.56,
           "dueDate": "2026-12-10",
-          "paymentDate": "2026-12-14",
+          "paymentDate": "2026-12-16",
           "status": "paid",
-          "method": "Boleto",
+          "method": "Pix",
           "payer": "Bruna"
         },
         {
@@ -108,15 +115,15 @@
           "payer": ""
         },
         {
-          "id": "761dadd0-c964-430a-999f-de7a5abcaf5d",
-          "name": "GOOGLE ONE BRUNA",
-          "category": "Serviços / Assinaturas",
-          "amount": 14.99,
-          "dueDate": "2026-12-05",
-          "paymentDate": "2026-12-05",
-          "status": "paid",
-          "method": "Pix",
-          "payer": "Bruna"
+          "id": "e2d81ded-7f56-4799-ad79-432f7302c5d5",
+          "name": "TESTE 4",
+          "category": "Moradia",
+          "amount": 100,
+          "dueDate": "2026-12-10",
+          "paymentDate": "",
+          "status": "unpaid",
+          "method": "",
+          "payer": ""
         }
       ]
     },
@@ -137,5 +144,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797533367591
+  "updatedAt": 1797534787603
 }
