@@ -5,6 +5,16 @@
       "name": "Mineirinho",
       "icon": "🏷️",
       "color": "#60a5fa"
+    },
+    {
+      "name": "⛽Combustível",
+      "icon": "🏷️",
+      "color": "#4ade80"
+    },
+    {
+      "name": "🛞 Manutenção carro",
+      "icon": "🏷️",
+      "color": "#facc15"
     }
   ],
   "months": {
@@ -133,5 +143,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797534952111
+  "updatedAt": 1797534943867
 }
