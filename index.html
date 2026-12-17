@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
   <meta charset="UTF-8">
+ <!DOCTYPE html>
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -422,7 +425,7 @@
       font-weight: 700;
       padding: 2px 4px;
       border-radius: 5px;
-      line-height: 1.15;
+      line-height: 1.2;
       word-break: break-word;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -437,6 +440,11 @@
       }
     }
 
+    .cal-pill-date {
+      font-weight: 900;
+      color: #facc15;
+    }
+
     .cal-pill.paid { background: rgba(16, 185, 129, 0.28); color: #a7f3d0; border-left: 2.5px solid #10b981; }
     .cal-pill.unpaid { background: rgba(239, 68, 68, 0.28); color: #fecaca; border-left: 2.5px solid #ef4444; }
 
@@ -446,12 +454,114 @@
       margin-top: 8px;
     }
 
+    .cat-analytics-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (min-width: 780px) {
+      .cat-analytics-layout {
+        grid-template-columns: 310px 1fr;
+        gap: 18px;
+      }
+    }
+
+    .donut-card {
+      background: rgba(8, 19, 38, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .donut-center-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .donut-center-val {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #facc15;
+      margin-top: 2px;
+    }
+
+    .donut-legend {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .donut-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .donut-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #e2e8f0;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .donut-legend-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .donut-legend-val {
+      font-weight: 800;
+      color: #facc15;
+      white-space: nowrap;
+    }
+
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (min-width: 680px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 520px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .cat-box { background: rgba(8, 19, 38, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
     .cat-box-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #e2e8f0; gap: 4px; }
-    .cat-box-val { font-size: 0.94rem; font-weight: 800; margin: 4px 0 6px; color: #ffffff; }
+    .cat-box-val { font-size: 0.98rem; font-weight: 900; margin: 4px 0 6px; color: #facc15; }
     .bar-bg { height: 6px; background: #060f1e; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; }
 
@@ -471,11 +581,26 @@
       background: rgba(212, 175, 55, 0.1);
       border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       margin-bottom: 10px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #f8fafc;
+    }
+
+    .summary-metric-total {
+      font-weight: 900;
+      color: #ff4d4f;
+    }
+
+    .summary-metric-paid {
+      font-weight: 900;
+      color: #22c55e;
+    }
+
+    .summary-metric-unpaid {
+      font-weight: 900;
+      color: #c084fc;
     }
 
     .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex-wrap: wrap; align-items: center; }
@@ -523,17 +648,18 @@
     .bill-card.paid { background: var(--paid-bg); border-color: var(--paid-border); border-left-color: var(--paid); }
     .bill-card.unpaid { background: var(--unpaid-bg); border-color: var(--unpaid-border); border-left-color: var(--unpaid); }
 
-    .bill-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .bill-num {
-      font-size: 0.76rem;
+    .bill-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .bill-due-highlight {
+      font-size: 1.05rem;
       font-weight: 900;
-      background: rgba(212, 175, 55, 0.2);
-      color: #f3d060;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 2px 7px;
-      border-radius: 8px;
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      padding: 2px 9px;
+      border-radius: 9px;
+      letter-spacing: 0.01em;
     }
-    .bill-title { font-size: 0.98rem; font-weight: 800; color: #ffffff; }
+    .bill-title { font-size: 1rem; font-weight: 800; color: #ffffff; }
 
     .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .tag-paid { background: rgba(16, 185, 129, 0.25); color: var(--paid-text); }
@@ -541,7 +667,7 @@
     .tag-overdue { background: #dc2626; color: #ffffff; }
     .tag-cat { background: rgba(255, 255, 255, 0.1); color: #e2e8f0; }
 
-    .bill-details { font-size: 0.79rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 4px; }
+    .bill-details { font-size: 0.79rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 5px; }
     .bill-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .bill-price { font-size: 1.08rem; font-weight: 900; color: #ffffff; }
     .bill-btns { display: flex; gap: 6px; }
@@ -734,7 +860,19 @@
             ➕ Criar Categoria
           </button>
         </div>
-        <div class="cat-grid" id="categoriesSummary"></div>
+        <div class="cat-analytics-layout">
+          <div class="donut-card">
+            <div class="donut-wrap">
+              <canvas id="categoryDonutCanvas" width="196" height="196" aria-label="Gráfico de gastos por categoria"></canvas>
+              <div class="donut-center">
+                <span class="donut-center-label">Total Gastos</span>
+                <span class="donut-center-val" id="donutCenterTotal">R$&nbsp;0,00</span>
+              </div>
+            </div>
+            <div class="donut-legend" id="categoryDonutLegend"></div>
+          </div>
+          <div class="cat-grid" id="categoriesSummary"></div>
+        </div>
       </section>
     </div>
 
@@ -765,7 +903,7 @@
 
         <div class="period-summary-bar" id="periodSummaryBar">
           <span id="periodLabelText">📅 Dezembro de 2026</span>
-          <span id="periodTotalsText">Total: R$&nbsp;8.324,79 • Pago: R$&nbsp;4.473,60 • Falta: R$&nbsp;3.851,19</span>
+          <span id="periodTotalsText"></span>
         </div>
 
         <div class="chips-scroll" style="margin-bottom:6px;">
@@ -984,6 +1122,9 @@
     const calendarTitleEl = document.getElementById("calendarTitle");
     const monthCalendarEl = document.getElementById("monthCalendar");
     const categoriesSummaryEl = document.getElementById("categoriesSummary");
+    const categoryDonutCanvas = document.getElementById("categoryDonutCanvas");
+    const categoryDonutLegendEl = document.getElementById("categoryDonutLegend");
+    const donutCenterTotalEl = document.getElementById("donutCenterTotal");
     const categoryFilterGroupEl = document.getElementById("categoryFilterGroup");
     const periodLabelTextEl = document.getElementById("periodLabelText");
     const periodTotalsTextEl = document.getElementById("periodTotalsText");
@@ -1604,7 +1745,68 @@
       render();
     });
 
-    function renderCalendar(monthKey, numberedBills) {
+    function renderCategoryDonut(cats, catTotals, totalBills) {
+      donutCenterTotalEl.textContent = formatBRL(totalBills);
+      if (!categoryDonutCanvas) return;
+
+      const ctx = categoryDonutCanvas.getContext("2d");
+      const size = categoryDonutCanvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = size / 2 - 10;
+      const innerR = outerR * 0.64;
+
+      ctx.clearRect(0, 0, size, size);
+
+      const activeItems = cats
+        .map((c) => ({ ...c, val: catTotals[c.name.toLowerCase()] || 0 }))
+        .filter((item) => item.val > 0)
+        .sort((a, b) => b.val - a.val);
+
+      if (!activeItems.length || totalBills <= 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, (outerR + innerR) / 2, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+        ctx.lineWidth = outerR - innerR;
+        ctx.stroke();
+        categoryDonutLegendEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.75rem; padding:8px;">Sem gastos lançados no mês.</div>`;
+        return;
+      }
+
+      let startAngle = -Math.PI / 2;
+      const gapAngle = activeItems.length > 1 ? 0.025 : 0;
+
+      activeItems.forEach((item) => {
+        const sliceAngle = (item.val / totalBills) * Math.PI * 2;
+        const drawAngle = Math.max(0.001, sliceAngle - gapAngle);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, (outerR + innerR) / 2, startAngle + gapAngle / 2, startAngle + gapAngle / 2 + drawAngle);
+        ctx.strokeStyle = item.color;
+        ctx.lineWidth = outerR - innerR;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        startAngle += sliceAngle;
+      });
+
+      categoryDonutLegendEl.innerHTML = activeItems
+        .map((item) => {
+          const pct = ((item.val / totalBills) * 100).toFixed(0);
+          return `
+            <div class="donut-legend-item">
+              <div class="donut-legend-left">
+                <span style="width:9px; height:9px; border-radius:50%; background:${item.color}; flex-shrink:0;"></span>
+                <span class="donut-legend-name">${item.icon} ${escapeHtml(item.name)} (${pct}%)</span>
+              </div>
+              <span class="donut-legend-val">${formatBRL(item.val)}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderCalendar(monthKey, bills) {
       calendarTitleEl.textContent = `🗓️ Calendário • ${formatMonthTitle(monthKey)}`;
 
       const [yStr, mStr] = monthKey.split("-");
@@ -1615,7 +1817,7 @@
       const todayISO = getTodayISO();
 
       const byDay = {};
-      for (const b of numberedBills) {
+      for (const b of bills) {
         if (b.dueDate && b.dueDate.startsWith(monthKey)) {
           const d = Number(b.dueDate.split("-")[2]);
           if (!byDay[d]) byDay[d] = [];
@@ -1636,8 +1838,8 @@
         const pills = list
           .map(
             (b) => `
-              <div class="cal-pill ${b.status === "paid" ? "paid" : "unpaid"}" title="#${b.seqNumber} ${escapeHtml(b.name)} - ${formatBRL(b.amount)}">
-                #${b.seqNumber} ${escapeHtml(b.name)}
+              <div class="cal-pill ${b.status === "paid" ? "paid" : "unpaid"}" title="${formatDateBR(b.dueDate)} • ${escapeHtml(b.name)} - ${formatBRL(b.amount)}">
+                <span class="cal-pill-date">${formatDateBR(b.dueDate).slice(0, 5)}</span> ${escapeHtml(b.name)}
               </div>
             `
           )
@@ -1702,12 +1904,7 @@
       const catTotals = {};
       cats.forEach((c) => (catTotals[c.name.toLowerCase()] = 0));
 
-      const numberedBills = data.bills.map((b, idx) => ({
-        ...b,
-        seqNumber: idx + 1
-      }));
-
-      for (const b of numberedBills) {
+      for (const b of data.bills) {
         const amt = Number(b.amount) || 0;
         totalBills += amt;
         if (b.status === "paid") paidTotal += amt;
@@ -1749,9 +1946,10 @@
         `;
       }).join("");
 
-      renderCalendar(state.selectedMonth, numberedBills);
+      renderCategoryDonut(cats, catTotals, totalBills);
+      renderCalendar(state.selectedMonth, data.bills);
 
-      const filtered = numberedBills
+      const filtered = data.bills
         .filter((b) => {
           if (statusFilter !== "all" && b.status !== statusFilter) return false;
           if (payerFilter !== "all" && b.payer !== payerFilter) return false;
@@ -1771,14 +1969,11 @@
         else pUnpaid += amt;
       }
 
-      const totalCountAll = numberedBills.length;
-      const shownCount = filtered.length;
-      const countLabel = shownCount === totalCountAll
-        ? `${totalCountAll} conta(s)`
-        : `${shownCount} de ${totalCountAll} conta(s)`;
-
-      periodLabelTextEl.textContent = `📅 ${formatMonthTitle(state.selectedMonth)} • ${countLabel}`;
-      periodTotalsTextEl.textContent = `Total: ${formatBRL(pTotal)} • Pago: ${formatBRL(pPaid)} • Falta: ${formatBRL(pUnpaid)}`;
+      periodLabelTextEl.textContent = `📅 ${formatMonthTitle(state.selectedMonth)}`;
+      periodTotalsTextEl.innerHTML =
+        `<span class="summary-metric-total">TOTAL: ${formatBRL(pTotal)}</span> • ` +
+        `<span class="summary-metric-paid">PAGO: ${formatBRL(pPaid)}</span> • ` +
+        `<span class="summary-metric-unpaid">FALTA: ${formatBRL(pUnpaid)}</span>`;
 
       if (!filtered.length) {
         billsListEl.innerHTML = `<div class="empty-msg">Nenhuma conta encontrada neste filtro.</div>`;
@@ -1794,14 +1989,13 @@
             <div class="bill-card ${paid ? "paid" : "unpaid"}">
               <div>
                 <div class="bill-title-row">
-                  <span class="bill-num">#${b.seqNumber}</span>
+                  <span class="bill-due-highlight">📅 ${formatDateBR(b.dueDate)}</span>
                   <span class="bill-title">${escapeHtml(b.name)}</span>
                   <span class="tag tag-cat">${cat.icon} ${escapeHtml(cat.name)}</span>
                   <span class="tag ${paid ? "tag-paid" : "tag-unpaid"}">${paid ? "Paga" : "Não Paga"}</span>
                   ${overdue ? `<span class="tag tag-overdue">Vencida</span>` : ""}
                 </div>
                 <div class="bill-details">
-                  <span>📅 Venc: <strong>${formatDateBR(b.dueDate)}</strong></span>
                   ${b.paymentDate ? `<span>✅ Pago: <strong>${formatDateBR(b.paymentDate)}</strong></span>` : ""}
                   ${b.method ? `<span>💳 ${escapeHtml(b.method)}</span>` : ""}
                   ${b.payer ? `<span>👤 ${escapeHtml(b.payer)}</span>` : ""}
