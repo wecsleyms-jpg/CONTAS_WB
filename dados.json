@@ -30,6 +30,11 @@
       "name": "🟠Shopee",
       "icon": "🏷️",
       "color": "#f87171"
+    },
+    {
+      "name": "💞Beleza",
+      "icon": "🏷️",
+      "color": "#60a5fa"
     }
   ],
   "months": {
@@ -270,6 +275,116 @@
           "status": "paid",
           "method": "Pix",
           "payer": "Bruna"
+        },
+        {
+          "id": "9fb1d53a-378a-4886-a95f-dcd1dc7ffca4",
+          "name": "GASOLINA",
+          "category": "⛽Combustível",
+          "amount": 109.18,
+          "dueDate": "2026-12-08",
+          "paymentDate": "2026-12-08",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "8dacfcfb-5ae3-4b72-be75-6959157e09e5",
+          "name": "ALUGUEL NOVEMBRO 2026",
+          "category": "Moradia",
+          "amount": 1999.12,
+          "dueDate": "2026-12-08",
+          "paymentDate": "2026-12-08",
+          "status": "paid",
+          "method": "Boleto",
+          "payer": "Bruna"
+        },
+        {
+          "id": "3842c109-20bf-43a5-a5c3-4625851e7d97",
+          "name": "CACAU SHOW",
+          "category": "Avulsos",
+          "amount": 20.96,
+          "dueDate": "2026-12-08",
+          "paymentDate": "2026-12-08",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "17d3aac8-b51a-4db1-80bb-6528a5afff50",
+          "name": "FRUTARIA (LICHIA)",
+          "category": "Alimentação",
+          "amount": 10,
+          "dueDate": "2026-12-08",
+          "paymentDate": "2026-12-08",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "c0826973-9019-428d-9ac5-fffca2a4b246",
+          "name": "CACAU SHOW (CHOCOLATE PROF HEITOR E BOMBOM)",
+          "category": "Avulsos",
+          "amount": 46,
+          "dueDate": "2026-12-09",
+          "paymentDate": "2026-12-09",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "7ce1b593-e2b4-492c-b741-f8d8c2a73c20",
+          "name": "PAO NOBRE",
+          "category": "Alimentação",
+          "amount": 36,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "1665890b-4dbe-435c-a711-b415f2e84af2",
+          "name": "UBER CASA PARA METRO",
+          "category": "Transporte",
+          "amount": 7,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "24650600-f251-4f0c-a272-0f4acfef46b8",
+          "name": "COCA COLA",
+          "category": "Avulsos",
+          "amount": 11,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "d7faae22-4e9e-48a3-a664-b13c131c152a",
+          "name": "LANCHE CMI",
+          "category": "Avulsos",
+          "amount": 17,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "230d3376-7dbf-4bed-ba5c-d134ee8d7daf",
+          "name": "PERFUMARIA",
+          "category": "💞Beleza",
+          "amount": 105.7,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
         }
       ]
     },
@@ -290,5 +405,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797536298733
+  "updatedAt": 1797537402874
 }
