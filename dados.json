@@ -3,7 +3,7 @@
   "months": {
     "2026-12": {
       "salaries": {
-        "Wecsley": 0,
+        "Wecsley": 4173.76,
         "Bruna": 0
       },
       "extraIncomes": [],
@@ -108,15 +108,7 @@
           "payer": ""
         }
       ]
-    },
-    "2027-01": {
-      "salaries": {
-        "Wecsley": 0,
-        "Bruna": 0
-      },
-      "extraIncomes": [],
-      "bills": []
     }
   },
-  "updatedAt": 1797533102710
+  "updatedAt": 1797533401948
 }
