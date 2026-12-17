@@ -20,9 +20,9 @@
       --primary: #d4af37;
       --primary-glow: rgba(212, 175, 55, 0.35);
       --primary-text: #081326;
-      --input-bg: #f8fafc;
-      --input-text: #0f172a;
-      --input-border: #cbd5e1;
+      --input-bg: #fef08a; /* Fundo amarelo suave */
+      --input-text: #0284c7; /* Azul claro / celeste */
+      --input-border: #eab308;
       --paid: #10b981;
       --paid-bg: rgba(16, 185, 129, 0.14);
       --paid-border: rgba(16, 185, 129, 0.45);
@@ -68,7 +68,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 10px 14px;
     }
 
     .header-inner {
@@ -81,55 +81,44 @@
       flex-wrap: wrap;
     }
 
-    .app-brand { display: flex; align-items: center; gap: 11px; }
+    .app-brand { display: flex; align-items: center; gap: 12px; }
 
-    /* Logomarca WB Moderna */
-    .brand-logo-wb {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10264c 0%, #061122 100%);
-      border: 1.5px solid #d4af37;
+    /* Logomarca WB Redonda Melhorada */
+    .brand-logo-wb-round {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #122a54 0%, #061124 100%);
+      border: 2px solid #d4af37;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3), inset 0 0 8px rgba(212, 175, 55, 0.15);
-      overflow: hidden;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45), inset 0 0 8px rgba(212, 175, 55, 0.25);
     }
 
-    .brand-logo-wb::before {
-      content: '';
-      position: absolute;
-      inset: 1px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
-      pointer-events: none;
+    .brand-logo-wb-round .crown {
+      font-size: 8px;
+      line-height: 1;
+      color: #f3d060;
+      margin-bottom: -1px;
+      margin-top: 1px;
     }
 
-    .logo-text {
-      font-family: "Cinzel", "Times New Roman", -apple-system, sans-serif;
+    .brand-logo-wb-round .initials {
+      font-family: "Cinzel", "Times New Roman", serif;
       font-size: 1.25rem;
       font-weight: 900;
       letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #fff2cc 0%, #f3d060 40%, #c99e26 70%, #d4af37 100%);
+      line-height: 1;
+      background: linear-gradient(135deg, #ffffff 0%, #f3d060 40%, #c99e26 70%, #d4af37 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-      position: relative;
-      z-index: 2;
     }
 
-    .logo-crown {
-      position: absolute;
-      top: 2px;
-      font-size: 7px;
-      color: #f3d060;
-      opacity: 0.85;
-      letter-spacing: 0;
-    }
-
-    .app-brand h1 { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
+    .app-brand h1 { font-size: 1.1rem; font-weight: 800; color: #ffffff; letter-spacing: -0.2px; }
     .app-brand span { display: block; font-size: 0.74rem; color: var(--muted); }
 
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -239,15 +228,101 @@
       border-radius: 22px;
       padding: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      position: relative;
     }
 
-    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (min-width: 620px) {
+      .hero-top-grid {
+        grid-template-columns: 1fr auto auto;
+        gap: 20px;
+      }
+    }
+
     .hero-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); }
     .hero-balance { font-size: 1.85rem; font-weight: 900; letter-spacing: -0.03em; margin-top: 2px; color: #ffffff; }
     @media (min-width: 680px) { .hero-balance { font-size: 2.1rem; } }
     .hero-balance.positive { color: #34d399; }
     .hero-balance.negative { color: #f87171; }
     .hero-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
+
+    /* Gráfico Donut Compacto no Topo */
+    .donut-hero-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(8, 19, 38, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 12px;
+      border-radius: 16px;
+    }
+
+    .donut-hero-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-hero-canvas {
+      display: block;
+      width: 64px;
+      height: 64px;
+    }
+
+    .donut-hero-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .donut-hero-pct {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #34d399;
+      line-height: 1;
+    }
+
+    .donut-hero-lbl {
+      font-size: 0.48rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .donut-hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .donut-hero-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .donut-hero-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
 
     .hero-mini-grid {
       display: grid;
@@ -293,6 +368,22 @@
     }
 
     input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+
+    /* Inputs de Salário - Estilo Amarelo + Azul Claro Requisitado */
+    .salary-field-input {
+      background: #fef08a !important; /* Amarelo ouro suave */
+      color: #0284c7 !important; /* Azul claro / celeste */
+      border: 2px solid #eab308 !important;
+      font-size: 1.05rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.2px;
+      text-align: left;
+    }
+
+    .salary-field-input:focus {
+      border-color: #ca8a04 !important;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.35) !important;
+    }
 
     button {
       font-family: inherit;
@@ -838,9 +929,9 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="app-brand">
-        <div class="brand-logo-wb">
-          <span class="logo-crown">👑</span>
-          <span class="logo-text">WB</span>
+        <div class="brand-logo-wb-round">
+          <span class="crown">👑</span>
+          <span class="initials">WB</span>
         </div>
         <div>
           <h1>Contas da Casa</h1>
@@ -866,12 +957,28 @@
   <main class="container">
     <div class="view-section" data-view="home">
       <section class="hero-card">
-        <div class="hero-top">
+        <div class="hero-top-grid">
           <div>
             <div class="hero-label">Saldo Geral do Mês</div>
             <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.324,79</div>
             <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.324,79</div>
           </div>
+
+          <!-- Gráfico Donut Compacto Centralizado no Topo -->
+          <div class="donut-hero-container">
+            <div class="donut-hero-wrap">
+              <canvas id="heroDonutCanvas" class="donut-hero-canvas" width="64" height="64" aria-label="Percentual pago"></canvas>
+              <div class="donut-hero-center">
+                <span class="donut-hero-pct" id="heroDonutPct">0%</span>
+                <span class="donut-hero-lbl">Pago</span>
+              </div>
+            </div>
+            <div class="donut-hero-info">
+              <span class="donut-hero-title">Progresso</span>
+              <span class="donut-hero-sub" id="heroDonutText">R$&nbsp;0,00</span>
+            </div>
+          </div>
+
           <div style="text-align:right;">
             <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.851,19</span>
             <div style="margin-top:4px;">
@@ -907,11 +1014,11 @@
         <div class="salaries-grid">
           <div class="field">
             <label for="salaryWecsley">Salário Wecsley (R$)</label>
-            <input type="number" id="salaryWecsley" inputmode="decimal" step="0.01" min="0" placeholder="0,00">
+            <input type="text" id="salaryWecsley" class="salary-field-input" placeholder="R$&nbsp;0,00" inputmode="decimal">
           </div>
           <div class="field">
             <label for="salaryBruna">Salário Bruna (R$)</label>
-            <input type="number" id="salaryBruna" inputmode="decimal" step="0.01" min="0" placeholder="0,00">
+            <input type="text" id="salaryBruna" class="salary-field-input" placeholder="R$&nbsp;0,00" inputmode="decimal">
           </div>
           <div class="income-total-pill">
             <span>Renda Total</span>
@@ -1216,6 +1323,10 @@
     const addExtraBtn = document.getElementById("addExtraBtn");
     const extraListEl = document.getElementById("extraList");
 
+    const heroDonutCanvas = document.getElementById("heroDonutCanvas");
+    const heroDonutPctEl = document.getElementById("heroDonutPct");
+    const heroDonutTextEl = document.getElementById("heroDonutText");
+
     const calendarTitleEl = document.getElementById("calendarTitle");
     const monthCalendarEl = document.getElementById("monthCalendar");
     const categoriesSummaryEl = document.getElementById("categoriesSummary");
@@ -1487,7 +1598,13 @@
 
     function parseMoneyInput(val) {
       if (val === null || val === undefined || val === "") return 0;
-      const num = parseFloat(String(val).replace(",", "."));
+      let clean = String(val).replace(/[R$\s]/g, "");
+      if (clean.includes(",") && clean.includes(".")) {
+        clean = clean.replace(/\./g, "").replace(",", ".");
+      } else if (clean.includes(",")) {
+        clean = clean.replace(",", ".");
+      }
+      const num = parseFloat(clean);
       return Number.isFinite(num) ? Math.max(0, num) : 0;
     }
 
@@ -1607,6 +1724,39 @@
       chartViewValBtn.classList.remove("active");
       render();
     });
+
+    function formatFieldAsCurrency(inputEl) {
+      let val = inputEl.value.replace(/\D/g, "");
+      if (!val) {
+        inputEl.value = "";
+        return;
+      }
+      let number = parseFloat(val) / 100;
+      inputEl.value = number.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function setupSalaryInputListeners(inputEl) {
+      inputEl.addEventListener("focus", () => {
+        if (!inputEl.value) inputEl.value = "R$ 0,00";
+      });
+      inputEl.addEventListener("input", () => {
+        formatFieldAsCurrency(inputEl);
+        handleSalaryChange();
+      });
+      inputEl.addEventListener("blur", () => {
+        if (parseMoneyInput(inputEl.value) === 0) {
+          inputEl.value = "";
+        }
+      });
+    }
+
+    setupSalaryInputListeners(salaryWecsleyInput);
+    setupSalaryInputListeners(salaryBrunaInput);
 
     document.addEventListener("click", (e) => {
       const createCatTrigger = e.target.closest("[data-create-category]");
@@ -1846,9 +1996,6 @@
       render(true);
     }
 
-    salaryWecsleyInput.addEventListener("input", handleSalaryChange);
-    salaryBrunaInput.addEventListener("input", handleSalaryChange);
-
     monthPicker.addEventListener("change", (e) => {
       if (!e.target.value) return;
       state.selectedMonth = e.target.value;
@@ -1856,6 +2003,43 @@
       saveState();
       render();
     });
+
+    function renderHeroDonut(paidVal, totalBills) {
+      if (!heroDonutCanvas) return;
+      const ctx = heroDonutCanvas.getContext("2d");
+      const size = heroDonutCanvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size / 2 - 4;
+      const thickness = 6;
+
+      ctx.clearRect(0, 0, size, size);
+
+      const pct = totalBills > 0 ? Math.min(1, Math.max(0, paidVal / totalBills)) : 0;
+      const pctDisplay = Math.round(pct * 100);
+
+      heroDonutPctEl.textContent = `${pctDisplay}%`;
+      heroDonutTextEl.textContent = formatBRL(paidVal);
+
+      // Fundo (Não Pago / Restante)
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - thickness / 2, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.3)";
+      ctx.lineWidth = thickness;
+      ctx.stroke();
+
+      // Arco de Pago (Verde)
+      if (pct > 0) {
+        const startAngle = -Math.PI / 2;
+        const endAngle = startAngle + pct * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - thickness / 2, startAngle, endAngle);
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = thickness;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+    }
 
     function renderInteractiveBars(cats, catTotals, totalBills) {
       if (!interactiveBarsContainerEl) return;
@@ -2001,8 +2185,12 @@
       const totalIncome = salW + salB + extW + extB + extC;
 
       if (!skipSalarySync) {
-        if (document.activeElement !== salaryWecsleyInput) salaryWecsleyInput.value = salW || "";
-        if (document.activeElement !== salaryBrunaInput) salaryBrunaInput.value = salB || "";
+        if (document.activeElement !== salaryWecsleyInput) {
+          salaryWecsleyInput.value = salW > 0 ? salW.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "";
+        }
+        if (document.activeElement !== salaryBrunaInput) {
+          salaryBrunaInput.value = salB > 0 ? salB.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "";
+        }
       }
       totalIncomeDisplay.textContent = formatBRL(totalIncome);
 
@@ -2048,6 +2236,7 @@
       document.getElementById("balanceBruna").textContent = formatBRL(salB + extB - billsB);
       document.getElementById("totalBillsTop").textContent = formatBRL(totalBills);
 
+      renderHeroDonut(paidTotal, totalBills);
       renderInteractiveBars(cats, catTotals, totalBills);
 
       categoriesSummaryEl.innerHTML = cats.map((c) => {
