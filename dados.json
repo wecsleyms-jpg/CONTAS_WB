@@ -17,21 +17,26 @@
       "color": "#facc15"
     },
     {
-      "name": "Cartão de Crédito",
+      "name": "🛜 Internet",
       "icon": "🏷️",
       "color": "#e879f9"
     },
     {
-      "name": "Seguro",
+      "name": "📞Telefonia",
       "icon": "🏷️",
       "color": "#2dd4bf"
+    },
+    {
+      "name": "🟠Shopee",
+      "icon": "🏷️",
+      "color": "#f87171"
     }
   ],
   "months": {
     "2026-12": {
       "salaries": {
         "Wecsley": 4173.76,
-        "Bruna": 3500
+        "Bruna": 3573.6
       },
       "extraIncomes": [],
       "bills": [
@@ -71,7 +76,7 @@
         {
           "id": "61ff8b2c-8736-4cae-a4a0-7d3dbe491aea",
           "name": "CARTÃO NUBANK",
-          "category": "Cartão de Crédito",
+          "category": "Outros",
           "amount": 2150,
           "dueDate": "2026-12-07",
           "paymentDate": "2026-12-07",
@@ -93,7 +98,7 @@
         {
           "id": "c544b0a6-7ef4-46f7-a3f7-abb403ea4d75",
           "name": "CARTÃO BB",
-          "category": "Cartão de Crédito",
+          "category": "Outros",
           "amount": 1732.78,
           "dueDate": "2026-12-10",
           "paymentDate": "",
@@ -115,7 +120,7 @@
         {
           "id": "ccf031e2-b521-4652-9198-4a5966e4871c",
           "name": "SEGURO CARRO - PARC 3",
-          "category": "Seguro",
+          "category": "Transporte",
           "amount": 113.85,
           "dueDate": "2026-12-28",
           "paymentDate": "",
@@ -133,6 +138,138 @@
           "status": "unpaid",
           "method": "",
           "payer": ""
+        },
+        {
+          "id": "2df38b17-ce52-4e61-897e-c5c6a5028c0d",
+          "name": "ALTMIX (HAVAIANA DAVI E COISAS HEITOR)",
+          "category": "Avulsos",
+          "amount": 190,
+          "dueDate": "2026-12-05",
+          "paymentDate": "2026-12-05",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "c102580b-def3-446b-8a04-cca1d17b381d",
+          "name": "PAO NOBRE",
+          "category": "Alimentação",
+          "amount": 5.77,
+          "dueDate": "2026-12-05",
+          "paymentDate": "2026-12-05",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "cb6e508c-eb87-4f68-9d71-2fc786fe8ac3",
+          "name": "SUPERBOM",
+          "category": "Alimentação",
+          "amount": 64,
+          "dueDate": "2026-12-05",
+          "paymentDate": "2026-12-05",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "8364032a-f276-4df2-8307-3cf0bf2dda62",
+          "name": "UBER MÃE",
+          "category": "Transporte",
+          "amount": 10.57,
+          "dueDate": "2026-12-06",
+          "paymentDate": "2026-12-06",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "aac9e7ac-2be1-4a0c-b412-e6c138dfcdda",
+          "name": "SUPERBOM",
+          "category": "Alimentação",
+          "amount": 22,
+          "dueDate": "2026-12-06",
+          "paymentDate": "2026-12-06",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "c0b23d37-0980-49b1-9e88-6b33f4d23094",
+          "name": "AÇAÍ TRABALHO",
+          "category": "Avulsos",
+          "amount": 13,
+          "dueDate": "2026-12-07",
+          "paymentDate": "2026-12-07",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "d94f7ec4-d461-4a3c-9fe8-1ef011c1b074",
+          "name": "CLARO INTERNET",
+          "category": "🛜 Internet",
+          "amount": 87.9,
+          "dueDate": "2026-12-07",
+          "paymentDate": "2026-12-07",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "b2a2f007-d358-4cf1-b404-b3d4f47fbb7b",
+          "name": "CLARO BRUNA",
+          "category": "📞Telefonia",
+          "amount": 64,
+          "dueDate": "2026-12-07",
+          "paymentDate": "2026-12-07",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "f523ef3a-5220-464c-8444-82b71daa098f",
+          "name": "CLARO HEITOR",
+          "category": "📞Telefonia",
+          "amount": 32,
+          "dueDate": "2026-12-07",
+          "paymentDate": "2026-12-07",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "876db31b-f59e-423a-a8cf-6768af941f3c",
+          "name": "UBER VIA ESTÁDIO PARA CASA",
+          "category": "Transporte",
+          "amount": 9.91,
+          "dueDate": "2026-12-07",
+          "paymentDate": "2026-12-07",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "011d58cf-8c62-4da7-b413-f5227d16ce82",
+          "name": "SHOPEEPAY",
+          "category": "🟠Shopee",
+          "amount": 36.65,
+          "dueDate": "2026-12-07",
+          "paymentDate": "2026-12-07",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "7da3bd58-44a6-449e-883f-269d5d2754e7",
+          "name": "PAO NOBRE",
+          "category": "Alimentação",
+          "amount": 32,
+          "dueDate": "2026-12-08",
+          "paymentDate": "2026-12-08",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
         }
       ]
     },
@@ -153,5 +290,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797535675466
+  "updatedAt": 1797536298733
 }
