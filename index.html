@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Contas da Casa">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0B1B33">
+  <title>Contas da Casa • Wecsley &amp; Bruna</title>
+  <style>
+    :root {
+      --bg: #071224;
+      --bg-grad: radial-gradient(circle at top right, #163363 0%, #0B1B33 45%, #060f1e 100%);
+      --surface: rgba(18, 38, 71, 0.94);
+      --surface-elevated: #193461;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(56, 97, 163, 0.38);
+      --primary: #d4af37;
+      --primary-glow: rgba(212, 175, 55, 0.35);
+      --primary-text: #081326;
+      --input-bg: #f8fafc;
+      --input-text: #0f172a;
+      --input-border: #cbd5e1;
+      --paid: #10b981;
+      --paid-bg: rgba(16, 185, 129, 0.14);
+      --paid-border: rgba(16, 185, 129, 0.45);
+      --paid-text: #6ee7b7;
+      --unpaid: #ef4444;
+      --unpaid-bg: rgba(239, 68, 68, 0.14);
+      --unpaid-border: rgba(239, 68, 68, 0.45);
+      --unpaid-text: #fca5a5;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 10px 28px rgba(2, 8, 20, 0.55);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      pointer-events: auto !important;
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.4;
+      min-height: 100vh;
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 27, 51, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .app-brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f3d060 0%, #b88a1e 100%);
+      color: #081326;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .app-brand h1 { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
+    .app-brand span { display: block; font-size: 0.74rem; color: var(--muted); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .month-pill {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 38px;
+      color-scheme: dark;
+    }
+
+    .btn-icon-pill {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 38px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-reload-pill {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 38px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-install {
+      background: linear-gradient(135deg, #d4af37, #b88a1e);
+      color: #081326;
+      border: none;
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-height: 38px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 680px) {
+      .card { padding: 18px; }
+      .container { padding: 16px; gap: 16px; }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 0.96rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 7px; }
+
+    .hero-card {
+      background: linear-gradient(145deg, #163363 0%, #0e2244 100%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .hero-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); }
+    .hero-balance { font-size: 1.85rem; font-weight: 900; letter-spacing: -0.03em; margin-top: 2px; color: #ffffff; }
+    @media (min-width: 680px) { .hero-balance { font-size: 2.1rem; } }
+    .hero-balance.positive { color: #34d399; }
+    .hero-balance.negative { color: #f87171; }
+    .hero-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
+
+    .hero-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mini-stat { background: rgba(7, 18, 36, 0.48); border-radius: 12px; padding: 9px 10px; }
+    .mini-stat-label { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .mini-stat-val { font-size: 0.88rem; font-weight: 800; color: #ffffff; margin-top: 2px; }
+    @media (min-width: 680px) { .mini-stat-val { font-size: 0.96rem; } }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--input-text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      pointer-events: auto;
+    }
+
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158 0%, #c99e26 100%);
+      color: var(--primary-text);
+      min-height: 46px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      width: 100%;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .btn-ghost {
+      background: var(--surface-elevated);
+      border-color: var(--border);
+      color: #e2e8f0;
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .salaries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (min-width: 680px) { .salaries-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+    .income-total-pill {
+      grid-column: 1 / -1;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+    @media (min-width: 680px) { .income-total-pill { grid-column: auto; min-height: 44px; align-self: end; } }
+
+    .extra-panel {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .extra-panel.open { display: flex; }
+
+    .extra-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (min-width: 680px) { .extra-form-grid { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; } }
+
+    .extra-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .extra-chip {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .extra-chip button {
+      background: rgba(239, 68, 68, 0.3);
+      color: #fecaca;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+      padding: 0;
+      font-size: 0.7rem;
+    }
+
+    /* CALENDÁRIO SOMENTE VISUALIZAÇÃO */
+    .cal-legend { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; flex-wrap: wrap; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+
+    .cal-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      width: 100%;
+    }
+    @media (min-width: 680px) { .cal-grid { gap: 6px; } }
+
+    .cal-head {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 6px 2px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+    }
+
+    .cal-cell {
+      min-height: 76px;
+      background: rgba(8, 19, 38, 0.72);
+      border: 1px solid rgba(56, 97, 163, 0.3);
+      border-radius: 9px;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: default;
+    }
+    @media (min-width: 680px) { .cal-cell { min-height: 96px; padding: 6px; border-radius: 11px; } }
+
+    .cal-cell.empty { opacity: 0.25; border-style: dashed; }
+    .cal-cell.today { border: 1.5px solid var(--primary); box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.22); }
+
+    .cal-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+    .cal-cell.today .cal-num { color: var(--primary); }
+
+    .cal-day-badge {
+      font-size: 0.6rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0 5px;
+      line-height: 1.35;
+    }
+
+    .cal-pill {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 5px;
+      line-height: 1.15;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (min-width: 680px) {
+      .cal-pill {
+        font-size: 0.72rem;
+        padding: 3px 6px;
+        -webkit-line-clamp: 3;
+      }
+    }
+
+    .cal-pill.paid { background: rgba(16, 185, 129, 0.28); color: #a7f3d0; border-left: 2.5px solid #10b981; }
+    .cal-pill.unpaid { background: rgba(239, 68, 68, 0.28); color: #fecaca; border-left: 2.5px solid #ef4444; }
+
+    .cal-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 680px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .cat-box { background: rgba(8, 19, 38, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    .cat-box-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #e2e8f0; }
+    .cat-box-val { font-size: 0.94rem; font-weight: 800; margin: 4px 0 6px; color: #ffffff; }
+    .bar-bg { height: 6px; background: #060f1e; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .bill-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .col-full { grid-column: 1 / -1; }
+    @media (min-width: 680px) {
+      .bill-form-grid { grid-template-columns: repeat(3, 1fr); }
+      .col-span-2 { grid-column: span 2; }
+    }
+
+    .period-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex-wrap: wrap; }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 33px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .filter-chip.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); font-weight: 800; }
+
+    .bills-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+    .bill-card {
+      border-radius: 15px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-left-width: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 680px) { .bill-card { flex-direction: row; align-items: center; justify-content: space-between; } }
+
+    .bill-card.paid { background: var(--paid-bg); border-color: var(--paid-border); border-left-color: var(--paid); }
+    .bill-card.unpaid { background: var(--unpaid-bg); border-color: var(--unpaid-border); border-left-color: var(--unpaid); }
+
+    .bill-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .bill-title { font-size: 0.98rem; font-weight: 800; color: #ffffff; }
+
+    .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .tag-paid { background: rgba(16, 185, 129, 0.25); color: var(--paid-text); }
+    .tag-unpaid { background: rgba(239, 68, 68, 0.25); color: var(--unpaid-text); }
+    .tag-overdue { background: #dc2626; color: #ffffff; }
+    .tag-cat { background: rgba(255, 255, 255, 0.1); color: #e2e8f0; }
+
+    .bill-details { font-size: 0.79rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 4px; }
+    .bill-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .bill-price { font-size: 1.08rem; font-weight: 900; color: #ffffff; }
+    .bill-btns { display: flex; gap: 6px; }
+
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.78rem; border-radius: 10px; }
+    .btn-paid-toggle { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .btn-unpaid-toggle { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    .btn-del { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+
+    .save-card {
+      background: linear-gradient(145deg, #10284c 0%, #0b1c36 100%);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-save-main {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      min-height: 50px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translate(-50%, -12px);
+      background: #0f2547;
+      border: 1px solid var(--primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      text-align: center;
+      max-width: 92%;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="app-brand">
+        <div class="brand-icon">🏠</div>
+        <div>
+          <h1>Contas da Casa</h1>
+          <span>Wecsley &amp; Bruna</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <input type="month" id="monthPicker" class="month-pill" aria-label="Selecionar mês" style="pointer-events: auto;">
+        <button type="button" class="btn-icon-pill" id="repeatPrevBtn" title="Repetir mês anterior" style="pointer-events: auto;">
+          🔁 Repetir
+        </button>
+        <button type="button" class="btn-reload-pill" id="syncReloadBtn" title="Recarregar página" style="pointer-events: auto;">
+          🔄 Atualizar
+        </button>
+        <button type="button" class="btn-install" id="installAppBtn" style="pointer-events: auto;">
+          📲 Instalar App
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. RESUMO & SALÁRIOS -->
+    <div class="view-section" data-view="home">
+      <section class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-label">Saldo Geral do Mês</div>
+            <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.324,79</div>
+            <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.324,79</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.851,19</span>
+            <div style="margin-top:4px;">
+              <span class="tag tag-paid" id="paidBadgeTop">Pago: R$&nbsp;4.473,60</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-mini-grid">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Wecsley</div>
+            <div class="mini-stat-val" id="balanceWecsley">-R$&nbsp;1.517,85</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Bruna</div>
+            <div class="mini-stat-val" id="balanceBruna">-R$&nbsp;2.763,56</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Total Contas</div>
+            <div class="mini-stat-val" id="totalBillsTop">R$&nbsp;8.324,79</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">💰 Salários &amp; Entradas</span>
+          <button type="button" class="btn-ghost" id="toggleExtraBtn" style="pointer-events: auto;">
+            ➕ Salário / Fundo Adicional
+          </button>
+        </div>
+
+        <div class="salaries-grid">
+          <div class="field">
+            <label for="salaryWecsley">Salário Wecsley (R$)</label>
+            <input type="number" id="salaryWecsley" inputmode="decimal" step="0.01" min="0" placeholder="0,00" style="pointer-events: auto;">
+          </div>
+          <div class="field">
+            <label for="salaryBruna">Salário Bruna (R$)</label>
+            <input type="number" id="salaryBruna" inputmode="decimal" step="0.01" min="0" placeholder="0,00" style="pointer-events: auto;">
+          </div>
+          <div class="income-total-pill">
+            <span>Renda Total</span>
+            <span id="totalIncomeDisplay">R$&nbsp;0,00</span>
+          </div>
+        </div>
+
+        <div class="extra-panel" id="extraPanel">
+          <div class="extra-form-grid">
+            <div class="field">
+              <label for="extraDesc">Descrição</label>
+              <input type="text" id="extraDesc" placeholder="Ex: Comissão, 13º, Bônus..." style="pointer-events: auto;">
+            </div>
+            <div class="field">
+              <label for="extraAmount">Valor (R$)</label>
+              <input type="number" id="extraAmount" inputmode="decimal" step="0.01" min="0.01" placeholder="0,00" style="pointer-events: auto;">
+            </div>
+            <div class="field">
+              <label for="extraPerson">De quem</label>
+              <select id="extraPerson" style="pointer-events: auto;">
+                <option value="Wecsley">Wecsley</option>
+                <option value="Bruna">Bruna</option>
+                <option value="Casal">Casal</option>
+              </select>
+            </div>
+            <button type="button" class="btn-gold" id="addExtraBtn" style="min-height: 44px; pointer-events: auto;">
+              Adicionar
+            </button>
+          </div>
+        </div>
+
+        <div class="extra-chips" id="extraList"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">📊 Gastos por Categoria</span>
+        </div>
+        <div class="cat-grid" id="categoriesSummary">
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>🏡 Moradia</span>
+              <span>25%</span>
+            </div>
+            <div class="cat-box-val">R$&nbsp;2.042,19</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:24.53142962164812%; background:#38bdf8;"></div></div>
+          </div>
+        
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>🛒 Alimentação</span>
+              <span>0%</span>
+            </div>
+            <div class="cat-box-val">R$&nbsp;0,00</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:0%; background:#34d399;"></div></div>
+          </div>
+        
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>🚗 Transporte</span>
+              <span>1%</span>
+            </div>
+            <div class="cat-box-val">R$&nbsp;113,85</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:1.367602065637692%; background:#fbbf24;"></div></div>
+          </div>
+        
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>🩺 Saúde</span>
+              <span>7%</span>
+            </div>
+            <div class="cat-box-val">R$&nbsp;613,56</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:7.370276006962338%; background:#f472b6;"></div></div>
+          </div>
+        
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>🎉 Lazer</span>
+              <span>0%</span>
+            </div>
+            <div class="cat-box-val">R$&nbsp;0,00</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:0%; background:#c084fc;"></div></div>
+          </div>
+        
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>🏦 Empréstimo</span>
+              <span>18%</span>
+            </div>
+            <div class="cat-box-val">R$&nbsp;1.517,85</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:18.232892361248755%; background:#fb923c;"></div></div>
+          </div>
+        
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>📱 Serviços / Assinaturas</span>
+              <span>2%</span>
+            </div>
+            <div class="cat-box-val">R$&nbsp;154,56</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:1.8566234103202608%; background:#22d3ee;"></div></div>
+          </div>
+        
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>📌 Outros</span>
+              <span>47%</span>
+            </div>
+            <div class="cat-box-val">R$&nbsp;3.882,78</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:46.64117653418285%; background:#94a3b8;"></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. CALENDÁRIO (SOMENTE VISUALIZAÇÃO) -->
+    <div class="view-section" data-view="calendar">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title" id="calendarTitle">🗓️ Calendário • Dezembro de 2026</span>
+          <div class="cal-legend">
+            <span><span class="dot" style="background:#10b981;"></span>Paga</span>
+            <span><span class="dot" style="background:#ef4444;"></span>Não Paga</span>
+          </div>
+        </div>
+
+        <div class="cal-wrapper">
+          <div class="cal-grid" id="monthCalendar"><div class="cal-head">Dom</div><div class="cal-head">Seg</div><div class="cal-head">Ter</div><div class="cal-head">Qua</div><div class="cal-head">Qui</div><div class="cal-head">Sex</div><div class="cal-head">Sáb</div><div class="cal-cell empty"></div><div class="cal-cell empty"></div>
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>01</span>
+              <span class="cal-day-badge">1</span>
+            </div>
+            
+              <div class="cal-pill paid" title="EMPRÉSTIMO ITANA (PARC 5) - R$&nbsp;1.517,85">
+                EMPRÉSTIMO ITANA (PARC 5)
+              </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>02</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>03</span>
+              <span class="cal-day-badge">1</span>
+            </div>
+            
+              <div class="cal-pill paid" title="NEOENERGIA - R$&nbsp;192,19">
+                NEOENERGIA
+              </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>04</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>05</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>06</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>07</span>
+              <span class="cal-day-badge">1</span>
+            </div>
+            
+              <div class="cal-pill paid" title="CARTÃO NUBANK - R$&nbsp;2.150,00">
+                CARTÃO NUBANK
+              </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>08</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>09</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>10</span>
+              <span class="cal-day-badge">2</span>
+            </div>
+            
+              <div class="cal-pill paid" title="GEAP SAÚDE WECSLEY - R$&nbsp;613,56">
+                GEAP SAÚDE WECSLEY
+              </div>
+            
+              <div class="cal-pill unpaid" title="CARTÃO BB - R$&nbsp;1.732,78">
+                CARTÃO BB
+              </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>11</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>12</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>13</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>14</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>15</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell today">
+            <div class="cal-num">
+              <span>16</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>17</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>18</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>19</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>20</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>21</span>
+              <span class="cal-day-badge">1</span>
+            </div>
+            
+              <div class="cal-pill unpaid" title="CONTA CEL WECSLEY - R$&nbsp;104,57">
+                CONTA CEL WECSLEY
+              </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>22</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>23</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>24</span>
+              <span class="cal-day-badge">1</span>
+            </div>
+            
+              <div class="cal-pill unpaid" title="GOOGLE ONE WECSLEY - R$&nbsp;49,99">
+                GOOGLE ONE WECSLEY
+              </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>25</span>
+              <span class="cal-day-badge">1</span>
+            </div>
+            
+              <div class="cal-pill unpaid" title="ALUGUEL APTO - R$&nbsp;1.850,00">
+                ALUGUEL APTO
+              </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>26</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>27</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>28</span>
+              <span class="cal-day-badge">1</span>
+            </div>
+            
+              <div class="cal-pill unpaid" title="SEGURO CARRO - PARC 3 - R$&nbsp;113,85">
+                SEGURO CARRO - PARC 3
+              </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>29</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>30</span>
+              
+            </div>
+            
+          </div>
+        
+          <div class="cal-cell ">
+            <div class="cal-num">
+              <span>31</span>
+              
+            </div>
+            
+          </div>
+        <div class="cal-cell empty"></div><div class="cal-cell empty"></div></div>
+        </div>
+        <div class="cal-hint">
+          <span>ℹ️ Calendário em modo somente visualização. Use os filtros na lista de <strong>Contas</strong> abaixo para filtrar ou alterar.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. LISTA DE CONTAS -->
+    <div class="view-section" data-view="bills" id="billsSection">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">📋 Contas</span>
+        </div>
+
+        <div class="period-summary-bar" id="periodSummaryBar">
+          <span id="periodLabelText">📅 Dezembro de 2026</span>
+          <span id="periodTotalsText">Total: R$&nbsp;8.324,79 • Pago: R$&nbsp;4.473,60 • Falta: R$&nbsp;3.851,19</span>
+        </div>
+
+        <!-- FILTROS DE STATUS E PAGADOR -->
+        <div class="chips-scroll" style="margin-bottom:6px;">
+          <button type="button" class="filter-chip active" data-status-filter="all" style="pointer-events: auto;">Todas</button>
+          <button type="button" class="filter-chip" data-status-filter="unpaid" style="pointer-events: auto;">🔴 Não Pagas</button>
+          <button type="button" class="filter-chip" data-status-filter="paid" style="pointer-events: auto;">🟢 Pagas</button>
+          <button type="button" class="filter-chip active" data-payer-filter="all" style="pointer-events: auto;">Todos</button>
+          <button type="button" class="filter-chip" data-payer-filter="Wecsley" style="pointer-events: auto;">Wecsley</button>
+          <button type="button" class="filter-chip" data-payer-filter="Bruna" style="pointer-events: auto;">Bruna</button>
+        </div>
+
+        <!-- FILTROS DE CATEGORIA -->
+        <div class="chips-scroll" id="categoryFilterGroup"><button type="button" class="filter-chip active" data-cat-filter="all" style="pointer-events: auto;">Todas Categorias</button><button type="button" class="filter-chip" data-cat-filter="Moradia" style="pointer-events: auto;">🏡 Moradia</button><button type="button" class="filter-chip" data-cat-filter="Alimentação" style="pointer-events: auto;">🛒 Alimentação</button><button type="button" class="filter-chip" data-cat-filter="Transporte" style="pointer-events: auto;">🚗 Transporte</button><button type="button" class="filter-chip" data-cat-filter="Saúde" style="pointer-events: auto;">🩺 Saúde</button><button type="button" class="filter-chip" data-cat-filter="Lazer" style="pointer-events: auto;">🎉 Lazer</button><button type="button" class="filter-chip" data-cat-filter="Empréstimo" style="pointer-events: auto;">🏦 Empréstimo</button><button type="button" class="filter-chip" data-cat-filter="Serviços / Assinaturas" style="pointer-events: auto;">📱 Serviços / Assinaturas</button><button type="button" class="filter-chip" data-cat-filter="Outros" style="pointer-events: auto;">📌 Outros</button></div>
+
+        <!-- LISTA DE CONTAS -->
+        <div class="bills-stack" id="billsList">
+            <div class="bill-card unpaid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">CARTÃO BB</span>
+                  <span class="tag tag-cat">📌 Outros</span>
+                  <span class="tag tag-unpaid">Não Paga</span>
+                  <span class="tag tag-overdue">Vencida</span>
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>10/12/2026</strong></span>
+                  
+                  
+                  
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;1.732,78</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75" style="pointer-events: auto;">
+                    Pagar
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card unpaid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">CONTA CEL WECSLEY</span>
+                  <span class="tag tag-cat">📱 Serviços / Assinaturas</span>
+                  <span class="tag tag-unpaid">Não Paga</span>
+                  
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>21/12/2026</strong></span>
+                  
+                  
+                  
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;104,57</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d" style="pointer-events: auto;">
+                    Pagar
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card unpaid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">GOOGLE ONE WECSLEY</span>
+                  <span class="tag tag-cat">📱 Serviços / Assinaturas</span>
+                  <span class="tag tag-unpaid">Não Paga</span>
+                  
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>24/12/2026</strong></span>
+                  
+                  
+                  
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;49,99</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b" style="pointer-events: auto;">
+                    Pagar
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card unpaid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">ALUGUEL APTO</span>
+                  <span class="tag tag-cat">🏡 Moradia</span>
+                  <span class="tag tag-unpaid">Não Paga</span>
+                  
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>25/12/2026</strong></span>
+                  
+                  
+                  
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;1.850,00</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="114b6bbe-2e66-4e4e-baec-976757e02aec" style="pointer-events: auto;">
+                    Pagar
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="114b6bbe-2e66-4e4e-baec-976757e02aec" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="114b6bbe-2e66-4e4e-baec-976757e02aec" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card unpaid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">SEGURO CARRO - PARC 3</span>
+                  <span class="tag tag-cat">🚗 Transporte</span>
+                  <span class="tag tag-unpaid">Não Paga</span>
+                  
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>28/12/2026</strong></span>
+                  
+                  
+                  
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;113,85</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="ccf031e2-b521-4652-9198-4a5966e4871c" style="pointer-events: auto;">
+                    Pagar
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="ccf031e2-b521-4652-9198-4a5966e4871c" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="ccf031e2-b521-4652-9198-4a5966e4871c" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card paid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">EMPRÉSTIMO ITANA (PARC 5)</span>
+                  <span class="tag tag-cat">🏦 Empréstimo</span>
+                  <span class="tag tag-paid">Paga</span>
+                  
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>01/12/2026</strong></span>
+                  <span>✅ Pago: <strong>16/12/2026</strong></span>
+                  <span>💳 Pix</span>
+                  <span>👤 Wecsley</span>
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;1.517,85</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="91632f07-3c8d-4985-bbb8-d095fb79c880" style="pointer-events: auto;">
+                    Reabrir
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="91632f07-3c8d-4985-bbb8-d095fb79c880" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="91632f07-3c8d-4985-bbb8-d095fb79c880" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card paid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">NEOENERGIA</span>
+                  <span class="tag tag-cat">🏡 Moradia</span>
+                  <span class="tag tag-paid">Paga</span>
+                  
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>03/12/2026</strong></span>
+                  <span>✅ Pago: <strong>16/12/2026</strong></span>
+                  
+                  
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;192,19</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="12f46850-0210-4a19-beef-5039da9b6e68" style="pointer-events: auto;">
+                    Reabrir
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="12f46850-0210-4a19-beef-5039da9b6e68" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="12f46850-0210-4a19-beef-5039da9b6e68" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card paid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">CARTÃO NUBANK</span>
+                  <span class="tag tag-cat">📌 Outros</span>
+                  <span class="tag tag-paid">Paga</span>
+                  
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>07/12/2026</strong></span>
+                  <span>✅ Pago: <strong>07/12/2026</strong></span>
+                  <span>💳 Pix</span>
+                  <span>👤 Bruna</span>
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;2.150,00</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea" style="pointer-events: auto;">
+                    Reabrir
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card paid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">GEAP SAÚDE WECSLEY</span>
+                  <span class="tag tag-cat">🩺 Saúde</span>
+                  <span class="tag tag-paid">Paga</span>
+                  
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>10/12/2026</strong></span>
+                  <span>✅ Pago: <strong>16/12/2026</strong></span>
+                  <span>💳 Pix</span>
+                  <span>👤 Bruna</span>
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;613,56</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d" style="pointer-events: auto;">
+                    Reabrir
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d" style="pointer-events: auto;">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d" style="pointer-events: auto;">🗑️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+      </section>
+    </div>
+
+    <!-- 4. NOVA CONTA / EDITAR CONTA -->
+    <div class="view-section" data-view="add" id="formView">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title" id="formTitle">➕ Nova Conta</span>
+          <button type="button" class="btn-ghost" id="cancelEditBtn" style="display: none; pointer-events: auto;">
+            Cancelar
+          </button>
+        </div>
+
+        <form id="billForm" class="bill-form-grid">
+          <input type="hidden" id="editId" style="pointer-events: auto;" value="">
+
+          <div class="field col-full col-span-2">
+            <label for="billName">Nome da conta</label>
+            <input type="text" id="billName" required="" placeholder="Ex: Energia, Internet, Condomínio..." style="pointer-events: auto;">
+          </div>
+
+          <div class="field">
+            <label for="billCategory">Categoria</label>
+            <select id="billCategory" style="pointer-events: auto;"><option value="Moradia">🏡 Moradia</option><option value="Alimentação">🛒 Alimentação</option><option value="Transporte">🚗 Transporte</option><option value="Saúde">🩺 Saúde</option><option value="Lazer">🎉 Lazer</option><option value="Empréstimo">🏦 Empréstimo</option><option value="Serviços / Assinaturas">📱 Serviços / Assinaturas</option><option value="Outros">📌 Outros</option></select>
+          </div>
+
+          <div class="field">
+            <label for="billAmount">Valor (R$)</label>
+            <input type="number" id="billAmount" inputmode="decimal" step="0.01" min="0.01" required="" placeholder="0,00" style="pointer-events: auto;">
+          </div>
+
+          <div class="field">
+            <label for="billDueDate">Data de vencimento</label>
+            <input type="date" id="billDueDate" required="" style="pointer-events: auto;">
+          </div>
+
+          <div class="field">
+            <label for="billPaymentDate">Data de pagamento</label>
+            <input type="date" id="billPaymentDate" style="pointer-events: auto;">
+          </div>
+
+          <div class="field">
+            <label for="billStatus">Status</label>
+            <select id="billStatus" style="pointer-events: auto;">
+              <option value="unpaid">Não Paga</option>
+              <option value="paid">Paga</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="billMethod">Como foi paga</label>
+            <select id="billMethod" style="pointer-events: auto;">
+              <option value=""></option>
+              <option value="Pix">Pix</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Boleto">Boleto</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="billPayer">Paga por quem</label>
+            <select id="billPayer" style="pointer-events: auto;">
+              <option value=""></option>
+              <option value="Wecsley">Wecsley</option>
+              <option value="Bruna">Bruna</option>
+            </select>
+          </div>
+
+          <div class="col-full" style="margin-top:4px;">
+            <button type="submit" class="btn-gold" id="submitBillBtn" style="pointer-events: auto;">Salvar Conta</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- 5. SALVAMENTO SEGURO NO INDEX.HTML -->
+    <section class="card save-card">
+      <button type="button" class="btn-save-main" id="saveAllBtn" style="pointer-events: auto;">
+        💾 Salvar Dados no Aparelho / Baixar index.html
+      </button>
+
+      <div style="font-size:0.74rem; color:var(--muted); text-align:center;" id="lastSavedText">✅ Salvo neste aparelho às 19:31. Clique acima para atualizar o arquivo index.html.</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Conta atualizada!</div>
+
+  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797460287541}</script>
+  <script>
+    const STORAGE_KEY = "contas_casa_wecsley_bruna_v1";
+
+    const CATEGORIES = [
+      { name: "Moradia", icon: "🏡", color: "#38bdf8" },
+      { name: "Alimentação", icon: "🛒", color: "#34d399" },
+      { name: "Transporte", icon: "🚗", color: "#fbbf24" },
+      { name: "Saúde", icon: "🩺", color: "#f472b6" },
+      { name: "Lazer", icon: "🎉", color: "#c084fc" },
+      { name: "Empréstimo", icon: "🏦", color: "#fb923c" },
+      { name: "Serviços / Assinaturas", icon: "📱", color: "#22d3ee" },
+      { name: "Outros", icon: "📌", color: "#94a3b8" }
+    ];
+
+    function normalizeCategoryName(cat) {
+      if (!cat) return "Outros";
+      if (cat === "Saúde / Lazer") return "Saúde";
+      return cat;
+    }
+
+    let deferredPrompt = null;
+    const installAppBtn = document.getElementById("installAppBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installAppBtn.style.display = "inline-flex";
+    });
+    installAppBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installAppBtn.style.display = "none";
+      }
+    });
+
+    const state = loadLocalState();
+    let statusFilter = "all";
+    let payerFilter = "all";
+    let categoryFilter = "all";
+    let indexFileHandle = null;
+
+    const lastSavedText = document.getElementById("lastSavedText");
+
+    const monthPicker = document.getElementById("monthPicker");
+    const repeatPrevBtn = document.getElementById("repeatPrevBtn");
+    const syncReloadBtn = document.getElementById("syncReloadBtn");
+    const salaryWecsleyInput = document.getElementById("salaryWecsley");
+    const salaryBrunaInput = document.getElementById("salaryBruna");
+    const totalIncomeDisplay = document.getElementById("totalIncomeDisplay");
+
+    const toggleExtraBtn = document.getElementById("toggleExtraBtn");
+    const extraPanel = document.getElementById("extraPanel");
+    const extraDescInput = document.getElementById("extraDesc");
+    const extraAmountInput = document.getElementById("extraAmount");
+    const extraPersonInput = document.getElementById("extraPerson");
+    const addExtraBtn = document.getElementById("addExtraBtn");
+    const extraListEl = document.getElementById("extraList");
+
+    const calendarTitleEl = document.getElementById("calendarTitle");
+    const monthCalendarEl = document.getElementById("monthCalendar");
+    const categoriesSummaryEl = document.getElementById("categoriesSummary");
+    const categoryFilterGroupEl = document.getElementById("categoryFilterGroup");
+    const periodLabelTextEl = document.getElementById("periodLabelText");
+    const periodTotalsTextEl = document.getElementById("periodTotalsText");
+    const billsListEl = document.getElementById("billsList");
+
+    const billForm = document.getElementById("billForm");
+    const editIdInput = document.getElementById("editId");
+    const formTitle = document.getElementById("formTitle");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const submitBillBtn = document.getElementById("submitBillBtn");
+
+    const billNameInput = document.getElementById("billName");
+    const billCategoryInput = document.getElementById("billCategory");
+    const billAmountInput = document.getElementById("billAmount");
+    const billDueDateInput = document.getElementById("billDueDate");
+    const billPaymentDateInput = document.getElementById("billPaymentDate");
+    const billStatusInput = document.getElementById("billStatus");
+    const billMethodInput = document.getElementById("billMethod");
+    const billPayerInput = document.getElementById("billPayer");
+    const saveAllBtn = document.getElementById("saveAllBtn");
+    const toastEl = document.getElementById("toast");
+
+    function getCurrentMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function defaultDueDateForMonth(monthKey) {
+      return `${monthKey}-10`;
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj || {}));
+    }
+
+    function readEmbeddedState() {
+      try {
+        const el = document.getElementById("app-data-store");
+        if (!el || !el.textContent) return null;
+        const parsed = JSON.parse(el.textContent.trim());
+        if (parsed && typeof parsed === "object") {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function mergeStates(localData, embeddedData) {
+      if (!localData && !embeddedData) {
+        return { selectedMonth: getCurrentMonthKey(), months: {}, updatedAt: 0 };
+      }
+      if (!localData) {
+        return {
+          selectedMonth: embeddedData.selectedMonth || getCurrentMonthKey(),
+          months: deepClone(embeddedData.months || {}),
+          updatedAt: Number(embeddedData.updatedAt) || 0
+        };
+      }
+      if (!embeddedData) {
+        return {
+          selectedMonth: localData.selectedMonth || getCurrentMonthKey(),
+          months: deepClone(localData.months || {}),
+          updatedAt: Number(localData.updatedAt) || 0
+        };
+      }
+
+      const localTime = Number(localData.updatedAt) || 0;
+      const embeddedTime = Number(embeddedData.updatedAt) || 0;
+
+      const primary = embeddedTime >= localTime ? embeddedData : localData;
+      const secondary = embeddedTime >= localTime ? localData : embeddedData;
+
+      const mergedMonths = deepClone(secondary.months || {});
+      for (const [mKey, mVal] of Object.entries(primary.months || {})) {
+        mergedMonths[mKey] = deepClone(mVal);
+      }
+
+      return {
+        selectedMonth: primary.selectedMonth || secondary.selectedMonth || getCurrentMonthKey(),
+        months: mergedMonths,
+        updatedAt: Math.max(localTime, embeddedTime)
+      };
+    }
+
+    function loadLocalState() {
+      let localData = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) localData = JSON.parse(raw);
+      } catch (e) {}
+
+      const embedded = readEmbeddedState();
+      const merged = mergeStates(localData, embedded);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      } catch (e) {}
+
+      return merged;
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        lastSavedText.textContent = `✅ Salvo neste aparelho às ${nowStr}. Clique acima para atualizar o arquivo index.html.`;
+      } catch (e) {}
+    }
+
+    // Atualiza APENAS o JSON dentro da tag <script id="app-data-store" type="application/json">
+    // Nunca altera ou duplica scripts JavaScript executáveis (evita que o arquivo pare de funcionar ao reabrir!)
+    function buildHtmlWithEmbeddedState() {
+      const storeEl = document.getElementById("app-data-store");
+      if (storeEl) {
+        storeEl.textContent = JSON.stringify(state);
+      }
+      return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    }
+
+    function ensureMonthData(monthKey) {
+      if (!state.months[monthKey]) {
+        state.months[monthKey] = { salaries: { Wecsley: 0, Bruna: 0 }, extraIncomes: [], bills: [] };
+      }
+      if (!state.months[monthKey].salaries) state.months[monthKey].salaries = { Wecsley: 0, Bruna: 0 };
+      if (!Array.isArray(state.months[monthKey].extraIncomes)) state.months[monthKey].extraIncomes = [];
+      if (!Array.isArray(state.months[monthKey].bills)) state.months[monthKey].bills = [];
+      return state.months[monthKey];
+    }
+
+    function parseMoneyInput(val) {
+      if (val === null || val === undefined || val === "") return 0;
+      const num = parseFloat(String(val).replace(",", "."));
+      return Number.isFinite(num) ? Math.max(0, num) : 0;
+    }
+
+    function formatBRL(v) {
+      return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return "-";
+      const p = iso.split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+    }
+
+    function formatMonthTitle(monthKey) {
+      const [y, m] = monthKey.split("-");
+      const months = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+      return `${months[Number(m) - 1] || m} de ${y}`;
+    }
+
+    function isOverdue(bill) {
+      return bill.status !== "paid" && bill.dueDate && bill.dueDate < getTodayISO();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function unlockAllControls() {
+      try {
+        document.querySelectorAll("input, select, button, textarea").forEach((el) => {
+          el.disabled = false;
+          if ("readOnly" in el) el.readOnly = false;
+          el.style.pointerEvents = "auto";
+        });
+      } catch (e) {}
+    }
+
+    function initCategories() {
+      billCategoryInput.innerHTML = CATEGORIES.map(
+        (c) => `<option value="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</option>`
+      ).join("");
+
+      categoryFilterGroupEl.innerHTML = [
+        `<button type="button" class="filter-chip active" data-cat-filter="all">Todas Categorias</button>`,
+        ...CATEGORIES.map(
+          (c) => `<button type="button" class="filter-chip" data-cat-filter="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</button>`
+        )
+      ].join("");
+    }
+
+    function getCategoryMeta(name) {
+      const norm = normalizeCategoryName(name);
+      return CATEGORIES.find((c) => c.name === norm) || CATEGORIES[CATEGORIES.length - 1];
+    }
+
+    syncReloadBtn.addEventListener("click", () => {
+      window.location.reload();
+    });
+
+    window.addEventListener("focus", unlockAllControls);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) unlockAllControls();
+    });
+
+    // DELEGAÇÃO DE EVENTOS PARA FILTROS E AÇÕES NAS LISTAS
+    categoryFilterGroupEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat-filter]");
+      if (!btn) return;
+      categoryFilterGroupEl.querySelectorAll("[data-cat-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      categoryFilter = btn.dataset.catFilter;
+      render();
+    });
+
+    document.addEventListener("click", (e) => {
+      const statusBtn = e.target.closest("[data-status-filter]");
+      if (statusBtn) {
+        document.querySelectorAll("[data-status-filter]").forEach((b) => b.classList.remove("active"));
+        statusBtn.classList.add("active");
+        statusFilter = statusBtn.dataset.statusFilter;
+        render();
+        return;
+      }
+
+      const payerBtn = e.target.closest("[data-payer-filter]");
+      if (payerBtn) {
+        document.querySelectorAll("[data-payer-filter]").forEach((b) => b.classList.remove("active"));
+        payerBtn.classList.add("active");
+        payerFilter = payerBtn.dataset.payerFilter;
+        render();
+        return;
+      }
+
+      const delExtraBtn = e.target.closest("[data-del-extra]");
+      if (delExtraBtn) {
+        const id = delExtraBtn.dataset.delExtra;
+        const data = ensureMonthData(state.selectedMonth);
+        data.extraIncomes = data.extraIncomes.filter((x) => x.id !== id);
+        saveState();
+        render();
+        return;
+      }
+
+      const toggleBillBtn = e.target.closest("[data-toggle-bill]");
+      if (toggleBillBtn) {
+        const id = toggleBillBtn.dataset.toggleBill;
+        const data = ensureMonthData(state.selectedMonth);
+        const b = data.bills.find((x) => x.id === id);
+        if (!b) return;
+        if (b.status === "paid") {
+          b.status = "unpaid";
+          b.paymentDate = "";
+        } else {
+          b.status = "paid";
+          if (!b.paymentDate) b.paymentDate = getTodayISO();
+        }
+        saveState();
+        render();
+        showToast(b.status === "paid" ? `"${b.name}" paga!` : `"${b.name}" marcada como não paga.`);
+        return;
+      }
+
+      const editBillBtn = e.target.closest("[data-edit-bill]");
+      if (editBillBtn) {
+        const id = editBillBtn.dataset.editBill;
+        const data = ensureMonthData(state.selectedMonth);
+        const b = data.bills.find((x) => x.id === id);
+        if (!b) return;
+
+        editIdInput.value = b.id;
+        formTitle.textContent = "✏️ Editar Conta";
+        submitBillBtn.textContent = "Atualizar Conta";
+        cancelEditBtn.style.display = "inline-flex";
+
+        billNameInput.value = b.name;
+        billCategoryInput.value = normalizeCategoryName(b.category);
+        billAmountInput.value = b.amount;
+        billDueDateInput.value = b.dueDate || "";
+        billPaymentDateInput.value = b.paymentDate || "";
+        billStatusInput.value = b.status || "unpaid";
+        billMethodInput.value = b.method || "";
+        billPayerInput.value = b.payer || "";
+
+        document.getElementById("formView").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const delBillBtn = e.target.closest("[data-del-bill]");
+      if (delBillBtn) {
+        const id = delBillBtn.dataset.delBill;
+        const data = ensureMonthData(state.selectedMonth);
+        const b = data.bills.find((x) => x.id === id);
+        if (!b || !confirm(`Excluir "${b.name}"?`)) return;
+        data.bills = data.bills.filter((x) => x.id !== id);
+        saveState();
+        render();
+        showToast("Conta excluída.");
+      }
+    });
+
+    repeatPrevBtn.addEventListener("click", () => {
+      const [yStr, mStr] = state.selectedMonth.split("-");
+      let y = Number(yStr);
+      let m = Number(mStr) - 1;
+      if (m < 1) { m = 12; y -= 1; }
+      const prevKey = `${y}-${String(m).padStart(2, "0")}`;
+      const prevData = state.months[prevKey];
+
+      if (!prevData || (!prevData.bills.length && !prevData.salaries)) {
+        showToast(`Sem dados em ${prevKey} para repetir.`);
+        return;
+      }
+
+      const curr = ensureMonthData(state.selectedMonth);
+      if (curr.bills.length > 0 && !confirm(`Já há contas em ${state.selectedMonth}. Adicionar as de ${prevKey}?`)) {
+        return;
+      }
+
+      if (prevData.salaries) {
+        curr.salaries.Wecsley = Number(prevData.salaries.Wecsley) || 0;
+        curr.salaries.Bruna = Number(prevData.salaries.Bruna) || 0;
+      }
+
+      const [ty, tm] = state.selectedMonth.split("-").map(Number);
+      const lastDay = new Date(ty, tm, 0).getDate();
+
+      const cloned = (prevData.bills || []).map((b) => {
+        const day = b.dueDate ? Math.min(Number(b.dueDate.split("-")[2]) || 10, lastDay) : 10;
+        return {
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+          name: b.name,
+          category: normalizeCategoryName(b.category),
+          amount: Number(b.amount) || 0,
+          dueDate: `${state.selectedMonth}-${String(day).padStart(2, "0")}`,
+          paymentDate: "",
+          status: "unpaid",
+          method: "",
+          payer: ""
+        };
+      });
+
+      curr.bills.push(...cloned);
+      saveState();
+      render();
+      showToast(`${cloned.length} conta(s) copiada(s) de ${prevKey}!`);
+    });
+
+    toggleExtraBtn.addEventListener("click", () => {
+      extraPanel.classList.toggle("open");
+      if (extraPanel.classList.contains("open")) extraDescInput.focus();
+    });
+
+    addExtraBtn.addEventListener("click", () => {
+      const desc = extraDescInput.value.trim() || "Renda Adicional";
+      const amount = parseMoneyInput(extraAmountInput.value);
+      const person = extraPersonInput.value || "Casal";
+      if (!(amount > 0)) {
+        showToast("Digite um valor válido.");
+        return;
+      }
+      const data = ensureMonthData(state.selectedMonth);
+      data.extraIncomes.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        desc,
+        amount,
+        person
+      });
+      extraDescInput.value = "";
+      extraAmountInput.value = "";
+      saveState();
+      render();
+      showToast(`"${desc}" adicionado!`);
+    });
+
+    function resetForm() {
+      editIdInput.value = "";
+      formTitle.textContent = "➕ Nova Conta";
+      submitBillBtn.textContent = "Salvar Conta";
+      cancelEditBtn.style.display = "none";
+      billForm.reset();
+      billCategoryInput.value = CATEGORIES[0].name;
+      billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
+      billPaymentDateInput.value = "";
+      billStatusInput.value = "unpaid";
+      billMethodInput.value = "";
+      billPayerInput.value = "";
+    }
+
+    billStatusInput.addEventListener("change", () => {
+      if (billStatusInput.value === "paid" && !billPaymentDateInput.value) {
+        billPaymentDateInput.value = getTodayISO();
+      } else if (billStatusInput.value === "unpaid") {
+        billPaymentDateInput.value = "";
+      }
+    });
+
+    billForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = billNameInput.value.trim();
+      const category = normalizeCategoryName(billCategoryInput.value);
+      const amount = parseMoneyInput(billAmountInput.value);
+      const dueDate = billDueDateInput.value;
+      const paymentDate = billPaymentDateInput.value || "";
+      const status = billStatusInput.value;
+      const method = billMethodInput.value || "";
+      const payer = billPayerInput.value || "";
+
+      if (!name || !(amount > 0) || !dueDate) return;
+
+      const data = ensureMonthData(state.selectedMonth);
+      const existingId = editIdInput.value;
+
+      if (existingId) {
+        const target = data.bills.find((b) => b.id === existingId);
+        if (target) {
+          Object.assign(target, { name, category, amount, dueDate, paymentDate, status, method, payer });
+          showToast("Conta atualizada!");
+        }
+      } else {
+        data.bills.push({
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+          name, category, amount, dueDate, paymentDate, status, method, payer
+        });
+        showToast("Conta salva!");
+      }
+
+      saveState();
+      resetForm();
+      render();
+      document.getElementById("billsSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    function handleSalaryChange() {
+      const data = ensureMonthData(state.selectedMonth);
+      data.salaries.Wecsley = parseMoneyInput(salaryWecsleyInput.value);
+      data.salaries.Bruna = parseMoneyInput(salaryBrunaInput.value);
+      saveState();
+      render(true);
+    }
+
+    salaryWecsleyInput.addEventListener("input", handleSalaryChange);
+    salaryBrunaInput.addEventListener("input", handleSalaryChange);
+
+    monthPicker.addEventListener("change", (e) => {
+      if (!e.target.value) return;
+      state.selectedMonth = e.target.value;
+      billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
+      saveState();
+      render();
+    });
+
+    saveAllBtn.addEventListener("click", async () => {
+      handleSalaryChange();
+      unlockAllControls();
+
+      let updatedHtml = "";
+      try {
+        updatedHtml = buildHtmlWithEmbeddedState();
+      } catch (e) {}
+
+      if (updatedHtml && "showSaveFilePicker" in window) {
+        try {
+          if (!indexFileHandle) {
+            indexFileHandle = await window.showSaveFilePicker({
+              suggestedName: "index.html",
+              types: [{
+                description: "Arquivo HTML",
+                accept: { "text/html": [".html"] }
+              }]
+            });
+          }
+          const writable = await indexFileHandle.createWritable();
+          await writable.write(updatedHtml);
+          await writable.close();
+
+          const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          lastSavedText.textContent = `✅ Gravado no index.html às ${nowStr}. Tudo continua liberado para novas alterações.`;
+          unlockAllControls();
+          showToast("✅ Dados gravados no index.html!");
+          return;
+        } catch (err) {
+          indexFileHandle = null;
+          unlockAllControls();
+          if (err && err.name === "AbortError") {
+            showToast("✅ Salvo neste aparelho.");
+            return;
+          }
+        }
+      }
+
+      if (updatedHtml) {
+        try {
+          const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+          const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          lastSavedText.textContent = `✅ Salvo neste aparelho e baixado index.html às ${nowStr}.`;
+          unlockAllControls();
+          showToast("✅ Salvo e baixado index.html atualizado!");
+          return;
+        } catch (e) {}
+      }
+
+      unlockAllControls();
+      showToast("✅ Dados salvos neste aparelho!");
+    });
+
+    // CALENDÁRIO APENAS VISUALIZAÇÃO (SEM EVENTO DE CLIQUE)
+    function renderCalendar(monthKey, bills) {
+      calendarTitleEl.textContent = `🗓️ Calendário • ${formatMonthTitle(monthKey)}`;
+
+      const [yStr, mStr] = monthKey.split("-");
+      const y = Number(yStr);
+      const mIdx = Number(mStr) - 1;
+      const firstWeekday = new Date(y, mIdx, 1).getDay();
+      const totalDays = new Date(y, mIdx + 1, 0).getDate();
+      const todayISO = getTodayISO();
+
+      const byDay = {};
+      for (const b of bills) {
+        if (b.dueDate && b.dueDate.startsWith(monthKey)) {
+          const d = Number(b.dueDate.split("-")[2]);
+          if (!byDay[d]) byDay[d] = [];
+          byDay[d].push(b);
+        }
+      }
+
+      const heads = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+      let html = heads.map((h) => `<div class="cal-head">${h}</div>`).join("");
+
+      for (let i = 0; i < firstWeekday; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const iso = `${monthKey}-${String(day).padStart(2, "0")}`;
+        const list = byDay[day] || [];
+        const pills = list
+          .map(
+            (b) => `
+              <div class="cal-pill ${b.status === "paid" ? "paid" : "unpaid"}" title="${escapeHtml(b.name)} - ${formatBRL(b.amount)}">
+                ${escapeHtml(b.name)}
+              </div>
+            `
+          )
+          .join("");
+
+        html += `
+          <div class="cal-cell ${iso === todayISO ? "today" : ""}">
+            <div class="cal-num">
+              <span>${String(day).padStart(2, "0")}</span>
+              ${list.length > 0 ? `<span class="cal-day-badge">${list.length}</span>` : ""}
+            </div>
+            ${pills}
+          </div>
+        `;
+      }
+
+      const trailing = (7 - ((firstWeekday + totalDays) % 7)) % 7;
+      for (let i = 0; i < trailing; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+
+      monthCalendarEl.innerHTML = html;
+    }
+
+    function render(skipSalarySync = false) {
+      monthPicker.value = state.selectedMonth;
+      if (!billDueDateInput.value) billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
+
+      const data = ensureMonthData(state.selectedMonth);
+      const salW = Number(data.salaries.Wecsley) || 0;
+      const salB = Number(data.salaries.Bruna) || 0;
+
+      let extW = 0, extB = 0, extC = 0;
+      for (const item of data.extraIncomes) {
+        const a = Number(item.amount) || 0;
+        if (item.person === "Wecsley") extW += a;
+        else if (item.person === "Bruna") extB += a;
+        else extC += a;
+      }
+
+      const totalIncome = salW + salB + extW + extB + extC;
+
+      if (!skipSalarySync) {
+        if (document.activeElement !== salaryWecsleyInput) salaryWecsleyInput.value = salW || "";
+        if (document.activeElement !== salaryBrunaInput) salaryBrunaInput.value = salB || "";
+      }
+      totalIncomeDisplay.textContent = formatBRL(totalIncome);
+
+      extraListEl.innerHTML = data.extraIncomes
+        .map(
+          (item) => `
+            <span class="extra-chip">
+              ➕ ${escapeHtml(item.desc)} (${escapeHtml(item.person)}): ${formatBRL(item.amount)}
+              <button type="button" data-del-extra="${item.id}">✕</button>
+            </span>
+          `
+        )
+        .join("");
+
+      let totalBills = 0, paidTotal = 0, unpaidTotal = 0, billsW = 0, billsB = 0;
+      const catTotals = {};
+      CATEGORIES.forEach((c) => (catTotals[c.name] = 0));
+
+      for (const b of data.bills) {
+        const amt = Number(b.amount) || 0;
+        totalBills += amt;
+        if (b.status === "paid") paidTotal += amt;
+        else unpaidTotal += amt;
+
+        if (b.payer === "Wecsley") billsW += amt;
+        else if (b.payer === "Bruna") billsB += amt;
+
+        const cName = getCategoryMeta(b.category).name;
+        catTotals[cName] += amt;
+      }
+
+      const genBal = totalIncome - totalBills;
+      const balEl = document.getElementById("balanceGeneral");
+      balEl.textContent = formatBRL(genBal);
+      balEl.className = "hero-balance " + (genBal > 0 ? "positive" : genBal < 0 ? "negative" : "");
+      document.getElementById("balanceGeneralSub").textContent =
+        `Entradas ${formatBRL(totalIncome)} − Contas ${formatBRL(totalBills)}`;
+
+      document.getElementById("paidBadgeTop").textContent = `Pago: ${formatBRL(paidTotal)}`;
+      document.getElementById("unpaidBadgeTop").textContent = `Falta: ${formatBRL(unpaidTotal)}`;
+      document.getElementById("balanceWecsley").textContent = formatBRL(salW + extW - billsW);
+      document.getElementById("balanceBruna").textContent = formatBRL(salB + extB - billsB);
+      document.getElementById("totalBillsTop").textContent = formatBRL(totalBills);
+
+      categoriesSummaryEl.innerHTML = CATEGORIES.map((c) => {
+        const val = catTotals[c.name] || 0;
+        const pct = totalBills > 0 ? Math.min(100, (val / totalBills) * 100) : 0;
+        return `
+          <div class="cat-box">
+            <div class="cat-box-top">
+              <span>${c.icon} ${escapeHtml(c.name)}</span>
+              <span>${pct.toFixed(0)}%</span>
+            </div>
+            <div class="cat-box-val">${formatBRL(val)}</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${c.color};"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      renderCalendar(state.selectedMonth, data.bills);
+
+      const filtered = data.bills
+        .filter((b) => {
+          if (statusFilter !== "all" && b.status !== statusFilter) return false;
+          if (payerFilter !== "all" && b.payer !== payerFilter) return false;
+          if (categoryFilter !== "all" && normalizeCategoryName(b.category) !== categoryFilter) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          if (a.status !== b.status) return a.status === "unpaid" ? -1 : 1;
+          return (a.dueDate || "").localeCompare(b.dueDate || "");
+        });
+
+      let pTotal = 0, pPaid = 0, pUnpaid = 0;
+      for (const b of filtered) {
+        const amt = Number(b.amount) || 0;
+        pTotal += amt;
+        if (b.status === "paid") pPaid += amt;
+        else pUnpaid += amt;
+      }
+
+      periodLabelTextEl.textContent = `📅 ${formatMonthTitle(state.selectedMonth)}`;
+      periodTotalsTextEl.textContent = `Total: ${formatBRL(pTotal)} • Pago: ${formatBRL(pPaid)} • Falta: ${formatBRL(pUnpaid)}`;
+
+      if (!filtered.length) {
+        billsListEl.innerHTML = `<div class="empty-msg">Nenhuma conta encontrada neste filtro.</div>`;
+        return;
+      }
+
+      billsListEl.innerHTML = filtered
+        .map((b) => {
+          const paid = b.status === "paid";
+          const overdue = isOverdue(b);
+          const cat = getCategoryMeta(b.category);
+          return `
+            <div class="bill-card ${paid ? "paid" : "unpaid"}">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">${escapeHtml(b.name)}</span>
+                  <span class="tag tag-cat">${cat.icon} ${escapeHtml(cat.name)}</span>
+                  <span class="tag ${paid ? "tag-paid" : "tag-unpaid"}">${paid ? "Paga" : "Não Paga"}</span>
+                  ${overdue ? `<span class="tag tag-overdue">Vencida</span>` : ""}
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>${formatDateBR(b.dueDate)}</strong></span>
+                  ${b.paymentDate ? `<span>✅ Pago: <strong>${formatDateBR(b.paymentDate)}</strong></span>` : ""}
+                  ${b.method ? `<span>💳 ${escapeHtml(b.method)}</span>` : ""}
+                  ${b.payer ? `<span>👤 ${escapeHtml(b.payer)}</span>` : ""}
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">${formatBRL(b.amount)}</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm ${paid ? "btn-unpaid-toggle" : "btn-paid-toggle"}" data-toggle-bill="${b.id}">
+                    ${paid ? "Reabrir" : "Pagar"}
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="${b.id}">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="${b.id}">🗑️</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      unlockAllControls();
+    }
+
+    initCategories();
+    billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
+    render();
+    unlockAllControls();
+  </script>
+
+
+</body></html>
