@@ -81,20 +81,52 @@
       flex-wrap: wrap;
     }
 
-    .app-brand { display: flex; align-items: center; gap: 10px; }
+    .app-brand { display: flex; align-items: center; gap: 11px; }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
+    /* Logomarca WB Moderna */
+    .brand-logo-wb {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #f3d060 0%, #b88a1e 100%);
-      color: #081326;
+      background: linear-gradient(135deg, #10264c 0%, #061122 100%);
+      border: 1.5px solid #d4af37;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3), inset 0 0 8px rgba(212, 175, 55, 0.15);
+      overflow: hidden;
+    }
+
+    .brand-logo-wb::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+    }
+
+    .logo-text {
+      font-family: "Cinzel", "Times New Roman", -apple-system, sans-serif;
+      font-size: 1.25rem;
       font-weight: 900;
-      box-shadow: 0 4px 12px var(--primary-glow);
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff2cc 0%, #f3d060 40%, #c99e26 70%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-crown {
+      position: absolute;
+      top: 2px;
+      font-size: 7px;
+      color: #f3d060;
+      opacity: 0.85;
+      letter-spacing: 0;
     }
 
     .app-brand h1 { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
@@ -451,38 +483,166 @@
       margin-top: 8px;
     }
 
-    .sankey-panel {
+    /* Painel do Gráfico de Barras Tecnológico */
+    .chart-panel {
       width: 100%;
-      background: linear-gradient(180deg, rgba(7, 18, 36, 0.85) 0%, rgba(10, 25, 50, 0.75) 100%);
-      border: 1px solid rgba(56, 97, 163, 0.42);
+      background: linear-gradient(180deg, rgba(8, 19, 38, 0.8) 0%, rgba(12, 30, 60, 0.7) 100%);
+      border: 1px solid rgba(56, 97, 163, 0.45);
       border-radius: 16px;
-      padding: 12px;
+      padding: 16px;
       margin-bottom: 14px;
+      box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.05);
     }
 
-    .sankey-top-meta {
+    .chart-panel-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
-      font-size: 0.75rem;
-      color: #cbd5e1;
+    }
+
+    .chart-title-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .chart-toggle-group {
+      display: inline-flex;
+      background: rgba(7, 18, 36, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .chart-toggle-btn {
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      min-height: 26px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chart-toggle-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+    }
+
+    .chart-bars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .chart-bar-item:hover, .chart-bar-item.active-touch {
+      background: rgba(56, 97, 163, 0.22);
+      border-color: rgba(212, 175, 55, 0.35);
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .chart-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
-    .sankey-svg-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+    .chart-bar-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #f8fafc;
     }
 
-    .sankey-svg-wrap svg {
-      display: block;
+    .chart-bar-val {
+      font-weight: 900;
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-bar-pct {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .chart-bar-item:hover .chart-bar-pct {
+      background: rgba(212, 175, 55, 0.22);
+      color: #fff2cc;
+    }
+
+    .chart-bar-track {
+      height: 11px;
+      background: rgba(6, 15, 30, 0.7);
+      border-radius: 999px;
       width: 100%;
-      min-width: 640px;
-      height: auto;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      position: relative;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0;
+      transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      background-size: 200% 200%;
+    }
+
+    .chart-bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0) 100%);
+      animation: barGlowPulse 2.5s infinite linear;
+    }
+
+    @keyframes barGlowPulse {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .badge-peak {
+      font-size: 0.65rem;
+      font-weight: 900;
+      background: rgba(212, 175, 55, 0.25);
+      border: 1px solid #d4af37;
+      color: #f3d060;
+      padding: 1px 5px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -678,7 +838,10 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="app-brand">
-        <div class="brand-icon">🏠</div>
+        <div class="brand-logo-wb">
+          <span class="logo-crown">👑</span>
+          <span class="logo-text">WB</span>
+        </div>
         <div>
           <h1>Contas da Casa</h1>
           <span>Wecsley &amp; Bruna</span>
@@ -791,12 +954,18 @@
           </button>
         </div>
 
-        <div class="sankey-panel">
-          <div class="sankey-top-meta">
-            <span>🔀 Fluxo Financeiro (Sankey) • Entradas → Contas → Categorias</span>
-            <span id="sankeySummaryBadge" style="color:#facc15;"></span>
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <div>
+              <div class="chart-title-sub">Distribuição de Despesas</div>
+              <span id="chartSummaryBadge" style="font-size:0.86rem; font-weight:800; color:#ffffff;"></span>
+            </div>
+            <div class="chart-toggle-group">
+              <button type="button" class="chart-toggle-btn active" id="chartViewValBtn">R$ Valores</button>
+              <button type="button" class="chart-toggle-btn" id="chartViewPctBtn">% Porcentagem</button>
+            </div>
           </div>
-          <div class="sankey-svg-wrap" id="categorySankeyWrap"></div>
+          <div class="chart-bars-stack" id="interactiveBarsContainer"></div>
         </div>
 
         <div class="cat-grid" id="categoriesSummary"></div>
@@ -1025,6 +1194,7 @@
     let statusFilter = "all";
     let payerFilter = "all";
     let categoryFilter = "all";
+    let chartViewMode = "val"; // 'val' ou 'pct'
 
     const lastSavedText = document.getElementById("lastSavedText");
     const ghTokenInput = document.getElementById("ghTokenInput");
@@ -1049,8 +1219,10 @@
     const calendarTitleEl = document.getElementById("calendarTitle");
     const monthCalendarEl = document.getElementById("monthCalendar");
     const categoriesSummaryEl = document.getElementById("categoriesSummary");
-    const categorySankeyWrapEl = document.getElementById("categorySankeyWrap");
-    const sankeySummaryBadgeEl = document.getElementById("sankeySummaryBadge");
+    const interactiveBarsContainerEl = document.getElementById("interactiveBarsContainer");
+    const chartSummaryBadgeEl = document.getElementById("chartSummaryBadge");
+    const chartViewValBtn = document.getElementById("chartViewValBtn");
+    const chartViewPctBtn = document.getElementById("chartViewPctBtn");
     const categoryFilterGroupEl = document.getElementById("categoryFilterGroup");
     const periodLabelTextEl = document.getElementById("periodLabelText");
     const periodTotalsTextEl = document.getElementById("periodTotalsText");
@@ -1422,6 +1594,20 @@
       render();
     });
 
+    chartViewValBtn.addEventListener("click", () => {
+      chartViewMode = "val";
+      chartViewValBtn.classList.add("active");
+      chartViewPctBtn.classList.remove("active");
+      render();
+    });
+
+    chartViewPctBtn.addEventListener("click", () => {
+      chartViewMode = "pct";
+      chartViewPctBtn.classList.add("active");
+      chartViewValBtn.classList.remove("active");
+      render();
+    });
+
     document.addEventListener("click", (e) => {
       const createCatTrigger = e.target.closest("[data-create-category]");
       if (createCatTrigger && !categoryFilterGroupEl.contains(createCatTrigger)) {
@@ -1671,181 +1857,70 @@
       render();
     });
 
-    function sankeyRibbonPath(x0, y0Top, y0Bot, x1, y1Top, y1Bot) {
-      const midX = (x0 + x1) / 2;
-      return [
-        `M ${x0.toFixed(2)} ${y0Top.toFixed(2)}`,
-        `C ${midX.toFixed(2)} ${y0Top.toFixed(2)}, ${midX.toFixed(2)} ${y1Top.toFixed(2)}, ${x1.toFixed(2)} ${y1Top.toFixed(2)}`,
-        `L ${x1.toFixed(2)} ${y1Bot.toFixed(2)}`,
-        `C ${midX.toFixed(2)} ${y1Bot.toFixed(2)}, ${midX.toFixed(2)} ${y0Bot.toFixed(2)}, ${x0.toFixed(2)} ${y0Bot.toFixed(2)}`,
-        "Z"
-      ].join(" ");
-    }
-
-    function renderCategorySankey(cats, catTotals, totalBills, totalIncome) {
-      if (!categorySankeyWrapEl) return;
+    function renderInteractiveBars(cats, catTotals, totalBills) {
+      if (!interactiveBarsContainerEl) return;
 
       const activeCats = cats
         .map((c) => ({ ...c, val: catTotals[c.name.toLowerCase()] || 0 }))
         .filter((item) => item.val > 0)
         .sort((a, b) => b.val - a.val);
 
-      if (totalBills <= 0 && totalIncome <= 0) {
-        sankeySummaryBadgeEl.textContent = "Sem movimentação no mês";
-        categorySankeyWrapEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.8rem; padding:20px 10px;">Adicione salários ou contas para visualizar o diagrama de Sankey.</div>`;
+      chartSummaryBadgeEl.textContent = `Total em Contas: ${formatBRL(totalBills)}`;
+
+      if (!activeCats.length || totalBills <= 0) {
+        interactiveBarsContainerEl.innerHTML = `
+          <div style="text-align:center; color:var(--muted); font-size:0.8rem; padding:24px 10px;">
+            Nenhum gasto registrado para exibir no gráfico de barras.
+          </div>
+        `;
         return;
       }
 
-      const surplus = Math.max(0, totalIncome - totalBills);
-      const deficit = Math.max(0, totalBills - totalIncome);
+      const maxVal = Math.max(...activeCats.map((it) => it.val));
 
-      sankeySummaryBadgeEl.textContent = `Entradas: ${formatBRL(totalIncome)} • Contas: ${formatBRL(totalBills)}`;
+      interactiveBarsContainerEl.innerHTML = activeCats
+        .map((item, index) => {
+          const pct = ((item.val / totalBills) * 100).toFixed(0);
+          const barWidthPct = maxVal > 0 ? (item.val / maxVal) * 100 : 0;
+          const displayVal = chartViewMode === "pct" ? `${pct}%` : formatBRL(item.val);
+          const isPeak = index === 0;
 
-      const rightNodes = activeCats.map((item) => ({
-        id: item.name,
-        label: item.name,
-        icon: item.icon,
-        value: item.val,
-        color: item.color,
-        isSurplus: false
-      }));
-
-      if (surplus > 0) {
-        rightNodes.push({
-          id: "__surplus__",
-          label: "Sobra / Saldo",
-          icon: "💚",
-          value: surplus,
-          color: "#10b981",
-          isSurplus: true
-        });
-      }
-
-      const width = 920;
-      const topPad = 24;
-      const bottomPad = 20;
-      const nodeW = 16;
-      const col1X = 148;
-      const col2X = 435;
-      const col3X = 700;
-
-      const rightCount = Math.max(1, rightNodes.length);
-      const height = Math.max(250, topPad + bottomPad + rightCount * 38);
-      const usableH = height - topPad - bottomPad;
-
-      const leftItems = [];
-      if (totalIncome > 0) {
-        leftItems.push({ label: "Entradas", value: totalIncome, color: "#10b981" });
-      }
-      if (deficit > 0) {
-        leftItems.push({ label: "Déficit / Falta", value: deficit, color: "#ef4444" });
-      }
-      if (!leftItems.length) {
-        leftItems.push({ label: "Sem Entradas", value: Math.max(totalBills, 1), color: "#64748b" });
-      }
-
-      const leftTotalVal = leftItems.reduce((acc, it) => acc + it.value, 0) || 1;
-      const leftGap = leftItems.length > 1 ? 14 : 0;
-      const leftAvailH = Math.max(60, usableH - leftGap * (leftItems.length - 1));
-
-      let curLeftY = topPad;
-      const leftRects = leftItems.map((it) => {
-        const h = Math.max(18, (it.value / leftTotalVal) * leftAvailH);
-        const rect = { ...it, x: col1X, y: curLeftY, h };
-        curLeftY += h + leftGap;
-        return rect;
-      });
-
-      const midTotalVal = Math.max(totalBills + surplus, 1);
-      const midH = totalBills > 0 ? Math.max(24, (totalBills / midTotalVal) * usableH * 0.78) : 24;
-      const midY = topPad + (usableH - midH) / 2;
-
-      const rightGap = rightNodes.length > 1 ? 8 : 0;
-      const rightAvailH = Math.max(50, usableH - rightGap * (rightNodes.length - 1));
-      const rightTotalVal = rightNodes.reduce((acc, n) => acc + n.value, 0) || 1;
-
-      let curRightY = topPad;
-      const rightRects = rightNodes.map((n) => {
-        const h = Math.max(16, (n.value / rightTotalVal) * rightAvailH);
-        const rect = { ...n, x: col3X, y: curRightY, h };
-        curRightY += h + rightGap;
-        return rect;
-      });
-
-      let pathsSvg = "";
-      let midCursorY = midY;
-
-      leftRects.forEach((lr) => {
-        const shareOnMid = totalBills > 0 ? Math.min(midH, (lr.value / leftTotalVal) * midH) : midH;
-        if (shareOnMid > 0.5) {
-          pathsSvg += `
-            <path d="${sankeyRibbonPath(lr.x + nodeW, lr.y, lr.y + lr.h, col2X, midCursorY, midCursorY + shareOnMid)}"
-                  fill="${lr.color}" fill-opacity="0.28" stroke="${lr.color}" stroke-opacity="0.45" stroke-width="0.75">
-              <title>${escapeHtml(lr.label)} → Total Contas: ${formatBRL(lr.value)}</title>
-            </path>
+          return `
+            <div class="chart-bar-item" data-cat="${escapeHtml(item.name)}" title="${escapeHtml(item.name)}: ${formatBRL(item.val)} (${pct}%)">
+              <div class="chart-bar-meta">
+                <span class="chart-bar-label">
+                  <span>${item.icon}</span>
+                  <strong>${escapeHtml(item.name)}</strong>
+                  ${isPeak ? `<span class="badge-peak">Maior Gasto 🔥</span>` : ""}
+                </span>
+                <span class="chart-bar-val">
+                  <span>${displayVal}</span>
+                  ${chartViewMode === "val" ? `<span class="chart-bar-pct">${pct}%</span>` : ""}
+                </span>
+              </div>
+              <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="width: ${barWidthPct}%; background: linear-gradient(90deg, ${item.color}CC 0%, ${item.color} 100%);"></div>
+              </div>
+            </div>
           `;
-          midCursorY += shareOnMid;
-        }
+        })
+        .join("");
+
+      document.querySelectorAll(".chart-bar-item").forEach((item) => {
+        item.addEventListener("touchstart", () => {
+          item.classList.add("active-touch");
+        });
+        item.addEventListener("touchend", () => {
+          setTimeout(() => item.classList.remove("active-touch"), 300);
+        });
+        item.addEventListener("click", () => {
+          const catName = item.getAttribute("data-cat");
+          categoryFilter = catName;
+          initCategories(billCategoryInput.value);
+          render();
+          document.getElementById("billsSection").scrollIntoView({ behavior: "smooth" });
+        });
       });
-
-      let rightFlowCursorY = midY;
-      rightRects.forEach((rr) => {
-        const flowH = totalBills > 0
-          ? Math.max(4, (rr.value / (totalBills || 1)) * midH)
-          : rr.h;
-        const startY0 = rr.isSurplus ? (leftRects[0]?.y || topPad) : rightFlowCursorY;
-        const startY1 = rr.isSurplus ? startY0 + Math.min(leftRects[0]?.h || rr.h, rr.h) : Math.min(midY + midH, rightFlowCursorY + flowH);
-        const startX = rr.isSurplus ? (col1X + nodeW) : (col2X + nodeW);
-
-        if (!rr.isSurplus) {
-          rightFlowCursorY = startY1;
-        }
-
-        const pct = totalBills > 0 ? ((rr.value / totalBills) * 100).toFixed(0) : "0";
-        pathsSvg += `
-          <path d="${sankeyRibbonPath(startX, startY0, startY1, rr.x, rr.y, rr.y + rr.h)}"
-                fill="${rr.color}" fill-opacity="0.34" stroke="${rr.color}" stroke-opacity="0.65" stroke-width="0.8">
-            <title>${escapeHtml(rr.label)}: ${formatBRL(rr.value)} (${pct}%)</title>
-          </path>
-        `;
-      });
-
-      const leftNodesSvg = leftRects.map((lr) => `
-        <g>
-          <rect x="${lr.x}" y="${lr.y}" width="${nodeW}" height="${lr.h}" rx="5" fill="${lr.color}" />
-          <text x="${lr.x - 10}" y="${lr.y + lr.h / 2 - 4}" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="800">${escapeHtml(lr.label)}</text>
-          <text x="${lr.x - 10}" y="${lr.y + lr.h / 2 + 11}" text-anchor="end" fill="#facc15" font-size="11.5" font-weight="900">${formatBRL(lr.value)}</text>
-        </g>
-      `).join("");
-
-      const midNodeSvg = `
-        <g>
-          <rect x="${col2X}" y="${midY}" width="${nodeW}" height="${midH}" rx="5" fill="#f59e0b" />
-          <text x="${col2X + nodeW / 2}" y="${midY - 8}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Total Contas</text>
-          <text x="${col2X + nodeW / 2}" y="${midY + midH + 15}" text-anchor="middle" fill="#facc15" font-size="12" font-weight="900">${formatBRL(totalBills)}</text>
-        </g>
-      `;
-
-      const rightNodesSvg = rightRects.map((rr) => {
-        const pct = totalBills > 0 ? ((rr.value / totalBills) * 100).toFixed(0) : "0";
-        const subText = rr.isSurplus ? formatBRL(rr.value) : `${formatBRL(rr.value)} (${pct}%)`;
-        return `
-          <g>
-            <rect x="${rr.x}" y="${rr.y}" width="${nodeW}" height="${rr.h}" rx="5" fill="${rr.color}" />
-            <text x="${rr.x + nodeW + 10}" y="${rr.y + rr.h / 2 - 3}" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="800">${rr.icon} ${escapeHtml(rr.label)}</text>
-            <text x="${rr.x + nodeW + 10}" y="${rr.y + rr.h / 2 + 11}" text-anchor="start" fill="${rr.isSurplus ? "#34d399" : "#facc15"}" font-size="11.5" font-weight="900">${subText}</text>
-          </g>
-        `;
-      }).join("");
-
-      categorySankeyWrapEl.innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Diagrama de Sankey financeiro por categoria">
-          <g>${pathsSvg}</g>
-          <g>${leftNodesSvg}</g>
-          <g>${midNodeSvg}</g>
-          <g>${rightNodesSvg}</g>
-        </svg>
-      `;
     }
 
     function renderCalendar(monthKey, bills) {
@@ -1973,7 +2048,7 @@
       document.getElementById("balanceBruna").textContent = formatBRL(salB + extB - billsB);
       document.getElementById("totalBillsTop").textContent = formatBRL(totalBills);
 
-      renderCategorySankey(cats, catTotals, totalBills, totalIncome);
+      renderInteractiveBars(cats, catTotals, totalBills);
 
       categoriesSummaryEl.innerHTML = cats.map((c) => {
         const val = catTotals[c.name.toLowerCase()] || 0;
