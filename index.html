@@ -232,7 +232,19 @@
     @media (min-width: 680px) { .mini-stat-val { font-size: 0.96rem; } }
 
     .field { display: flex; flex-direction: column; gap: 5px; }
+    .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .field label { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; }
+
+    .btn-mini-cat {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #f3d060;
+      border-radius: 8px;
+      padding: 2px 8px;
+      min-height: 24px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
 
     input[type="text"], input[type="number"], input[type="date"], input[type="password"], select {
       width: 100%;
@@ -438,7 +450,7 @@
     @media (min-width: 680px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
 
     .cat-box { background: rgba(8, 19, 38, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
-    .cat-box-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #e2e8f0; }
+    .cat-box-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #e2e8f0; gap: 4px; }
     .cat-box-val { font-size: 0.94rem; font-weight: 800; margin: 4px 0 6px; color: #ffffff; }
     .bar-bg { height: 6px; background: #060f1e; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; }
@@ -466,7 +478,7 @@
       color: #f8fafc;
     }
 
-    .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex-wrap: wrap; }
+    .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex-wrap: wrap; align-items: center; }
     .chips-scroll::-webkit-scrollbar { display: none; }
 
     .filter-chip {
@@ -481,6 +493,19 @@
       flex-shrink: 0;
     }
     .filter-chip.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); font-weight: 800; }
+
+    .filter-chip-add {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px dashed rgba(212, 175, 55, 0.65);
+      color: #f3d060;
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 33px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .bills-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 
@@ -499,6 +524,15 @@
     .bill-card.unpaid { background: var(--unpaid-bg); border-color: var(--unpaid-border); border-left-color: var(--unpaid); }
 
     .bill-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .bill-num {
+      font-size: 0.76rem;
+      font-weight: 900;
+      background: rgba(212, 175, 55, 0.2);
+      color: #f3d060;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 2px 7px;
+      border-radius: 8px;
+    }
     .bill-title { font-size: 0.98rem; font-weight: 800; color: #ffffff; }
 
     .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
@@ -696,6 +730,9 @@
       <section class="card">
         <div class="card-header">
           <span class="card-title">📊 Gastos por Categoria</span>
+          <button type="button" class="btn-ghost" data-create-category>
+            ➕ Criar Categoria
+          </button>
         </div>
         <div class="cat-grid" id="categoriesSummary"></div>
       </section>
@@ -764,7 +801,10 @@
           </div>
 
           <div class="field">
-            <label for="billCategory">Categoria</label>
+            <div class="field-label-row">
+              <label for="billCategory">Categoria</label>
+              <button type="button" class="btn-mini-cat" data-create-category>+ Nova</button>
+            </div>
             <select id="billCategory"></select>
           </div>
 
@@ -846,7 +886,7 @@
 
   <div id="toast" class="toast">Conta atualizada!</div>
 
-  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"teste-3-2026-12","name":"TESTE 3","category":"Outros","amount":0,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797500000000}</script>
+  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","customCategories":[],"months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"teste-3-2026-12","name":"TESTE 3","category":"Outros","amount":0,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797500000000}</script>
   <script>
     const STORAGE_KEY = "contas_casa_wecsley_bruna_v1";
     const GH_TOKEN_KEY = "contas_gh_token_v1";
@@ -854,7 +894,7 @@
     const GH_REPO = "CONTAS_WB";
     const GH_DATA_PATH = "dados.json";
 
-    const CATEGORIES = [
+    const DEFAULT_CATEGORIES = [
       { name: "Moradia", icon: "🏡", color: "#38bdf8" },
       { name: "Alimentação", icon: "🛒", color: "#34d399" },
       { name: "Transporte", icon: "🚗", color: "#fbbf24" },
@@ -862,13 +902,42 @@
       { name: "Lazer", icon: "🎉", color: "#c084fc" },
       { name: "Empréstimo", icon: "🏦", color: "#fb923c" },
       { name: "Serviços / Assinaturas", icon: "📱", color: "#22d3ee" },
+      { name: "Avulsos", icon: "🧾", color: "#f59e0b" },
       { name: "Outros", icon: "📌", color: "#94a3b8" }
     ];
 
+    const EXTRA_COLORS = ["#60a5fa", "#4ade80", "#facc15", "#e879f9", "#2dd4bf", "#f87171"];
+
     function normalizeCategoryName(cat) {
       if (!cat) return "Outros";
-      if (cat === "Saúde / Lazer") return "Saúde";
-      return cat;
+      const clean = String(cat).trim();
+      if (clean === "Saúde / Lazer") return "Saúde";
+      return clean;
+    }
+
+    function getAllCategories() {
+      const customList = Array.isArray(state?.customCategories) ? state.customCategories : [];
+      const map = new Map();
+
+      DEFAULT_CATEGORIES.forEach((c) => {
+        map.set(c.name.toLowerCase(), { ...c });
+      });
+
+      customList.forEach((item, idx) => {
+        const rawName = typeof item === "string" ? item : item?.name;
+        const normName = normalizeCategoryName(rawName);
+        if (!normName) return;
+        const key = normName.toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, {
+            name: normName,
+            icon: (typeof item === "object" && item?.icon) ? item.icon : "🏷️",
+            color: (typeof item === "object" && item?.color) ? item.color : EXTRA_COLORS[idx % EXTRA_COLORS.length]
+          });
+        }
+      });
+
+      return Array.from(map.values());
     }
 
     let deferredPrompt = null;
@@ -987,11 +1056,12 @@
 
     function mergeStates(aData, bData) {
       if (!aData && !bData) {
-        return { selectedMonth: getCurrentMonthKey(), months: {}, updatedAt: 0 };
+        return { selectedMonth: getCurrentMonthKey(), customCategories: [], months: {}, updatedAt: 0 };
       }
       if (!aData) {
         return {
           selectedMonth: bData.selectedMonth || getCurrentMonthKey(),
+          customCategories: deepClone(bData.customCategories || []),
           months: deepClone(bData.months || {}),
           updatedAt: Number(bData.updatedAt) || 0
         };
@@ -999,6 +1069,7 @@
       if (!bData) {
         return {
           selectedMonth: aData.selectedMonth || getCurrentMonthKey(),
+          customCategories: deepClone(aData.customCategories || []),
           months: deepClone(aData.months || {}),
           updatedAt: Number(aData.updatedAt) || 0
         };
@@ -1015,8 +1086,15 @@
         mergedMonths[mKey] = deepClone(mVal);
       }
 
+      const catMap = new Map();
+      [...(secondary.customCategories || []), ...(primary.customCategories || [])].forEach((c) => {
+        const name = normalizeCategoryName(typeof c === "string" ? c : c?.name);
+        if (name) catMap.set(name.toLowerCase(), typeof c === "string" ? { name, icon: "🏷️" } : { ...c, name });
+      });
+
       return {
         selectedMonth: primary.selectedMonth || secondary.selectedMonth || getCurrentMonthKey(),
+        customCategories: Array.from(catMap.values()),
         months: mergedMonths,
         updatedAt: Math.max(aTime, bTime)
       };
@@ -1031,6 +1109,7 @@
 
       const embedded = readEmbeddedState();
       const merged = mergeStates(localData, embedded);
+      if (!Array.isArray(merged.customCategories)) merged.customCategories = [];
 
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
@@ -1050,6 +1129,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
+        initCategories(billCategoryInput.value);
         render();
         return remoteJson;
       } catch (e) {
@@ -1207,34 +1287,81 @@
       showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
     }
 
-    function initCategories() {
-      billCategoryInput.innerHTML = CATEGORIES.map(
-        (c) => `<option value="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</option>`
-      ).join("");
+    function createCustomCategoryPrompt() {
+      const typed = window.prompt("Nome da nova categoria (ex: Mercado, Farmácia, Filho, Avulsos):");
+      if (!typed) return;
+      const name = normalizeCategoryName(typed);
+      if (!name) return;
+
+      const existing = getAllCategories().find((c) => c.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        billCategoryInput.value = existing.name;
+        showToast(`Categoria "${existing.name}" já existe.`);
+        return;
+      }
+
+      if (!Array.isArray(state.customCategories)) state.customCategories = [];
+      const color = EXTRA_COLORS[state.customCategories.length % EXTRA_COLORS.length];
+      state.customCategories.push({ name, icon: "🏷️", color });
+
+      saveState();
+      initCategories(name);
+      render();
+      showToast(`Categoria "${name}" criada!`);
+    }
+
+    function initCategories(selectedCatName = "") {
+      const cats = getAllCategories();
+      const currentValue = normalizeCategoryName(selectedCatName || billCategoryInput.value || cats[0]?.name || "Moradia");
+
+      billCategoryInput.innerHTML = cats
+        .map((c) => `<option value="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</option>`)
+        .join("");
+
+      const hasOption = cats.some((c) => c.name.toLowerCase() === currentValue.toLowerCase());
+      billCategoryInput.value = hasOption
+        ? cats.find((c) => c.name.toLowerCase() === currentValue.toLowerCase()).name
+        : (cats[0]?.name || "Moradia");
+
+      if (categoryFilter !== "all" && !cats.some((c) => c.name.toLowerCase() === categoryFilter.toLowerCase())) {
+        categoryFilter = "all";
+      }
 
       categoryFilterGroupEl.innerHTML = [
-        `<button type="button" class="filter-chip active" data-cat-filter="all">Todas Categorias</button>`,
-        ...CATEGORIES.map(
-          (c) => `<button type="button" class="filter-chip" data-cat-filter="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</button>`
-        )
+        `<button type="button" class="filter-chip ${categoryFilter === "all" ? "active" : ""}" data-cat-filter="all">Todas Categorias</button>`,
+        ...cats.map(
+          (c) => `<button type="button" class="filter-chip ${categoryFilter.toLowerCase() === c.name.toLowerCase() ? "active" : ""}" data-cat-filter="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</button>`
+        ),
+        `<button type="button" class="filter-chip-add" data-create-category>+ Nova Categoria</button>`
       ].join("");
     }
 
     function getCategoryMeta(name) {
       const norm = normalizeCategoryName(name);
-      return CATEGORIES.find((c) => c.name === norm) || CATEGORIES[CATEGORIES.length - 1];
+      const cats = getAllCategories();
+      return cats.find((c) => c.name.toLowerCase() === norm.toLowerCase()) || { name: norm, icon: "🏷️", color: "#94a3b8" };
     }
 
     categoryFilterGroupEl.addEventListener("click", (e) => {
+      const addCatBtn = e.target.closest("[data-create-category]");
+      if (addCatBtn) {
+        createCustomCategoryPrompt();
+        return;
+      }
       const btn = e.target.closest("[data-cat-filter]");
       if (!btn) return;
-      categoryFilterGroupEl.querySelectorAll("[data-cat-filter]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
       categoryFilter = btn.dataset.catFilter;
+      initCategories(billCategoryInput.value);
       render();
     });
 
     document.addEventListener("click", (e) => {
+      const createCatTrigger = e.target.closest("[data-create-category]");
+      if (createCatTrigger && !categoryFilterGroupEl.contains(createCatTrigger)) {
+        createCustomCategoryPrompt();
+        return;
+      }
+
       const statusBtn = e.target.closest("[data-status-filter]");
       if (statusBtn) {
         document.querySelectorAll("[data-status-filter]").forEach((b) => b.classList.remove("active"));
@@ -1289,13 +1416,16 @@
         const b = data.bills.find((x) => x.id === id);
         if (!b) return;
 
+        const normCat = normalizeCategoryName(b.category);
+        initCategories(normCat);
+
         editIdInput.value = b.id;
         formTitle.textContent = "✏️ Editar Conta";
         submitBillBtn.textContent = "Atualizar Conta";
         cancelEditBtn.style.display = "inline-flex";
 
         billNameInput.value = b.name;
-        billCategoryInput.value = normalizeCategoryName(b.category);
+        billCategoryInput.value = normCat;
         billAmountInput.value = b.amount;
         billDueDateInput.value = b.dueDate || "";
         billPaymentDateInput.value = b.paymentDate || "";
@@ -1395,12 +1525,13 @@
     });
 
     function resetForm() {
+      const cats = getAllCategories();
       editIdInput.value = "";
       formTitle.textContent = "➕ Nova Conta";
       submitBillBtn.textContent = "Salvar Conta";
       cancelEditBtn.style.display = "none";
       billForm.reset();
-      billCategoryInput.value = CATEGORIES[0].name;
+      billCategoryInput.value = cats[0]?.name || "Moradia";
       billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
       billPaymentDateInput.value = "";
       billStatusInput.value = "unpaid";
@@ -1473,7 +1604,7 @@
       render();
     });
 
-    function renderCalendar(monthKey, bills) {
+    function renderCalendar(monthKey, numberedBills) {
       calendarTitleEl.textContent = `🗓️ Calendário • ${formatMonthTitle(monthKey)}`;
 
       const [yStr, mStr] = monthKey.split("-");
@@ -1484,7 +1615,7 @@
       const todayISO = getTodayISO();
 
       const byDay = {};
-      for (const b of bills) {
+      for (const b of numberedBills) {
         if (b.dueDate && b.dueDate.startsWith(monthKey)) {
           const d = Number(b.dueDate.split("-")[2]);
           if (!byDay[d]) byDay[d] = [];
@@ -1505,8 +1636,8 @@
         const pills = list
           .map(
             (b) => `
-              <div class="cal-pill ${b.status === "paid" ? "paid" : "unpaid"}" title="${escapeHtml(b.name)} - ${formatBRL(b.amount)}">
-                ${escapeHtml(b.name)}
+              <div class="cal-pill ${b.status === "paid" ? "paid" : "unpaid"}" title="#${b.seqNumber} ${escapeHtml(b.name)} - ${formatBRL(b.amount)}">
+                #${b.seqNumber} ${escapeHtml(b.name)}
               </div>
             `
           )
@@ -1536,6 +1667,7 @@
       if (!billDueDateInput.value) billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
 
       const data = ensureMonthData(state.selectedMonth);
+      const cats = getAllCategories();
       const salW = Number(data.salaries.Wecsley) || 0;
       const salB = Number(data.salaries.Bruna) || 0;
 
@@ -1568,9 +1700,14 @@
 
       let totalBills = 0, paidTotal = 0, unpaidTotal = 0, billsW = 0, billsB = 0;
       const catTotals = {};
-      CATEGORIES.forEach((c) => (catTotals[c.name] = 0));
+      cats.forEach((c) => (catTotals[c.name.toLowerCase()] = 0));
 
-      for (const b of data.bills) {
+      const numberedBills = data.bills.map((b, idx) => ({
+        ...b,
+        seqNumber: idx + 1
+      }));
+
+      for (const b of numberedBills) {
         const amt = Number(b.amount) || 0;
         totalBills += amt;
         if (b.status === "paid") paidTotal += amt;
@@ -1579,8 +1716,9 @@
         if (b.payer === "Wecsley") billsW += amt;
         else if (b.payer === "Bruna") billsB += amt;
 
-        const cName = getCategoryMeta(b.category).name;
-        catTotals[cName] += amt;
+        const cMeta = getCategoryMeta(b.category);
+        const key = cMeta.name.toLowerCase();
+        catTotals[key] = (catTotals[key] || 0) + amt;
       }
 
       const genBal = totalIncome - totalBills;
@@ -1596,8 +1734,8 @@
       document.getElementById("balanceBruna").textContent = formatBRL(salB + extB - billsB);
       document.getElementById("totalBillsTop").textContent = formatBRL(totalBills);
 
-      categoriesSummaryEl.innerHTML = CATEGORIES.map((c) => {
-        const val = catTotals[c.name] || 0;
+      categoriesSummaryEl.innerHTML = cats.map((c) => {
+        const val = catTotals[c.name.toLowerCase()] || 0;
         const pct = totalBills > 0 ? Math.min(100, (val / totalBills) * 100) : 0;
         return `
           <div class="cat-box">
@@ -1611,13 +1749,13 @@
         `;
       }).join("");
 
-      renderCalendar(state.selectedMonth, data.bills);
+      renderCalendar(state.selectedMonth, numberedBills);
 
-      const filtered = data.bills
+      const filtered = numberedBills
         .filter((b) => {
           if (statusFilter !== "all" && b.status !== statusFilter) return false;
           if (payerFilter !== "all" && b.payer !== payerFilter) return false;
-          if (categoryFilter !== "all" && normalizeCategoryName(b.category) !== categoryFilter) return false;
+          if (categoryFilter !== "all" && normalizeCategoryName(b.category).toLowerCase() !== categoryFilter.toLowerCase()) return false;
           return true;
         })
         .sort((a, b) => {
@@ -1633,7 +1771,13 @@
         else pUnpaid += amt;
       }
 
-      periodLabelTextEl.textContent = `📅 ${formatMonthTitle(state.selectedMonth)}`;
+      const totalCountAll = numberedBills.length;
+      const shownCount = filtered.length;
+      const countLabel = shownCount === totalCountAll
+        ? `${totalCountAll} conta(s)`
+        : `${shownCount} de ${totalCountAll} conta(s)`;
+
+      periodLabelTextEl.textContent = `📅 ${formatMonthTitle(state.selectedMonth)} • ${countLabel}`;
       periodTotalsTextEl.textContent = `Total: ${formatBRL(pTotal)} • Pago: ${formatBRL(pPaid)} • Falta: ${formatBRL(pUnpaid)}`;
 
       if (!filtered.length) {
@@ -1650,6 +1794,7 @@
             <div class="bill-card ${paid ? "paid" : "unpaid"}">
               <div>
                 <div class="bill-title-row">
+                  <span class="bill-num">#${b.seqNumber}</span>
                   <span class="bill-title">${escapeHtml(b.name)}</span>
                   <span class="tag tag-cat">${cat.icon} ${escapeHtml(cat.name)}</span>
                   <span class="tag ${paid ? "tag-paid" : "tag-unpaid"}">${paid ? "Paga" : "Não Paga"}</span>
