@@ -233,7 +233,7 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; }
 
-    input[type="text"], input[type="number"], input[type="date"], select {
+    input[type="text"], input[type="number"], input[type="date"], input[type="password"], select {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
@@ -338,7 +338,6 @@
       font-size: 0.7rem;
     }
 
-    /* CALENDÁRIO SOMENTE VISUALIZAÇÃO */
     .cal-legend { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; flex-wrap: wrap; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
 
@@ -535,6 +534,22 @@
       box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
     }
 
+    .token-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(7, 18, 36, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
     .toast {
       position: fixed;
       top: 72px;
@@ -579,14 +594,14 @@
       </div>
 
       <div class="header-actions">
-        <input type="month" id="monthPicker" class="month-pill" aria-label="Selecionar mês" style="pointer-events: auto;">
-        <button type="button" class="btn-icon-pill" id="repeatPrevBtn" title="Repetir mês anterior" style="pointer-events: auto;">
+        <input type="month" id="monthPicker" class="month-pill" aria-label="Selecionar mês">
+        <button type="button" class="btn-icon-pill" id="repeatPrevBtn" title="Repetir mês anterior">
           🔁 Repetir
         </button>
-        <button type="button" class="btn-reload-pill" id="syncReloadBtn" title="Recarregar página" style="pointer-events: auto;">
+        <button type="button" class="btn-reload-pill" id="syncReloadBtn" title="Recarregar página">
           🔄 Atualizar
         </button>
-        <button type="button" class="btn-install" id="installAppBtn" style="pointer-events: auto;">
+        <button type="button" class="btn-install" id="installAppBtn">
           📲 Instalar App
         </button>
       </div>
@@ -594,17 +609,16 @@
   </header>
 
   <main class="container">
-    <!-- 1. RESUMO & SALÁRIOS -->
     <div class="view-section" data-view="home">
       <section class="hero-card">
         <div class="hero-top">
           <div>
             <div class="hero-label">Saldo Geral do Mês</div>
-            <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.324,79</div>
-            <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.324,79</div>
+            <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.435,79</div>
+            <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.435,79</div>
           </div>
           <div style="text-align:right;">
-            <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.851,19</span>
+            <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.962,19</span>
             <div style="margin-top:4px;">
               <span class="tag tag-paid" id="paidBadgeTop">Pago: R$&nbsp;4.473,60</span>
             </div>
@@ -622,7 +636,7 @@
           </div>
           <div class="mini-stat">
             <div class="mini-stat-label">Total Contas</div>
-            <div class="mini-stat-val" id="totalBillsTop">R$&nbsp;8.324,79</div>
+            <div class="mini-stat-val" id="totalBillsTop">R$&nbsp;8.435,79</div>
           </div>
         </div>
       </section>
@@ -630,7 +644,7 @@
       <section class="card">
         <div class="card-header">
           <span class="card-title">💰 Salários &amp; Entradas</span>
-          <button type="button" class="btn-ghost" id="toggleExtraBtn" style="pointer-events: auto;">
+          <button type="button" class="btn-ghost" id="toggleExtraBtn">
             ➕ Salário / Fundo Adicional
           </button>
         </div>
@@ -638,11 +652,11 @@
         <div class="salaries-grid">
           <div class="field">
             <label for="salaryWecsley">Salário Wecsley (R$)</label>
-            <input type="number" id="salaryWecsley" inputmode="decimal" step="0.01" min="0" placeholder="0,00" style="pointer-events: auto;">
+            <input type="number" id="salaryWecsley" inputmode="decimal" step="0.01" min="0" placeholder="0,00">
           </div>
           <div class="field">
             <label for="salaryBruna">Salário Bruna (R$)</label>
-            <input type="number" id="salaryBruna" inputmode="decimal" step="0.01" min="0" placeholder="0,00" style="pointer-events: auto;">
+            <input type="number" id="salaryBruna" inputmode="decimal" step="0.01" min="0" placeholder="0,00">
           </div>
           <div class="income-total-pill">
             <span>Renda Total</span>
@@ -654,21 +668,21 @@
           <div class="extra-form-grid">
             <div class="field">
               <label for="extraDesc">Descrição</label>
-              <input type="text" id="extraDesc" placeholder="Ex: Comissão, 13º, Bônus..." style="pointer-events: auto;">
+              <input type="text" id="extraDesc" placeholder="Ex: Comissão, 13º, Bônus...">
             </div>
             <div class="field">
               <label for="extraAmount">Valor (R$)</label>
-              <input type="number" id="extraAmount" inputmode="decimal" step="0.01" min="0.01" placeholder="0,00" style="pointer-events: auto;">
+              <input type="number" id="extraAmount" inputmode="decimal" step="0.01" min="0.01" placeholder="0,00">
             </div>
             <div class="field">
               <label for="extraPerson">De quem</label>
-              <select id="extraPerson" style="pointer-events: auto;">
+              <select id="extraPerson">
                 <option value="Wecsley">Wecsley</option>
                 <option value="Bruna">Bruna</option>
                 <option value="Casal">Casal</option>
               </select>
             </div>
-            <button type="button" class="btn-gold" id="addExtraBtn" style="min-height: 44px; pointer-events: auto;">
+            <button type="button" class="btn-gold" id="addExtraBtn" style="min-height: 44px;">
               Adicionar
             </button>
           </div>
@@ -685,10 +699,10 @@
           <div class="cat-box">
             <div class="cat-box-top">
               <span>🏡 Moradia</span>
-              <span>25%</span>
+              <span>24%</span>
             </div>
             <div class="cat-box-val">R$&nbsp;2.042,19</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:24.53142962164812%; background:#38bdf8;"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:24.208639617629178%; background:#38bdf8;"></div></div>
           </div>
         
           <div class="cat-box">
@@ -706,7 +720,7 @@
               <span>1%</span>
             </div>
             <div class="cat-box-val">R$&nbsp;113,85</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:1.367602065637692%; background:#fbbf24;"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:1.3496068536556742%; background:#fbbf24;"></div></div>
           </div>
         
           <div class="cat-box">
@@ -715,7 +729,7 @@
               <span>7%</span>
             </div>
             <div class="cat-box-val">R$&nbsp;613,56</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:7.370276006962338%; background:#f472b6;"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:7.273296276934348%; background:#f472b6;"></div></div>
           </div>
         
           <div class="cat-box">
@@ -733,7 +747,7 @@
               <span>18%</span>
             </div>
             <div class="cat-box-val">R$&nbsp;1.517,85</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:18.232892361248755%; background:#fb923c;"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:17.992979910595214%; background:#fb923c;"></div></div>
           </div>
         
           <div class="cat-box">
@@ -742,7 +756,7 @@
               <span>2%</span>
             </div>
             <div class="cat-box-val">R$&nbsp;154,56</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:1.8566234103202608%; background:#22d3ee;"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:1.8321935467810369%; background:#22d3ee;"></div></div>
           </div>
         
           <div class="cat-box">
@@ -750,14 +764,13 @@
               <span>📌 Outros</span>
               <span>47%</span>
             </div>
-            <div class="cat-box-val">R$&nbsp;3.882,78</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:46.64117653418285%; background:#94a3b8;"></div></div>
+            <div class="cat-box-val">R$&nbsp;3.993,78</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:47.343283794404556%; background:#94a3b8;"></div></div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- 2. CALENDÁRIO (SOMENTE VISUALIZAÇÃO) -->
     <div class="view-section" data-view="calendar">
       <section class="card">
         <div class="card-header">
@@ -857,7 +870,7 @@
           <div class="cal-cell ">
             <div class="cal-num">
               <span>10</span>
-              <span class="cal-day-badge">2</span>
+              <span class="cal-day-badge">3</span>
             </div>
             
               <div class="cal-pill paid" title="GEAP SAÚDE WECSLEY - R$&nbsp;613,56">
@@ -866,6 +879,10 @@
             
               <div class="cal-pill unpaid" title="CARTÃO BB - R$&nbsp;1.732,78">
                 CARTÃO BB
+              </div>
+            
+              <div class="cal-pill unpaid" title="TESTE - R$&nbsp;111,00">
+                TESTE
               </div>
             
           </div>
@@ -1061,7 +1078,6 @@
       </section>
     </div>
 
-    <!-- 3. LISTA DE CONTAS -->
     <div class="view-section" data-view="bills" id="billsSection">
       <section class="card">
         <div class="card-header">
@@ -1070,23 +1086,20 @@
 
         <div class="period-summary-bar" id="periodSummaryBar">
           <span id="periodLabelText">📅 Dezembro de 2026</span>
-          <span id="periodTotalsText">Total: R$&nbsp;8.324,79 • Pago: R$&nbsp;4.473,60 • Falta: R$&nbsp;3.851,19</span>
+          <span id="periodTotalsText">Total: R$&nbsp;8.435,79 • Pago: R$&nbsp;4.473,60 • Falta: R$&nbsp;3.962,19</span>
         </div>
 
-        <!-- FILTROS DE STATUS E PAGADOR -->
         <div class="chips-scroll" style="margin-bottom:6px;">
-          <button type="button" class="filter-chip active" data-status-filter="all" style="pointer-events: auto;">Todas</button>
-          <button type="button" class="filter-chip" data-status-filter="unpaid" style="pointer-events: auto;">🔴 Não Pagas</button>
-          <button type="button" class="filter-chip" data-status-filter="paid" style="pointer-events: auto;">🟢 Pagas</button>
-          <button type="button" class="filter-chip active" data-payer-filter="all" style="pointer-events: auto;">Todos</button>
-          <button type="button" class="filter-chip" data-payer-filter="Wecsley" style="pointer-events: auto;">Wecsley</button>
-          <button type="button" class="filter-chip" data-payer-filter="Bruna" style="pointer-events: auto;">Bruna</button>
+          <button type="button" class="filter-chip active" data-status-filter="all">Todas</button>
+          <button type="button" class="filter-chip" data-status-filter="unpaid">🔴 Não Pagas</button>
+          <button type="button" class="filter-chip" data-status-filter="paid">🟢 Pagas</button>
+          <button type="button" class="filter-chip active" data-payer-filter="all">Todos</button>
+          <button type="button" class="filter-chip" data-payer-filter="Wecsley">Wecsley</button>
+          <button type="button" class="filter-chip" data-payer-filter="Bruna">Bruna</button>
         </div>
 
-        <!-- FILTROS DE CATEGORIA -->
-        <div class="chips-scroll" id="categoryFilterGroup"><button type="button" class="filter-chip active" data-cat-filter="all" style="pointer-events: auto;">Todas Categorias</button><button type="button" class="filter-chip" data-cat-filter="Moradia" style="pointer-events: auto;">🏡 Moradia</button><button type="button" class="filter-chip" data-cat-filter="Alimentação" style="pointer-events: auto;">🛒 Alimentação</button><button type="button" class="filter-chip" data-cat-filter="Transporte" style="pointer-events: auto;">🚗 Transporte</button><button type="button" class="filter-chip" data-cat-filter="Saúde" style="pointer-events: auto;">🩺 Saúde</button><button type="button" class="filter-chip" data-cat-filter="Lazer" style="pointer-events: auto;">🎉 Lazer</button><button type="button" class="filter-chip" data-cat-filter="Empréstimo" style="pointer-events: auto;">🏦 Empréstimo</button><button type="button" class="filter-chip" data-cat-filter="Serviços / Assinaturas" style="pointer-events: auto;">📱 Serviços / Assinaturas</button><button type="button" class="filter-chip" data-cat-filter="Outros" style="pointer-events: auto;">📌 Outros</button></div>
+        <div class="chips-scroll" id="categoryFilterGroup"><button type="button" class="filter-chip active" data-cat-filter="all">Todas Categorias</button><button type="button" class="filter-chip" data-cat-filter="Moradia">🏡 Moradia</button><button type="button" class="filter-chip" data-cat-filter="Alimentação">🛒 Alimentação</button><button type="button" class="filter-chip" data-cat-filter="Transporte">🚗 Transporte</button><button type="button" class="filter-chip" data-cat-filter="Saúde">🩺 Saúde</button><button type="button" class="filter-chip" data-cat-filter="Lazer">🎉 Lazer</button><button type="button" class="filter-chip" data-cat-filter="Empréstimo">🏦 Empréstimo</button><button type="button" class="filter-chip" data-cat-filter="Serviços / Assinaturas">📱 Serviços / Assinaturas</button><button type="button" class="filter-chip" data-cat-filter="Outros">📌 Outros</button></div>
 
-        <!-- LISTA DE CONTAS -->
         <div class="bills-stack" id="billsList">
             <div class="bill-card unpaid">
               <div>
@@ -1106,11 +1119,38 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;1.732,78</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75">
                     Pagar
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75">🗑️</button>
+                </div>
+              </div>
+            </div>
+          
+            <div class="bill-card unpaid">
+              <div>
+                <div class="bill-title-row">
+                  <span class="bill-title">TESTE</span>
+                  <span class="tag tag-cat">📌 Outros</span>
+                  <span class="tag tag-unpaid">Não Paga</span>
+                  <span class="tag tag-overdue">Vencida</span>
+                </div>
+                <div class="bill-details">
+                  <span>📅 Venc: <strong>10/12/2026</strong></span>
+                  
+                  
+                  
+                </div>
+              </div>
+              <div class="bill-footer">
+                <div class="bill-price">R$&nbsp;111,00</div>
+                <div class="bill-btns">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="75d2f9d9-99c9-46f1-815f-5a0f2c810e77">
+                    Pagar
+                  </button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="75d2f9d9-99c9-46f1-815f-5a0f2c810e77">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="75d2f9d9-99c9-46f1-815f-5a0f2c810e77">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1133,11 +1173,11 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;104,57</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d">
                     Pagar
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1160,11 +1200,11 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;49,99</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b">
                     Pagar
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1187,11 +1227,11 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;1.850,00</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="114b6bbe-2e66-4e4e-baec-976757e02aec" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="114b6bbe-2e66-4e4e-baec-976757e02aec">
                     Pagar
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="114b6bbe-2e66-4e4e-baec-976757e02aec" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="114b6bbe-2e66-4e4e-baec-976757e02aec" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="114b6bbe-2e66-4e4e-baec-976757e02aec">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="114b6bbe-2e66-4e4e-baec-976757e02aec">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1214,11 +1254,11 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;113,85</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="ccf031e2-b521-4652-9198-4a5966e4871c" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="ccf031e2-b521-4652-9198-4a5966e4871c">
                     Pagar
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="ccf031e2-b521-4652-9198-4a5966e4871c" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="ccf031e2-b521-4652-9198-4a5966e4871c" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="ccf031e2-b521-4652-9198-4a5966e4871c">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="ccf031e2-b521-4652-9198-4a5966e4871c">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1241,11 +1281,11 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;1.517,85</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="91632f07-3c8d-4985-bbb8-d095fb79c880" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="91632f07-3c8d-4985-bbb8-d095fb79c880">
                     Reabrir
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="91632f07-3c8d-4985-bbb8-d095fb79c880" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="91632f07-3c8d-4985-bbb8-d095fb79c880" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="91632f07-3c8d-4985-bbb8-d095fb79c880">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="91632f07-3c8d-4985-bbb8-d095fb79c880">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1268,11 +1308,11 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;192,19</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="12f46850-0210-4a19-beef-5039da9b6e68" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="12f46850-0210-4a19-beef-5039da9b6e68">
                     Reabrir
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="12f46850-0210-4a19-beef-5039da9b6e68" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="12f46850-0210-4a19-beef-5039da9b6e68" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="12f46850-0210-4a19-beef-5039da9b6e68">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="12f46850-0210-4a19-beef-5039da9b6e68">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1295,11 +1335,11 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;2.150,00</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea">
                     Reabrir
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1322,11 +1362,11 @@
               <div class="bill-footer">
                 <div class="bill-price">R$&nbsp;613,56</div>
                 <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d" style="pointer-events: auto;">
+                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d">
                     Reabrir
                   </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d" style="pointer-events: auto;">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d" style="pointer-events: auto;">🗑️</button>
+                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d">✏️</button>
+                  <button type="button" class="btn-del btn-sm" data-del-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1334,47 +1374,46 @@
       </section>
     </div>
 
-    <!-- 4. NOVA CONTA / EDITAR CONTA -->
     <div class="view-section" data-view="add" id="formView">
       <section class="card">
         <div class="card-header">
           <span class="card-title" id="formTitle">➕ Nova Conta</span>
-          <button type="button" class="btn-ghost" id="cancelEditBtn" style="display: none; pointer-events: auto;">
+          <button type="button" class="btn-ghost" id="cancelEditBtn" style="display: none;">
             Cancelar
           </button>
         </div>
 
         <form id="billForm" class="bill-form-grid">
-          <input type="hidden" id="editId" style="pointer-events: auto;" value="">
+          <input type="hidden" id="editId" value="">
 
           <div class="field col-full col-span-2">
             <label for="billName">Nome da conta</label>
-            <input type="text" id="billName" required="" placeholder="Ex: Energia, Internet, Condomínio..." style="pointer-events: auto;">
+            <input type="text" id="billName" required="" placeholder="Ex: Energia, Internet, Condomínio...">
           </div>
 
           <div class="field">
             <label for="billCategory">Categoria</label>
-            <select id="billCategory" style="pointer-events: auto;"><option value="Moradia">🏡 Moradia</option><option value="Alimentação">🛒 Alimentação</option><option value="Transporte">🚗 Transporte</option><option value="Saúde">🩺 Saúde</option><option value="Lazer">🎉 Lazer</option><option value="Empréstimo">🏦 Empréstimo</option><option value="Serviços / Assinaturas">📱 Serviços / Assinaturas</option><option value="Outros">📌 Outros</option></select>
+            <select id="billCategory"><option value="Moradia">🏡 Moradia</option><option value="Alimentação">🛒 Alimentação</option><option value="Transporte">🚗 Transporte</option><option value="Saúde">🩺 Saúde</option><option value="Lazer">🎉 Lazer</option><option value="Empréstimo">🏦 Empréstimo</option><option value="Serviços / Assinaturas">📱 Serviços / Assinaturas</option><option value="Outros">📌 Outros</option></select>
           </div>
 
           <div class="field">
             <label for="billAmount">Valor (R$)</label>
-            <input type="number" id="billAmount" inputmode="decimal" step="0.01" min="0.01" required="" placeholder="0,00" style="pointer-events: auto;">
+            <input type="number" id="billAmount" inputmode="decimal" step="0.01" min="0.01" required="" placeholder="0,00">
           </div>
 
           <div class="field">
             <label for="billDueDate">Data de vencimento</label>
-            <input type="date" id="billDueDate" required="" style="pointer-events: auto;">
+            <input type="date" id="billDueDate" required="">
           </div>
 
           <div class="field">
             <label for="billPaymentDate">Data de pagamento</label>
-            <input type="date" id="billPaymentDate" style="pointer-events: auto;">
+            <input type="date" id="billPaymentDate">
           </div>
 
           <div class="field">
             <label for="billStatus">Status</label>
-            <select id="billStatus" style="pointer-events: auto;">
+            <select id="billStatus">
               <option value="unpaid">Não Paga</option>
               <option value="paid">Paga</option>
             </select>
@@ -1382,7 +1421,7 @@
 
           <div class="field">
             <label for="billMethod">Como foi paga</label>
-            <select id="billMethod" style="pointer-events: auto;">
+            <select id="billMethod">
               <option value=""></option>
               <option value="Pix">Pix</option>
               <option value="Cartão de Crédito">Cartão de Crédito</option>
@@ -1394,7 +1433,7 @@
 
           <div class="field">
             <label for="billPayer">Paga por quem</label>
-            <select id="billPayer" style="pointer-events: auto;">
+            <select id="billPayer">
               <option value=""></option>
               <option value="Wecsley">Wecsley</option>
               <option value="Bruna">Bruna</option>
@@ -1402,27 +1441,45 @@
           </div>
 
           <div class="col-full" style="margin-top:4px;">
-            <button type="submit" class="btn-gold" id="submitBillBtn" style="pointer-events: auto;">Salvar Conta</button>
+            <button type="submit" class="btn-gold" id="submitBillBtn">Salvar Conta</button>
           </div>
         </form>
       </section>
     </div>
 
-    <!-- 5. SALVAMENTO SEGURO NO INDEX.HTML -->
     <section class="card save-card">
-      <button type="button" class="btn-save-main" id="saveAllBtn" style="pointer-events: auto;">
-        💾 Salvar Dados no Aparelho / Baixar index.html
-      </button>
+      <button type="button" class="btn-save-main" id="saveAllBtn" disabled="">⏳ Enviando para wecsleyms-jpg/CONTAS_WB...</button>
 
-      <div style="font-size:0.74rem; color:var(--muted); text-align:center;" id="lastSavedText">✅ Salvo neste aparelho às 19:31. Clique acima para atualizar o arquivo index.html.</div>
+      <div class="token-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label for="ghTokenInput" style="font-size:0.75rem; font-weight:700; color:#cbd5e1;">
+            🔑 Token GitHub (salvo apenas neste navegador)
+          </label>
+          <button type="button" class="btn-ghost" id="clearTokenBtn" style="min-height:28px; padding:3px 9px; font-size:0.72rem;">
+            Limpar Token
+          </button>
+        </div>
+        <div class="token-row">
+          <input type="password" id="ghTokenInput" placeholder="Cole seu Fine-grained PAT (Contents: Read &amp; Write)" autocomplete="off">
+          <button type="button" class="btn-ghost" id="downloadBackupBtn" style="min-height:44px; white-space:nowrap;">
+            ⬇️ Baixar .html
+          </button>
+        </div>
+      </div>
+
+      <div style="font-size:0.74rem; color:var(--muted); text-align:center;" id="lastSavedText">✅ Salvo neste aparelho às 22:40. Clique em "Salvar alterações no GitHub" para publicar.</div>
     </section>
   </main>
 
-  <div id="toast" class="toast">Conta atualizada!</div>
+  <div id="toast" class="toast">Informe seu Token do GitHub para salvar direto no repositório.</div>
 
-  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797460287541}</script>
+  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"75d2f9d9-99c9-46f1-815f-5a0f2c810e77","name":"TESTE","category":"Outros","amount":111,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797471619898}</script>
   <script>
     const STORAGE_KEY = "contas_casa_wecsley_bruna_v1";
+    const GH_TOKEN_KEY = "contas_casa_gh_pat_v1";
+    const GH_OWNER = "wecsleyms-jpg";
+    const GH_REPO = "CONTAS_WB";
+    const GH_PATH = "index.html";
 
     const CATEGORIES = [
       { name: "Moradia", icon: "🏡", color: "#38bdf8" },
@@ -1461,9 +1518,11 @@
     let statusFilter = "all";
     let payerFilter = "all";
     let categoryFilter = "all";
-    let indexFileHandle = null;
 
     const lastSavedText = document.getElementById("lastSavedText");
+    const ghTokenInput = document.getElementById("ghTokenInput");
+    const clearTokenBtn = document.getElementById("clearTokenBtn");
+    const downloadBackupBtn = document.getElementById("downloadBackupBtn");
 
     const monthPicker = document.getElementById("monthPicker");
     const repeatPrevBtn = document.getElementById("repeatPrevBtn");
@@ -1504,6 +1563,25 @@
     const billPayerInput = document.getElementById("billPayer");
     const saveAllBtn = document.getElementById("saveAllBtn");
     const toastEl = document.getElementById("toast");
+
+    try {
+      const savedToken = localStorage.getItem(GH_TOKEN_KEY);
+      if (savedToken) ghTokenInput.value = savedToken;
+    } catch (e) {}
+
+    ghTokenInput.addEventListener("input", () => {
+      try {
+        const val = ghTokenInput.value.trim();
+        if (val) localStorage.setItem(GH_TOKEN_KEY, val);
+        else localStorage.removeItem(GH_TOKEN_KEY);
+      } catch (e) {}
+    });
+
+    clearTokenBtn.addEventListener("click", () => {
+      ghTokenInput.value = "";
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+      showToast("Token removido deste navegador.");
+    });
 
     function getCurrentMonthKey() {
       const now = new Date();
@@ -1594,18 +1672,56 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        lastSavedText.textContent = `✅ Salvo neste aparelho às ${nowStr}. Clique acima para atualizar o arquivo index.html.`;
+        lastSavedText.textContent = `✅ Salvo neste aparelho às ${nowStr}. Clique em "Salvar alterações no GitHub" para publicar.`;
       } catch (e) {}
     }
 
-    // Atualiza APENAS o JSON dentro da tag <script id="app-data-store" type="application/json">
-    // Nunca altera ou duplica scripts JavaScript executáveis (evita que o arquivo pare de funcionar ao reabrir!)
     function buildHtmlWithEmbeddedState() {
       const storeEl = document.getElementById("app-data-store");
       if (storeEl) {
         storeEl.textContent = JSON.stringify(state);
       }
       return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    async function pushIndexHtmlToGitHub(htmlContent, token) {
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      };
+
+      const getResp = await fetch(apiUrl, { headers, cache: "no-store" });
+      if (!getResp.ok) {
+        const errBody = await getResp.text().catch(() => "");
+        throw new Error(`Falha ao consultar index.html (${getResp.status}): ${errBody}`);
+      }
+      const fileInfo = await getResp.json();
+
+      const putResp = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: `Atualiza contas (${new Date().toLocaleString("pt-BR")})`,
+          content: utf8ToBase64(htmlContent),
+          sha: fileInfo.sha
+        })
+      });
+
+      if (!putResp.ok) {
+        const errBody = await putResp.text().catch(() => "");
+        throw new Error(`Falha ao salvar no GitHub (${putResp.status}): ${errBody}`);
+      }
     }
 
     function ensureMonthData(monthKey) {
@@ -1656,17 +1772,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
-    }
-
-    function unlockAllControls() {
-      try {
-        document.querySelectorAll("input, select, button, textarea").forEach((el) => {
-          el.disabled = false;
-          if ("readOnly" in el) el.readOnly = false;
-          el.style.pointerEvents = "auto";
-        });
-      } catch (e) {}
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
     }
 
     function initCategories() {
@@ -1691,12 +1797,6 @@
       window.location.reload();
     });
 
-    window.addEventListener("focus", unlockAllControls);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) unlockAllControls();
-    });
-
-    // DELEGAÇÃO DE EVENTOS PARA FILTROS E AÇÕES NAS LISTAS
     categoryFilterGroupEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-cat-filter]");
       if (!btn) return;
@@ -1945,70 +2045,53 @@
       render();
     });
 
-    saveAllBtn.addEventListener("click", async () => {
+    downloadBackupBtn.addEventListener("click", () => {
       handleSalaryChange();
-      unlockAllControls();
-
-      let updatedHtml = "";
-      try {
-        updatedHtml = buildHtmlWithEmbeddedState();
-      } catch (e) {}
-
-      if (updatedHtml && "showSaveFilePicker" in window) {
-        try {
-          if (!indexFileHandle) {
-            indexFileHandle = await window.showSaveFilePicker({
-              suggestedName: "index.html",
-              types: [{
-                description: "Arquivo HTML",
-                accept: { "text/html": [".html"] }
-              }]
-            });
-          }
-          const writable = await indexFileHandle.createWritable();
-          await writable.write(updatedHtml);
-          await writable.close();
-
-          const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-          lastSavedText.textContent = `✅ Gravado no index.html às ${nowStr}. Tudo continua liberado para novas alterações.`;
-          unlockAllControls();
-          showToast("✅ Dados gravados no index.html!");
-          return;
-        } catch (err) {
-          indexFileHandle = null;
-          unlockAllControls();
-          if (err && err.name === "AbortError") {
-            showToast("✅ Salvo neste aparelho.");
-            return;
-          }
-        }
-      }
-
-      if (updatedHtml) {
-        try {
-          const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "index.html";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-          const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-          lastSavedText.textContent = `✅ Salvo neste aparelho e baixado index.html às ${nowStr}.`;
-          unlockAllControls();
-          showToast("✅ Salvo e baixado index.html atualizado!");
-          return;
-        } catch (e) {}
-      }
-
-      unlockAllControls();
-      showToast("✅ Dados salvos neste aparelho!");
+      const html = buildHtmlWithEmbeddedState();
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("Arquivo index.html baixado!");
     });
 
-    // CALENDÁRIO APENAS VISUALIZAÇÃO (SEM EVENTO DE CLIQUE)
+    saveAllBtn.addEventListener("click", async () => {
+      handleSalaryChange();
+      const token = ghTokenInput.value.trim();
+      if (!token) {
+        ghTokenInput.focus();
+        showToast("Informe seu Token do GitHub para salvar direto no repositório.");
+        return;
+      }
+
+      try {
+        localStorage.setItem(GH_TOKEN_KEY, token);
+      } catch (e) {}
+
+      saveAllBtn.disabled = true;
+      const originalText = saveAllBtn.textContent;
+      saveAllBtn.textContent = "⏳ Enviando para wecsleyms-jpg/CONTAS_WB...";
+
+      try {
+        const htmlContent = buildHtmlWithEmbeddedState();
+        await pushIndexHtmlToGitHub(htmlContent, token);
+        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        lastSavedText.textContent = `✅ Enviado ao GitHub às ${nowStr}. O GitHub Pages atualiza o site em ~1-2 min.`;
+        showToast("✅ Alterações salvas direto no index.html do GitHub!");
+      } catch (err) {
+        lastSavedText.textContent = `⚠️ Erro ao enviar ao GitHub: ${err.message}`;
+        showToast("❌ Não foi possível salvar no GitHub. Verifique o token.");
+      } finally {
+        saveAllBtn.disabled = false;
+        saveAllBtn.textContent = originalText;
+      }
+    });
+
     function renderCalendar(monthKey, bills) {
       calendarTitleEl.textContent = `🗓️ Calendário • ${formatMonthTitle(monthKey)}`;
 
@@ -2212,15 +2295,10 @@
           `;
         })
         .join("");
-
-      unlockAllControls();
     }
 
     initCategories();
     billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
     render();
-    unlockAllControls();
   </script>
-
-
 </body></html>
