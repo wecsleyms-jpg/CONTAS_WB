@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
   <meta charset="UTF-8">
- <!DOCTYPE html>
-<html lang="pt-BR"><head>
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -454,110 +451,43 @@
       margin-top: 8px;
     }
 
-    .cat-analytics-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      align-items: center;
-    }
-    @media (min-width: 780px) {
-      .cat-analytics-layout {
-        grid-template-columns: 310px 1fr;
-        gap: 18px;
-      }
-    }
-
-    .donut-card {
-      background: rgba(8, 19, 38, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .donut-wrap {
-      position: relative;
-      width: 196px;
-      height: 196px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .donut-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      text-align: center;
-      padding: 0 24px;
-    }
-
-    .donut-center-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-
-    .donut-center-val {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: #facc15;
-      margin-top: 2px;
-    }
-
-    .donut-legend {
+    .sankey-panel {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 170px;
-      overflow-y: auto;
-      padding-right: 2px;
+      background: linear-gradient(180deg, rgba(7, 18, 36, 0.85) 0%, rgba(10, 25, 50, 0.75) 100%);
+      border: 1px solid rgba(56, 97, 163, 0.42);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
-    .donut-legend-item {
+    .sankey-top-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.76rem;
-      padding: 4px 6px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .donut-legend-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: #e2e8f0;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      color: #cbd5e1;
       font-weight: 700;
-      min-width: 0;
     }
 
-    .donut-legend-name {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .sankey-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .donut-legend-val {
-      font-weight: 800;
-      color: #facc15;
-      white-space: nowrap;
+    .sankey-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
     }
 
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (min-width: 520px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 560px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 860px) { .cat-grid { grid-template-columns: repeat(5, 1fr); } }
 
     .cat-box { background: rgba(8, 19, 38, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
     .cat-box-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #e2e8f0; gap: 4px; }
@@ -860,19 +790,16 @@
             ➕ Criar Categoria
           </button>
         </div>
-        <div class="cat-analytics-layout">
-          <div class="donut-card">
-            <div class="donut-wrap">
-              <canvas id="categoryDonutCanvas" width="196" height="196" aria-label="Gráfico de gastos por categoria"></canvas>
-              <div class="donut-center">
-                <span class="donut-center-label">Total Gastos</span>
-                <span class="donut-center-val" id="donutCenterTotal">R$&nbsp;0,00</span>
-              </div>
-            </div>
-            <div class="donut-legend" id="categoryDonutLegend"></div>
+
+        <div class="sankey-panel">
+          <div class="sankey-top-meta">
+            <span>🔀 Fluxo Financeiro (Sankey) • Entradas → Contas → Categorias</span>
+            <span id="sankeySummaryBadge" style="color:#facc15;"></span>
           </div>
-          <div class="cat-grid" id="categoriesSummary"></div>
+          <div class="sankey-svg-wrap" id="categorySankeyWrap"></div>
         </div>
+
+        <div class="cat-grid" id="categoriesSummary"></div>
       </section>
     </div>
 
@@ -1122,9 +1049,8 @@
     const calendarTitleEl = document.getElementById("calendarTitle");
     const monthCalendarEl = document.getElementById("monthCalendar");
     const categoriesSummaryEl = document.getElementById("categoriesSummary");
-    const categoryDonutCanvas = document.getElementById("categoryDonutCanvas");
-    const categoryDonutLegendEl = document.getElementById("categoryDonutLegend");
-    const donutCenterTotalEl = document.getElementById("donutCenterTotal");
+    const categorySankeyWrapEl = document.getElementById("categorySankeyWrap");
+    const sankeySummaryBadgeEl = document.getElementById("sankeySummaryBadge");
     const categoryFilterGroupEl = document.getElementById("categoryFilterGroup");
     const periodLabelTextEl = document.getElementById("periodLabelText");
     const periodTotalsTextEl = document.getElementById("periodTotalsText");
@@ -1745,65 +1671,181 @@
       render();
     });
 
-    function renderCategoryDonut(cats, catTotals, totalBills) {
-      donutCenterTotalEl.textContent = formatBRL(totalBills);
-      if (!categoryDonutCanvas) return;
+    function sankeyRibbonPath(x0, y0Top, y0Bot, x1, y1Top, y1Bot) {
+      const midX = (x0 + x1) / 2;
+      return [
+        `M ${x0.toFixed(2)} ${y0Top.toFixed(2)}`,
+        `C ${midX.toFixed(2)} ${y0Top.toFixed(2)}, ${midX.toFixed(2)} ${y1Top.toFixed(2)}, ${x1.toFixed(2)} ${y1Top.toFixed(2)}`,
+        `L ${x1.toFixed(2)} ${y1Bot.toFixed(2)}`,
+        `C ${midX.toFixed(2)} ${y1Bot.toFixed(2)}, ${midX.toFixed(2)} ${y0Bot.toFixed(2)}, ${x0.toFixed(2)} ${y0Bot.toFixed(2)}`,
+        "Z"
+      ].join(" ");
+    }
 
-      const ctx = categoryDonutCanvas.getContext("2d");
-      const size = categoryDonutCanvas.width;
-      const cx = size / 2;
-      const cy = size / 2;
-      const outerR = size / 2 - 10;
-      const innerR = outerR * 0.64;
+    function renderCategorySankey(cats, catTotals, totalBills, totalIncome) {
+      if (!categorySankeyWrapEl) return;
 
-      ctx.clearRect(0, 0, size, size);
-
-      const activeItems = cats
+      const activeCats = cats
         .map((c) => ({ ...c, val: catTotals[c.name.toLowerCase()] || 0 }))
         .filter((item) => item.val > 0)
         .sort((a, b) => b.val - a.val);
 
-      if (!activeItems.length || totalBills <= 0) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, (outerR + innerR) / 2, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
-        ctx.lineWidth = outerR - innerR;
-        ctx.stroke();
-        categoryDonutLegendEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.75rem; padding:8px;">Sem gastos lançados no mês.</div>`;
+      if (totalBills <= 0 && totalIncome <= 0) {
+        sankeySummaryBadgeEl.textContent = "Sem movimentação no mês";
+        categorySankeyWrapEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.8rem; padding:20px 10px;">Adicione salários ou contas para visualizar o diagrama de Sankey.</div>`;
         return;
       }
 
-      let startAngle = -Math.PI / 2;
-      const gapAngle = activeItems.length > 1 ? 0.025 : 0;
+      const surplus = Math.max(0, totalIncome - totalBills);
+      const deficit = Math.max(0, totalBills - totalIncome);
 
-      activeItems.forEach((item) => {
-        const sliceAngle = (item.val / totalBills) * Math.PI * 2;
-        const drawAngle = Math.max(0.001, sliceAngle - gapAngle);
+      sankeySummaryBadgeEl.textContent = `Entradas: ${formatBRL(totalIncome)} • Contas: ${formatBRL(totalBills)}`;
 
-        ctx.beginPath();
-        ctx.arc(cx, cy, (outerR + innerR) / 2, startAngle + gapAngle / 2, startAngle + gapAngle / 2 + drawAngle);
-        ctx.strokeStyle = item.color;
-        ctx.lineWidth = outerR - innerR;
-        ctx.lineCap = "round";
-        ctx.stroke();
+      const rightNodes = activeCats.map((item) => ({
+        id: item.name,
+        label: item.name,
+        icon: item.icon,
+        value: item.val,
+        color: item.color,
+        isSurplus: false
+      }));
 
-        startAngle += sliceAngle;
+      if (surplus > 0) {
+        rightNodes.push({
+          id: "__surplus__",
+          label: "Sobra / Saldo",
+          icon: "💚",
+          value: surplus,
+          color: "#10b981",
+          isSurplus: true
+        });
+      }
+
+      const width = 920;
+      const topPad = 24;
+      const bottomPad = 20;
+      const nodeW = 16;
+      const col1X = 148;
+      const col2X = 435;
+      const col3X = 700;
+
+      const rightCount = Math.max(1, rightNodes.length);
+      const height = Math.max(250, topPad + bottomPad + rightCount * 38);
+      const usableH = height - topPad - bottomPad;
+
+      const leftItems = [];
+      if (totalIncome > 0) {
+        leftItems.push({ label: "Entradas", value: totalIncome, color: "#10b981" });
+      }
+      if (deficit > 0) {
+        leftItems.push({ label: "Déficit / Falta", value: deficit, color: "#ef4444" });
+      }
+      if (!leftItems.length) {
+        leftItems.push({ label: "Sem Entradas", value: Math.max(totalBills, 1), color: "#64748b" });
+      }
+
+      const leftTotalVal = leftItems.reduce((acc, it) => acc + it.value, 0) || 1;
+      const leftGap = leftItems.length > 1 ? 14 : 0;
+      const leftAvailH = Math.max(60, usableH - leftGap * (leftItems.length - 1));
+
+      let curLeftY = topPad;
+      const leftRects = leftItems.map((it) => {
+        const h = Math.max(18, (it.value / leftTotalVal) * leftAvailH);
+        const rect = { ...it, x: col1X, y: curLeftY, h };
+        curLeftY += h + leftGap;
+        return rect;
       });
 
-      categoryDonutLegendEl.innerHTML = activeItems
-        .map((item) => {
-          const pct = ((item.val / totalBills) * 100).toFixed(0);
-          return `
-            <div class="donut-legend-item">
-              <div class="donut-legend-left">
-                <span style="width:9px; height:9px; border-radius:50%; background:${item.color}; flex-shrink:0;"></span>
-                <span class="donut-legend-name">${item.icon} ${escapeHtml(item.name)} (${pct}%)</span>
-              </div>
-              <span class="donut-legend-val">${formatBRL(item.val)}</span>
-            </div>
+      const midTotalVal = Math.max(totalBills + surplus, 1);
+      const midH = totalBills > 0 ? Math.max(24, (totalBills / midTotalVal) * usableH * 0.78) : 24;
+      const midY = topPad + (usableH - midH) / 2;
+
+      const rightGap = rightNodes.length > 1 ? 8 : 0;
+      const rightAvailH = Math.max(50, usableH - rightGap * (rightNodes.length - 1));
+      const rightTotalVal = rightNodes.reduce((acc, n) => acc + n.value, 0) || 1;
+
+      let curRightY = topPad;
+      const rightRects = rightNodes.map((n) => {
+        const h = Math.max(16, (n.value / rightTotalVal) * rightAvailH);
+        const rect = { ...n, x: col3X, y: curRightY, h };
+        curRightY += h + rightGap;
+        return rect;
+      });
+
+      let pathsSvg = "";
+      let midCursorY = midY;
+
+      leftRects.forEach((lr) => {
+        const shareOnMid = totalBills > 0 ? Math.min(midH, (lr.value / leftTotalVal) * midH) : midH;
+        if (shareOnMid > 0.5) {
+          pathsSvg += `
+            <path d="${sankeyRibbonPath(lr.x + nodeW, lr.y, lr.y + lr.h, col2X, midCursorY, midCursorY + shareOnMid)}"
+                  fill="${lr.color}" fill-opacity="0.28" stroke="${lr.color}" stroke-opacity="0.45" stroke-width="0.75">
+              <title>${escapeHtml(lr.label)} → Total Contas: ${formatBRL(lr.value)}</title>
+            </path>
           `;
-        })
-        .join("");
+          midCursorY += shareOnMid;
+        }
+      });
+
+      let rightFlowCursorY = midY;
+      rightRects.forEach((rr) => {
+        const flowH = totalBills > 0
+          ? Math.max(4, (rr.value / (totalBills || 1)) * midH)
+          : rr.h;
+        const startY0 = rr.isSurplus ? (leftRects[0]?.y || topPad) : rightFlowCursorY;
+        const startY1 = rr.isSurplus ? startY0 + Math.min(leftRects[0]?.h || rr.h, rr.h) : Math.min(midY + midH, rightFlowCursorY + flowH);
+        const startX = rr.isSurplus ? (col1X + nodeW) : (col2X + nodeW);
+
+        if (!rr.isSurplus) {
+          rightFlowCursorY = startY1;
+        }
+
+        const pct = totalBills > 0 ? ((rr.value / totalBills) * 100).toFixed(0) : "0";
+        pathsSvg += `
+          <path d="${sankeyRibbonPath(startX, startY0, startY1, rr.x, rr.y, rr.y + rr.h)}"
+                fill="${rr.color}" fill-opacity="0.34" stroke="${rr.color}" stroke-opacity="0.65" stroke-width="0.8">
+            <title>${escapeHtml(rr.label)}: ${formatBRL(rr.value)} (${pct}%)</title>
+          </path>
+        `;
+      });
+
+      const leftNodesSvg = leftRects.map((lr) => `
+        <g>
+          <rect x="${lr.x}" y="${lr.y}" width="${nodeW}" height="${lr.h}" rx="5" fill="${lr.color}" />
+          <text x="${lr.x - 10}" y="${lr.y + lr.h / 2 - 4}" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="800">${escapeHtml(lr.label)}</text>
+          <text x="${lr.x - 10}" y="${lr.y + lr.h / 2 + 11}" text-anchor="end" fill="#facc15" font-size="11.5" font-weight="900">${formatBRL(lr.value)}</text>
+        </g>
+      `).join("");
+
+      const midNodeSvg = `
+        <g>
+          <rect x="${col2X}" y="${midY}" width="${nodeW}" height="${midH}" rx="5" fill="#f59e0b" />
+          <text x="${col2X + nodeW / 2}" y="${midY - 8}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Total Contas</text>
+          <text x="${col2X + nodeW / 2}" y="${midY + midH + 15}" text-anchor="middle" fill="#facc15" font-size="12" font-weight="900">${formatBRL(totalBills)}</text>
+        </g>
+      `;
+
+      const rightNodesSvg = rightRects.map((rr) => {
+        const pct = totalBills > 0 ? ((rr.value / totalBills) * 100).toFixed(0) : "0";
+        const subText = rr.isSurplus ? formatBRL(rr.value) : `${formatBRL(rr.value)} (${pct}%)`;
+        return `
+          <g>
+            <rect x="${rr.x}" y="${rr.y}" width="${nodeW}" height="${rr.h}" rx="5" fill="${rr.color}" />
+            <text x="${rr.x + nodeW + 10}" y="${rr.y + rr.h / 2 - 3}" text-anchor="start" fill="#f8fafc" font-size="11.5" font-weight="800">${rr.icon} ${escapeHtml(rr.label)}</text>
+            <text x="${rr.x + nodeW + 10}" y="${rr.y + rr.h / 2 + 11}" text-anchor="start" fill="${rr.isSurplus ? "#34d399" : "#facc15"}" font-size="11.5" font-weight="900">${subText}</text>
+          </g>
+        `;
+      }).join("");
+
+      categorySankeyWrapEl.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Diagrama de Sankey financeiro por categoria">
+          <g>${pathsSvg}</g>
+          <g>${leftNodesSvg}</g>
+          <g>${midNodeSvg}</g>
+          <g>${rightNodesSvg}</g>
+        </svg>
+      `;
     }
 
     function renderCalendar(monthKey, bills) {
@@ -1931,6 +1973,8 @@
       document.getElementById("balanceBruna").textContent = formatBRL(salB + extB - billsB);
       document.getElementById("totalBillsTop").textContent = formatBRL(totalBills);
 
+      renderCategorySankey(cats, catTotals, totalBills, totalIncome);
+
       categoriesSummaryEl.innerHTML = cats.map((c) => {
         const val = catTotals[c.name.toLowerCase()] || 0;
         const pct = totalBills > 0 ? Math.min(100, (val / totalBills) * 100) : 0;
@@ -1946,7 +1990,6 @@
         `;
       }).join("");
 
-      renderCategoryDonut(cats, catTotals, totalBills);
       renderCalendar(state.selectedMonth, data.bills);
 
       const filtered = data.bills
