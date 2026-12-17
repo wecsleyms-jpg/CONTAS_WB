@@ -35,6 +35,16 @@
       "name": "💞Beleza",
       "icon": "🏷️",
       "color": "#60a5fa"
+    },
+    {
+      "name": "🍺 Distribuidora",
+      "icon": "🏷️",
+      "color": "#4ade80"
+    },
+    {
+      "name": "🍺 Riba",
+      "icon": "🏷️",
+      "color": "#facc15"
     }
   ],
   "months": {
@@ -385,6 +395,72 @@
           "status": "paid",
           "method": "Pix",
           "payer": "Bruna"
+        },
+        {
+          "id": "90483b00-48db-48d2-a98e-9a2445e6cb42",
+          "name": "TECIDO ROUPA APRESENTAÇÃO HEITOR",
+          "category": "Avulsos",
+          "amount": 53,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "3e040eb4-e09d-44a2-9d54-99461b96cf35",
+          "name": "LANCHE CMI",
+          "category": "Avulsos",
+          "amount": 5,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "63fca48c-6cb5-4665-846b-a739d0a96ffe",
+          "name": "CACAU SHOW",
+          "category": "Avulsos",
+          "amount": 22,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "c08c3608-955b-44aa-b494-ca67e3633030",
+          "name": "CONVENIENCIA (BRUNA E HEITOR)",
+          "category": "Avulsos",
+          "amount": 32,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "8ed81a7d-a8ca-4742-b4fb-5a5b21c7afcb",
+          "name": "HERMANOS",
+          "category": "🍺 Distribuidora",
+          "amount": 15,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
+        },
+        {
+          "id": "db5b2d5a-36da-44fc-8b9d-6b6606985f27",
+          "name": "RIBA",
+          "category": "🍺 Riba",
+          "amount": 110,
+          "dueDate": "2026-12-10",
+          "paymentDate": "2026-12-10",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
         }
       ]
     },
@@ -405,5 +481,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797537402874
+  "updatedAt": 1797538274863
 }
