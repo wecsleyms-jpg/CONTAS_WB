@@ -21,7 +21,7 @@
     "2026-12": {
       "salaries": {
         "Wecsley": 4173.76,
-        "Bruna": 0
+        "Bruna": 3573.6
       },
       "extraIncomes": [],
       "bills": [
@@ -123,6 +123,17 @@
           "status": "unpaid",
           "method": "",
           "payer": ""
+        },
+        {
+          "id": "2df38b17-ce52-4e61-897e-c5c6a5028c0d",
+          "name": "ALTMIX (HAVAIANA DAVI E COISAS HEITOR)",
+          "category": "Avulsos",
+          "amount": 190,
+          "dueDate": "2026-12-05",
+          "paymentDate": "2026-12-05",
+          "status": "paid",
+          "method": "Pix",
+          "payer": "Bruna"
         }
       ]
     },
@@ -143,5 +154,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797534943867
+  "updatedAt": 1797535454230
 }
