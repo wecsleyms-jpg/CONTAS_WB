@@ -106,20 +106,9 @@
           "status": "unpaid",
           "method": "",
           "payer": ""
-        },
-        {
-          "id": "052db012-c319-4195-ae11-7243a49aad83",
-          "name": "TESTE 4",
-          "category": "Moradia",
-          "amount": 400,
-          "dueDate": "2026-12-10",
-          "paymentDate": "",
-          "status": "unpaid",
-          "method": "",
-          "payer": ""
         }
       ]
     }
   },
-  "updatedAt": 1797532452076
+  "updatedAt": 1797532562877
 }
