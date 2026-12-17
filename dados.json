@@ -108,7 +108,15 @@
           "payer": ""
         }
       ]
+    },
+    "2027-01": {
+      "salaries": {
+        "Wecsley": 0,
+        "Bruna": 0
+      },
+      "extraIncomes": [],
+      "bills": []
     }
   },
-  "updatedAt": 1797533131638
+  "updatedAt": 1797533092870
 }
