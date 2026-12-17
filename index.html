@@ -129,21 +129,6 @@
       gap: 5px;
     }
 
-    .btn-reload-pill {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-      border-radius: 12px;
-      padding: 7px 11px;
-      min-height: 38px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
     .btn-install {
       background: linear-gradient(135deg, #d4af37, #b88a1e);
       color: #081326;
@@ -233,7 +218,7 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; }
 
-    input[type="text"], input[type="number"], input[type="date"], input[type="password"], select {
+    input[type="text"], input[type="number"], input[type="date"], select {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
@@ -515,41 +500,6 @@
     .btn-unpaid-toggle { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
     .btn-del { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
 
-    .save-card {
-      background: linear-gradient(145deg, #10284c 0%, #0b1c36 100%);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-save-main {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #ffffff;
-      min-height: 50px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      width: 100%;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
-    }
-
-    .token-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: rgba(7, 18, 36, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .token-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
     .toast {
       position: fixed;
       top: 72px;
@@ -598,9 +548,6 @@
         <button type="button" class="btn-icon-pill" id="repeatPrevBtn" title="Repetir mês anterior">
           🔁 Repetir
         </button>
-        <button type="button" class="btn-reload-pill" id="syncReloadBtn" title="Recarregar página">
-          🔄 Atualizar
-        </button>
         <button type="button" class="btn-install" id="installAppBtn">
           📲 Instalar App
         </button>
@@ -614,11 +561,11 @@
         <div class="hero-top">
           <div>
             <div class="hero-label">Saldo Geral do Mês</div>
-            <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.435,79</div>
-            <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.435,79</div>
+            <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.324,79</div>
+            <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.324,79</div>
           </div>
           <div style="text-align:right;">
-            <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.962,19</span>
+            <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.851,19</span>
             <div style="margin-top:4px;">
               <span class="tag tag-paid" id="paidBadgeTop">Pago: R$&nbsp;4.473,60</span>
             </div>
@@ -636,7 +583,7 @@
           </div>
           <div class="mini-stat">
             <div class="mini-stat-label">Total Contas</div>
-            <div class="mini-stat-val" id="totalBillsTop">R$&nbsp;8.435,79</div>
+            <div class="mini-stat-val" id="totalBillsTop">R$&nbsp;8.324,79</div>
           </div>
         </div>
       </section>
@@ -695,79 +642,7 @@
         <div class="card-header">
           <span class="card-title">📊 Gastos por Categoria</span>
         </div>
-        <div class="cat-grid" id="categoriesSummary">
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>🏡 Moradia</span>
-              <span>24%</span>
-            </div>
-            <div class="cat-box-val">R$&nbsp;2.042,19</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:24.208639617629178%; background:#38bdf8;"></div></div>
-          </div>
-        
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>🛒 Alimentação</span>
-              <span>0%</span>
-            </div>
-            <div class="cat-box-val">R$&nbsp;0,00</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:0%; background:#34d399;"></div></div>
-          </div>
-        
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>🚗 Transporte</span>
-              <span>1%</span>
-            </div>
-            <div class="cat-box-val">R$&nbsp;113,85</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:1.3496068536556742%; background:#fbbf24;"></div></div>
-          </div>
-        
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>🩺 Saúde</span>
-              <span>7%</span>
-            </div>
-            <div class="cat-box-val">R$&nbsp;613,56</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:7.273296276934348%; background:#f472b6;"></div></div>
-          </div>
-        
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>🎉 Lazer</span>
-              <span>0%</span>
-            </div>
-            <div class="cat-box-val">R$&nbsp;0,00</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:0%; background:#c084fc;"></div></div>
-          </div>
-        
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>🏦 Empréstimo</span>
-              <span>18%</span>
-            </div>
-            <div class="cat-box-val">R$&nbsp;1.517,85</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:17.992979910595214%; background:#fb923c;"></div></div>
-          </div>
-        
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>📱 Serviços / Assinaturas</span>
-              <span>2%</span>
-            </div>
-            <div class="cat-box-val">R$&nbsp;154,56</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:1.8321935467810369%; background:#22d3ee;"></div></div>
-          </div>
-        
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>📌 Outros</span>
-              <span>47%</span>
-            </div>
-            <div class="cat-box-val">R$&nbsp;3.993,78</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:47.343283794404556%; background:#94a3b8;"></div></div>
-          </div>
-        </div>
+        <div class="cat-grid" id="categoriesSummary"></div>
       </section>
     </div>
 
@@ -782,295 +657,7 @@
         </div>
 
         <div class="cal-wrapper">
-          <div class="cal-grid" id="monthCalendar"><div class="cal-head">Dom</div><div class="cal-head">Seg</div><div class="cal-head">Ter</div><div class="cal-head">Qua</div><div class="cal-head">Qui</div><div class="cal-head">Sex</div><div class="cal-head">Sáb</div><div class="cal-cell empty"></div><div class="cal-cell empty"></div>
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>01</span>
-              <span class="cal-day-badge">1</span>
-            </div>
-            
-              <div class="cal-pill paid" title="EMPRÉSTIMO ITANA (PARC 5) - R$&nbsp;1.517,85">
-                EMPRÉSTIMO ITANA (PARC 5)
-              </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>02</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>03</span>
-              <span class="cal-day-badge">1</span>
-            </div>
-            
-              <div class="cal-pill paid" title="NEOENERGIA - R$&nbsp;192,19">
-                NEOENERGIA
-              </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>04</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>05</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>06</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>07</span>
-              <span class="cal-day-badge">1</span>
-            </div>
-            
-              <div class="cal-pill paid" title="CARTÃO NUBANK - R$&nbsp;2.150,00">
-                CARTÃO NUBANK
-              </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>08</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>09</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>10</span>
-              <span class="cal-day-badge">3</span>
-            </div>
-            
-              <div class="cal-pill paid" title="GEAP SAÚDE WECSLEY - R$&nbsp;613,56">
-                GEAP SAÚDE WECSLEY
-              </div>
-            
-              <div class="cal-pill unpaid" title="CARTÃO BB - R$&nbsp;1.732,78">
-                CARTÃO BB
-              </div>
-            
-              <div class="cal-pill unpaid" title="TESTE - R$&nbsp;111,00">
-                TESTE
-              </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>11</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>12</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>13</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>14</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>15</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell today">
-            <div class="cal-num">
-              <span>16</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>17</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>18</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>19</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>20</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>21</span>
-              <span class="cal-day-badge">1</span>
-            </div>
-            
-              <div class="cal-pill unpaid" title="CONTA CEL WECSLEY - R$&nbsp;104,57">
-                CONTA CEL WECSLEY
-              </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>22</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>23</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>24</span>
-              <span class="cal-day-badge">1</span>
-            </div>
-            
-              <div class="cal-pill unpaid" title="GOOGLE ONE WECSLEY - R$&nbsp;49,99">
-                GOOGLE ONE WECSLEY
-              </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>25</span>
-              <span class="cal-day-badge">1</span>
-            </div>
-            
-              <div class="cal-pill unpaid" title="ALUGUEL APTO - R$&nbsp;1.850,00">
-                ALUGUEL APTO
-              </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>26</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>27</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>28</span>
-              <span class="cal-day-badge">1</span>
-            </div>
-            
-              <div class="cal-pill unpaid" title="SEGURO CARRO - PARC 3 - R$&nbsp;113,85">
-                SEGURO CARRO - PARC 3
-              </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>29</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>30</span>
-              
-            </div>
-            
-          </div>
-        
-          <div class="cal-cell ">
-            <div class="cal-num">
-              <span>31</span>
-              
-            </div>
-            
-          </div>
-        <div class="cal-cell empty"></div><div class="cal-cell empty"></div></div>
+          <div class="cal-grid" id="monthCalendar"></div>
         </div>
         <div class="cal-hint">
           <span>ℹ️ Calendário em modo somente visualização. Use os filtros na lista de <strong>Contas</strong> abaixo para filtrar ou alterar.</span>
@@ -1086,7 +673,7 @@
 
         <div class="period-summary-bar" id="periodSummaryBar">
           <span id="periodLabelText">📅 Dezembro de 2026</span>
-          <span id="periodTotalsText">Total: R$&nbsp;8.435,79 • Pago: R$&nbsp;4.473,60 • Falta: R$&nbsp;3.962,19</span>
+          <span id="periodTotalsText">Total: R$&nbsp;8.324,79 • Pago: R$&nbsp;4.473,60 • Falta: R$&nbsp;3.851,19</span>
         </div>
 
         <div class="chips-scroll" style="margin-bottom:6px;">
@@ -1098,279 +685,9 @@
           <button type="button" class="filter-chip" data-payer-filter="Bruna">Bruna</button>
         </div>
 
-        <div class="chips-scroll" id="categoryFilterGroup"><button type="button" class="filter-chip active" data-cat-filter="all">Todas Categorias</button><button type="button" class="filter-chip" data-cat-filter="Moradia">🏡 Moradia</button><button type="button" class="filter-chip" data-cat-filter="Alimentação">🛒 Alimentação</button><button type="button" class="filter-chip" data-cat-filter="Transporte">🚗 Transporte</button><button type="button" class="filter-chip" data-cat-filter="Saúde">🩺 Saúde</button><button type="button" class="filter-chip" data-cat-filter="Lazer">🎉 Lazer</button><button type="button" class="filter-chip" data-cat-filter="Empréstimo">🏦 Empréstimo</button><button type="button" class="filter-chip" data-cat-filter="Serviços / Assinaturas">📱 Serviços / Assinaturas</button><button type="button" class="filter-chip" data-cat-filter="Outros">📌 Outros</button></div>
+        <div class="chips-scroll" id="categoryFilterGroup"></div>
 
-        <div class="bills-stack" id="billsList">
-            <div class="bill-card unpaid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">CARTÃO BB</span>
-                  <span class="tag tag-cat">📌 Outros</span>
-                  <span class="tag tag-unpaid">Não Paga</span>
-                  <span class="tag tag-overdue">Vencida</span>
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>10/12/2026</strong></span>
-                  
-                  
-                  
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;1.732,78</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75">
-                    Pagar
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="c544b0a6-7ef4-46f7-a3f7-abb403ea4d75">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card unpaid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">TESTE</span>
-                  <span class="tag tag-cat">📌 Outros</span>
-                  <span class="tag tag-unpaid">Não Paga</span>
-                  <span class="tag tag-overdue">Vencida</span>
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>10/12/2026</strong></span>
-                  
-                  
-                  
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;111,00</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="75d2f9d9-99c9-46f1-815f-5a0f2c810e77">
-                    Pagar
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="75d2f9d9-99c9-46f1-815f-5a0f2c810e77">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="75d2f9d9-99c9-46f1-815f-5a0f2c810e77">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card unpaid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">CONTA CEL WECSLEY</span>
-                  <span class="tag tag-cat">📱 Serviços / Assinaturas</span>
-                  <span class="tag tag-unpaid">Não Paga</span>
-                  
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>21/12/2026</strong></span>
-                  
-                  
-                  
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;104,57</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d">
-                    Pagar
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="9d269f0e-1872-460f-b0c5-1c1b465a9f3d">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card unpaid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">GOOGLE ONE WECSLEY</span>
-                  <span class="tag tag-cat">📱 Serviços / Assinaturas</span>
-                  <span class="tag tag-unpaid">Não Paga</span>
-                  
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>24/12/2026</strong></span>
-                  
-                  
-                  
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;49,99</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b">
-                    Pagar
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="3386cfb7-777c-4176-95cc-3a34f6379e3b">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card unpaid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">ALUGUEL APTO</span>
-                  <span class="tag tag-cat">🏡 Moradia</span>
-                  <span class="tag tag-unpaid">Não Paga</span>
-                  
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>25/12/2026</strong></span>
-                  
-                  
-                  
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;1.850,00</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="114b6bbe-2e66-4e4e-baec-976757e02aec">
-                    Pagar
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="114b6bbe-2e66-4e4e-baec-976757e02aec">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="114b6bbe-2e66-4e4e-baec-976757e02aec">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card unpaid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">SEGURO CARRO - PARC 3</span>
-                  <span class="tag tag-cat">🚗 Transporte</span>
-                  <span class="tag tag-unpaid">Não Paga</span>
-                  
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>28/12/2026</strong></span>
-                  
-                  
-                  
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;113,85</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-paid-toggle" data-toggle-bill="ccf031e2-b521-4652-9198-4a5966e4871c">
-                    Pagar
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="ccf031e2-b521-4652-9198-4a5966e4871c">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="ccf031e2-b521-4652-9198-4a5966e4871c">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card paid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">EMPRÉSTIMO ITANA (PARC 5)</span>
-                  <span class="tag tag-cat">🏦 Empréstimo</span>
-                  <span class="tag tag-paid">Paga</span>
-                  
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>01/12/2026</strong></span>
-                  <span>✅ Pago: <strong>16/12/2026</strong></span>
-                  <span>💳 Pix</span>
-                  <span>👤 Wecsley</span>
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;1.517,85</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="91632f07-3c8d-4985-bbb8-d095fb79c880">
-                    Reabrir
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="91632f07-3c8d-4985-bbb8-d095fb79c880">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="91632f07-3c8d-4985-bbb8-d095fb79c880">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card paid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">NEOENERGIA</span>
-                  <span class="tag tag-cat">🏡 Moradia</span>
-                  <span class="tag tag-paid">Paga</span>
-                  
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>03/12/2026</strong></span>
-                  <span>✅ Pago: <strong>16/12/2026</strong></span>
-                  
-                  
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;192,19</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="12f46850-0210-4a19-beef-5039da9b6e68">
-                    Reabrir
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="12f46850-0210-4a19-beef-5039da9b6e68">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="12f46850-0210-4a19-beef-5039da9b6e68">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card paid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">CARTÃO NUBANK</span>
-                  <span class="tag tag-cat">📌 Outros</span>
-                  <span class="tag tag-paid">Paga</span>
-                  
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>07/12/2026</strong></span>
-                  <span>✅ Pago: <strong>07/12/2026</strong></span>
-                  <span>💳 Pix</span>
-                  <span>👤 Bruna</span>
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;2.150,00</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea">
-                    Reabrir
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="61ff8b2c-8736-4cae-a4a0-7d3dbe491aea">🗑️</button>
-                </div>
-              </div>
-            </div>
-          
-            <div class="bill-card paid">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-title">GEAP SAÚDE WECSLEY</span>
-                  <span class="tag tag-cat">🩺 Saúde</span>
-                  <span class="tag tag-paid">Paga</span>
-                  
-                </div>
-                <div class="bill-details">
-                  <span>📅 Venc: <strong>10/12/2026</strong></span>
-                  <span>✅ Pago: <strong>16/12/2026</strong></span>
-                  <span>💳 Pix</span>
-                  <span>👤 Bruna</span>
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">R$&nbsp;613,56</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm btn-unpaid-toggle" data-toggle-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d">
-                    Reabrir
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="d3a7cbc0-068a-43b3-ac52-f2abe499711d">🗑️</button>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="bills-stack" id="billsList"></div>
       </section>
     </div>
 
@@ -1393,7 +710,7 @@
 
           <div class="field">
             <label for="billCategory">Categoria</label>
-            <select id="billCategory"><option value="Moradia">🏡 Moradia</option><option value="Alimentação">🛒 Alimentação</option><option value="Transporte">🚗 Transporte</option><option value="Saúde">🩺 Saúde</option><option value="Lazer">🎉 Lazer</option><option value="Empréstimo">🏦 Empréstimo</option><option value="Serviços / Assinaturas">📱 Serviços / Assinaturas</option><option value="Outros">📌 Outros</option></select>
+            <select id="billCategory"></select>
           </div>
 
           <div class="field">
@@ -1446,40 +763,14 @@
         </form>
       </section>
     </div>
-
-    <section class="card save-card">
-      <button type="button" class="btn-save-main" id="saveAllBtn" disabled="">⏳ Enviando para wecsleyms-jpg/CONTAS_WB...</button>
-
-      <div class="token-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <label for="ghTokenInput" style="font-size:0.75rem; font-weight:700; color:#cbd5e1;">
-            🔑 Token GitHub (salvo apenas neste navegador)
-          </label>
-          <button type="button" class="btn-ghost" id="clearTokenBtn" style="min-height:28px; padding:3px 9px; font-size:0.72rem;">
-            Limpar Token
-          </button>
-        </div>
-        <div class="token-row">
-          <input type="password" id="ghTokenInput" placeholder="Cole seu Fine-grained PAT (Contents: Read &amp; Write)" autocomplete="off">
-          <button type="button" class="btn-ghost" id="downloadBackupBtn" style="min-height:44px; white-space:nowrap;">
-            ⬇️ Baixar .html
-          </button>
-        </div>
-      </div>
-
-      <div style="font-size:0.74rem; color:var(--muted); text-align:center;" id="lastSavedText">✅ Salvo neste aparelho às 22:43. Clique em "Salvar alterações no GitHub" para publicar.</div>
-    </section>
   </main>
 
   <div id="toast" class="toast">Conta atualizada!</div>
 
-  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"75d2f9d9-99c9-46f1-815f-5a0f2c810e77","name":"TESTE","category":"Outros","amount":111,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797471821553}</script>
+  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797460287541}</script>
   <script>
     const STORAGE_KEY = "contas_casa_wecsley_bruna_v1";
-    const GH_TOKEN_KEY = "contas_casa_gh_pat_v1";
-    const GH_OWNER = "wecsleyms-jpg";
-    const GH_REPO = "CONTAS_WB";
-    const GH_PATH = "index.html";
+    const GH_DATA_PATH = "dados.json";
 
     const CATEGORIES = [
       { name: "Moradia", icon: "🏡", color: "#38bdf8" },
@@ -1514,19 +805,13 @@
       }
     });
 
-    const state = loadLocalState();
+    let state = loadLocalState();
     let statusFilter = "all";
     let payerFilter = "all";
     let categoryFilter = "all";
 
-    const lastSavedText = document.getElementById("lastSavedText");
-    const ghTokenInput = document.getElementById("ghTokenInput");
-    const clearTokenBtn = document.getElementById("clearTokenBtn");
-    const downloadBackupBtn = document.getElementById("downloadBackupBtn");
-
     const monthPicker = document.getElementById("monthPicker");
     const repeatPrevBtn = document.getElementById("repeatPrevBtn");
-    const syncReloadBtn = document.getElementById("syncReloadBtn");
     const salaryWecsleyInput = document.getElementById("salaryWecsley");
     const salaryBrunaInput = document.getElementById("salaryBruna");
     const totalIncomeDisplay = document.getElementById("totalIncomeDisplay");
@@ -1561,27 +846,7 @@
     const billStatusInput = document.getElementById("billStatus");
     const billMethodInput = document.getElementById("billMethod");
     const billPayerInput = document.getElementById("billPayer");
-    const saveAllBtn = document.getElementById("saveAllBtn");
     const toastEl = document.getElementById("toast");
-
-    try {
-      const savedToken = localStorage.getItem(GH_TOKEN_KEY);
-      if (savedToken) ghTokenInput.value = savedToken;
-    } catch (e) {}
-
-    ghTokenInput.addEventListener("input", () => {
-      try {
-        const val = ghTokenInput.value.trim();
-        if (val) localStorage.setItem(GH_TOKEN_KEY, val);
-        else localStorage.removeItem(GH_TOKEN_KEY);
-      } catch (e) {}
-    });
-
-    clearTokenBtn.addEventListener("click", () => {
-      ghTokenInput.value = "";
-      try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
-      showToast("Token removido deste navegador.");
-    });
 
     function getCurrentMonthKey() {
       const now = new Date();
@@ -1613,30 +878,30 @@
       return null;
     }
 
-    function mergeStates(localData, embeddedData) {
-      if (!localData && !embeddedData) {
+    function mergeStates(aData, bData) {
+      if (!aData && !bData) {
         return { selectedMonth: getCurrentMonthKey(), months: {}, updatedAt: 0 };
       }
-      if (!localData) {
+      if (!aData) {
         return {
-          selectedMonth: embeddedData.selectedMonth || getCurrentMonthKey(),
-          months: deepClone(embeddedData.months || {}),
-          updatedAt: Number(embeddedData.updatedAt) || 0
+          selectedMonth: bData.selectedMonth || getCurrentMonthKey(),
+          months: deepClone(bData.months || {}),
+          updatedAt: Number(bData.updatedAt) || 0
         };
       }
-      if (!embeddedData) {
+      if (!bData) {
         return {
-          selectedMonth: localData.selectedMonth || getCurrentMonthKey(),
-          months: deepClone(localData.months || {}),
-          updatedAt: Number(localData.updatedAt) || 0
+          selectedMonth: aData.selectedMonth || getCurrentMonthKey(),
+          months: deepClone(aData.months || {}),
+          updatedAt: Number(aData.updatedAt) || 0
         };
       }
 
-      const localTime = Number(localData.updatedAt) || 0;
-      const embeddedTime = Number(embeddedData.updatedAt) || 0;
+      const aTime = Number(aData.updatedAt) || 0;
+      const bTime = Number(bData.updatedAt) || 0;
 
-      const primary = embeddedTime >= localTime ? embeddedData : localData;
-      const secondary = embeddedTime >= localTime ? localData : embeddedData;
+      const primary = bTime >= aTime ? bData : aData;
+      const secondary = bTime >= aTime ? aData : bData;
 
       const mergedMonths = deepClone(secondary.months || {});
       for (const [mKey, mVal] of Object.entries(primary.months || {})) {
@@ -1646,7 +911,7 @@
       return {
         selectedMonth: primary.selectedMonth || secondary.selectedMonth || getCurrentMonthKey(),
         months: mergedMonths,
-        updatedAt: Math.max(localTime, embeddedTime)
+        updatedAt: Math.max(aTime, bTime)
       };
     }
 
@@ -1667,61 +932,29 @@
       return merged;
     }
 
+    async function fetchRemoteDadosJson() {
+      try {
+        const resp = await fetch(`./${GH_DATA_PATH}?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) return null;
+        const remoteJson = await resp.json();
+        if (!remoteJson || typeof remoteJson !== "object") return null;
+
+        state = mergeStates(state, remoteJson);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        render();
+        return remoteJson;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function saveState() {
       state.updatedAt = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        lastSavedText.textContent = `✅ Salvo neste aparelho às ${nowStr}. Clique em "Salvar alterações no GitHub" para publicar.`;
       } catch (e) {}
-    }
-
-    function buildHtmlWithEmbeddedState() {
-      const storeEl = document.getElementById("app-data-store");
-      if (storeEl) {
-        storeEl.textContent = JSON.stringify(state);
-      }
-      return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
-      return btoa(bin);
-    }
-
-    async function pushIndexHtmlToGitHub(htmlContent, token) {
-      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
-      const headers = {
-        "Accept": "application/vnd.github+json",
-        "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json"
-      };
-
-      const getResp = await fetch(apiUrl, { headers, cache: "no-store" });
-      if (!getResp.ok) {
-        const errBody = await getResp.text().catch(() => "");
-        throw new Error(`Falha ao consultar index.html (${getResp.status}): ${errBody}`);
-      }
-      const fileInfo = await getResp.json();
-
-      const putResp = await fetch(apiUrl, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify({
-          message: `Atualiza contas (${new Date().toLocaleString("pt-BR")})`,
-          content: utf8ToBase64(htmlContent),
-          sha: fileInfo.sha
-        })
-      });
-
-      if (!putResp.ok) {
-        const errBody = await putResp.text().catch(() => "");
-        throw new Error(`Falha ao salvar no GitHub (${putResp.status}): ${errBody}`);
-      }
     }
 
     function ensureMonthData(monthKey) {
@@ -1772,7 +1005,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
 
     function initCategories() {
@@ -1792,10 +1025,6 @@
       const norm = normalizeCategoryName(name);
       return CATEGORIES.find((c) => c.name === norm) || CATEGORIES[CATEGORIES.length - 1];
     }
-
-    syncReloadBtn.addEventListener("click", () => {
-      window.location.reload();
-    });
 
     categoryFilterGroupEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-cat-filter]");
@@ -2045,53 +1274,6 @@
       render();
     });
 
-    downloadBackupBtn.addEventListener("click", () => {
-      handleSalaryChange();
-      const html = buildHtmlWithEmbeddedState();
-      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast("Arquivo index.html baixado!");
-    });
-
-    saveAllBtn.addEventListener("click", async () => {
-      handleSalaryChange();
-      const token = ghTokenInput.value.trim();
-      if (!token) {
-        ghTokenInput.focus();
-        showToast("Informe seu Token do GitHub para salvar direto no repositório.");
-        return;
-      }
-
-      try {
-        localStorage.setItem(GH_TOKEN_KEY, token);
-      } catch (e) {}
-
-      saveAllBtn.disabled = true;
-      const originalText = saveAllBtn.textContent;
-      saveAllBtn.textContent = "⏳ Enviando para wecsleyms-jpg/CONTAS_WB...";
-
-      try {
-        const htmlContent = buildHtmlWithEmbeddedState();
-        await pushIndexHtmlToGitHub(htmlContent, token);
-        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        lastSavedText.textContent = `✅ Enviado ao GitHub às ${nowStr}. O GitHub Pages atualiza o site em ~1-2 min.`;
-        showToast("✅ Alterações salvas direto no index.html do GitHub!");
-      } catch (err) {
-        lastSavedText.textContent = `⚠️ Erro ao enviar ao GitHub: ${err.message}`;
-        showToast("❌ Não foi possível salvar no GitHub. Verifique o token.");
-      } finally {
-        saveAllBtn.disabled = false;
-        saveAllBtn.textContent = originalText;
-      }
-    });
-
     function renderCalendar(monthKey, bills) {
       calendarTitleEl.textContent = `🗓️ Calendário • ${formatMonthTitle(monthKey)}`;
 
@@ -2300,5 +1482,6 @@
     initCategories();
     billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
     render();
+    fetchRemoteDadosJson();
   </script>
 </body></html>
