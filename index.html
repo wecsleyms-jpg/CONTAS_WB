@@ -1,2332 +1,725 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Contas da Casa">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#0B1B33">
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contas da Casa • Wecsley &amp; Bruna</title>
   <style>
     :root {
-      --bg: #071224;
-      --bg-grad: radial-gradient(circle at top right, #163363 0%, #0B1B33 45%, #060f1e 100%);
-      --surface: rgba(18, 38, 71, 0.94);
-      --surface-elevated: #193461;
+      --bg: #071120;
+      --navy: #0B1B33;
+      --card: #0f213d;
+      --card-2: #13284a;
+      --gold: #d4af37;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(56, 97, 163, 0.38);
-      --primary: #d4af37;
-      --primary-glow: rgba(212, 175, 55, 0.35);
-      --primary-text: #081326;
-      --input-bg: #fef08a; /* Fundo amarelo suave */
-      --input-text: #0284c7; /* Azul claro / celeste */
-      --input-border: #eab308;
-      --paid: #10b981;
-      --paid-bg: rgba(16, 185, 129, 0.14);
-      --paid-border: rgba(16, 185, 129, 0.45);
-      --paid-text: #6ee7b7;
-      --unpaid: #ef4444;
-      --unpaid-bg: rgba(239, 68, 68, 0.14);
-      --unpaid-border: rgba(239, 68, 68, 0.45);
-      --unpaid-text: #fca5a5;
-      --radius: 18px;
-      --radius-sm: 12px;
-      --shadow: 0 10px 28px rgba(2, 8, 20, 0.55);
-      --safe-bottom: env(safe-area-inset-bottom, 12px);
+      --border: rgba(255, 255, 255, 0.1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      pointer-events: auto !important;
-      touch-action: manipulation;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      background-image: var(--bg-grad);
-      background-attachment: fixed;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #102649 0%, var(--bg) 60%);
       color: var(--text);
-      line-height: 1.4;
-      min-height: 100vh;
-      padding-bottom: calc(28px + var(--safe-bottom));
+      padding: 16px 14px 84px;
+    }
+
+    .app { max-width: 1120px; margin: 0 auto; }
+
+    /* Header */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: var(--navy); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 900;
+      color: var(--navy); background: linear-gradient(135deg, #f6d365, var(--gold));
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    input, select, button {
+      font-family: inherit; border-radius: 10px; border: 1px solid var(--border);
+      padding: 9px 12px; font-size: 13px; color: var(--text); background: var(--card);
+    }
+    button { cursor: pointer; font-weight: 700; transition: transform .12s, opacity .15s; }
+    button:hover { opacity: .94; }
+    button:active { transform: scale(.98); }
+    .btn-gold { background: linear-gradient(135deg, #f6d365, var(--gold)); color: var(--navy); border: none; }
+    .btn-green { background: #16a34a; border: none; }
+    .btn-active { outline: 2px solid var(--gold); background: var(--card-2); }
+
+    /* Cards & Resumo */
+    .panel {
+      background: var(--navy); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+    }
+    .kpi {
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .kpi small { color: var(--muted); display: block; font-size: 11px; }
+    .kpi strong { font-size: 18px; display: block; margin-top: 4px; }
+    .progress-bar {
+      height: 10px; border-radius: 999px; background: rgba(255,255,255,.08);
+      overflow: hidden; margin-top: 12px;
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width .5s ease; }
+
+    /* Salários */
+    .salary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+
+    /* Gráfico Vertical (sem lista redundante abaixo) */
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .vchart-wrap {
+      display: flex; align-items: flex-end; gap: 12px; height: 300px;
+      padding: 32px 14px 12px; margin-top: 12px;
+      background: rgba(7, 17, 32, 0.72); border: 1px solid var(--border);
+      border-radius: 14px; overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: thin; scrollbar-color: var(--gold) transparent;
+    }
+    .vcol {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      min-width: 78px; max-width: 92px; height: 100%; flex-shrink: 0; position: relative;
+    }
+    .vbadge { position: absolute; top: -24px; font-size: 10px; font-weight: 800; color: #fbbf24; white-space: nowrap; }
+    .vval { font-size: 11px; font-weight: 700; margin-bottom: 6px; white-space: nowrap; }
+    .vtrack {
+      width: 36px; flex: 1; background: rgba(255,255,255,.07);
+      border-radius: 10px 10px 4px 4px; display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .vfill {
+      width: 100%; height: 0%; border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, var(--blue), #0284c7);
+      box-shadow: 0 -2px 12px rgba(56,189,248,.35);
+      transition: height .7s cubic-bezier(.22,1,.36,1);
+    }
+    .vcol.top .vfill {
+      background: linear-gradient(180deg, var(--amber), #b45309);
+      box-shadow: 0 -2px 16px rgba(245,158,11,.55);
+    }
+    .vlbl {
+      margin-top: 8px; font-size: 11px; color: #cbd5e1; text-align: center;
+      line-height: 1.2; max-height: 28px; overflow: hidden;
+    }
+
+    /* Calendário & Lista */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+    .cal-day {
+      min-height: 58px; background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px; font-size: 12px;
+    }
+    .dot-p { color: var(--green); font-weight: 800; }
+    .dot-u { color: var(--red); font-weight: 800; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .bill {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 11px 12px; border-radius: 12px;
+      background: rgba(255,255,255,.03); border: 1px solid var(--border); margin-bottom: 8px;
     }
+    .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+    .b-paga { background: rgba(34,197,94,.16); color: #86efac; }
+    .b-aberta { background: rgba(239,68,68,.16); color: #fca5a5; }
+    .b-venc { background: rgba(245,158,11,.22); color: #fde68a; }
 
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(11, 27, 51, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-    }
-
-    .header-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .app-brand { display: flex; align-items: center; gap: 12px; }
-
-    /* Logomarca WB Redonda Melhorada */
-    .brand-logo-wb-round {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: radial-gradient(circle at center, #122a54 0%, #061124 100%);
-      border: 2px solid #d4af37;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45), inset 0 0 8px rgba(212, 175, 55, 0.25);
-    }
-
-    .brand-logo-wb-round .crown {
-      font-size: 8px;
-      line-height: 1;
-      color: #f3d060;
-      margin-bottom: -1px;
-      margin-top: 1px;
-    }
-
-    .brand-logo-wb-round .initials {
-      font-family: "Cinzel", "Times New Roman", serif;
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      line-height: 1;
-      background: linear-gradient(135deg, #ffffff 0%, #f3d060 40%, #c99e26 70%, #d4af37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-    }
-
-    .app-brand h1 { font-size: 1.1rem; font-weight: 800; color: #ffffff; letter-spacing: -0.2px; }
-    .app-brand span { display: block; font-size: 0.74rem; color: var(--muted); }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .month-pill {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 7px 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      min-height: 38px;
-      color-scheme: dark;
-    }
-
-    .btn-icon-pill {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      border-radius: 12px;
-      padding: 7px 11px;
-      min-height: 38px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-save-json-pill {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border: 1px solid rgba(110, 231, 183, 0.45);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 7px 12px;
-      min-height: 38px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
-    }
-
-    .btn-install {
-      background: linear-gradient(135deg, #d4af37, #b88a1e);
-      color: #081326;
-      border: none;
-      border-radius: 12px;
-      padding: 7px 11px;
-      min-height: 38px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .view-section {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    @media (min-width: 680px) {
-      .card { padding: 18px; }
-      .container { padding: 16px; gap: 16px; }
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .card-title { font-size: 0.96rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 7px; }
-
-    .hero-card {
-      background: linear-gradient(145deg, #163363 0%, #0e2244 100%);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      position: relative;
-    }
-
-    .hero-top-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      align-items: center;
-    }
-
-    @media (min-width: 620px) {
-      .hero-top-grid {
-        grid-template-columns: 1fr auto auto;
-        gap: 20px;
-      }
-    }
-
-    .hero-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); }
-    .hero-balance { font-size: 1.85rem; font-weight: 900; letter-spacing: -0.03em; margin-top: 2px; color: #ffffff; }
-    @media (min-width: 680px) { .hero-balance { font-size: 2.1rem; } }
-    .hero-balance.positive { color: #34d399; }
-    .hero-balance.negative { color: #f87171; }
-    .hero-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
-
-    /* Gráfico Donut Compacto no Topo */
-    .donut-hero-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(8, 19, 38, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 8px 12px;
-      border-radius: 16px;
-    }
-
-    .donut-hero-wrap {
-      position: relative;
-      width: 64px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .donut-hero-canvas {
-      display: block;
-      width: 64px;
-      height: 64px;
-    }
-
-    .donut-hero-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .donut-hero-pct {
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: #34d399;
-      line-height: 1;
-    }
-
-    .donut-hero-lbl {
-      font-size: 0.48rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-top: 1px;
-    }
-
-    .donut-hero-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .donut-hero-title {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .donut-hero-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .hero-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .mini-stat { background: rgba(7, 18, 36, 0.48); border-radius: 12px; padding: 9px 10px; }
-    .mini-stat-label { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .mini-stat-val { font-size: 0.88rem; font-weight: 800; color: #ffffff; margin-top: 2px; }
-    @media (min-width: 680px) { .mini-stat-val { font-size: 0.96rem; } }
-
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .field label { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; }
-
-    .btn-mini-cat {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #f3d060;
-      border-radius: 8px;
-      padding: 2px 8px;
-      min-height: 24px;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-
-    input[type="text"], input[type="number"], input[type="date"], input[type="password"], select {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 2px solid var(--input-border);
-      background: var(--input-bg);
-      color: var(--input-text);
-      font-size: 0.95rem;
-      font-weight: 600;
-      outline: none;
-      pointer-events: auto;
-    }
-
-    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
-
-    /* Inputs de Salário - Estilo Amarelo + Azul Claro Requisitado */
-    .salary-field-input {
-      background: #fef08a !important; /* Amarelo ouro suave */
-      color: #0284c7 !important; /* Azul claro / celeste */
-      border: 2px solid #eab308 !important;
-      font-size: 1.05rem !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.2px;
-      text-align: left;
-    }
-
-    .salary-field-input:focus {
-      border-color: #ca8a04 !important;
-      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.35) !important;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      pointer-events: auto;
-    }
-
-    button:active { transform: scale(0.97); }
-    button:disabled { opacity: 0.65; cursor: wait; }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #e5c158 0%, #c99e26 100%);
-      color: var(--primary-text);
-      min-height: 46px;
-      padding: 10px 16px;
-      font-size: 0.94rem;
-      font-weight: 800;
-      width: 100%;
-      box-shadow: 0 4px 14px var(--primary-glow);
-    }
-
-    .btn-ghost {
-      background: var(--surface-elevated);
-      border-color: var(--border);
-      color: #e2e8f0;
-      min-height: 36px;
-      padding: 6px 11px;
-      font-size: 0.8rem;
-    }
-
-    .salaries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (min-width: 680px) { .salaries-grid { grid-template-columns: 1fr 1fr 1fr; } }
-
-    .income-total-pill {
-      grid-column: 1 / -1;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      color: #6ee7b7;
-    }
-    @media (min-width: 680px) { .income-total-pill { grid-column: auto; min-height: 44px; align-self: end; } }
-
-    .extra-panel {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .extra-panel.open { display: flex; }
-
-    .extra-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (min-width: 680px) { .extra-form-grid { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; } }
-
-    .extra-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .extra-chip {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #a7f3d0;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .extra-chip button {
-      background: rgba(239, 68, 68, 0.3);
-      color: #fecaca;
-      border-radius: 50%;
-      width: 20px;
-      height: 20px;
-      min-height: 20px;
-      padding: 0;
-      font-size: 0.7rem;
-    }
-
-    .cal-legend { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; flex-wrap: wrap; }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
-
-    .cal-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 3px;
-      width: 100%;
-    }
-    @media (min-width: 680px) { .cal-grid { gap: 6px; } }
-
-    .cal-head {
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--primary);
-      padding: 6px 2px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
-    }
-
-    .cal-cell {
-      min-height: 76px;
-      background: rgba(8, 19, 38, 0.72);
-      border: 1px solid rgba(56, 97, 163, 0.3);
-      border-radius: 9px;
-      padding: 4px 3px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      cursor: default;
-    }
-    @media (min-width: 680px) { .cal-cell { min-height: 96px; padding: 6px; border-radius: 11px; } }
-
-    .cal-cell.empty { opacity: 0.25; border-style: dashed; }
-    .cal-cell.today { border: 1.5px solid var(--primary); box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.22); }
-
-    .cal-num {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2px;
-    }
-    .cal-cell.today .cal-num { color: var(--primary); }
-
-    .cal-day-badge {
-      font-size: 0.6rem;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 0 5px;
-      line-height: 1.35;
-    }
-
-    .cal-pill {
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 2px 4px;
-      border-radius: 5px;
-      line-height: 1.2;
-      word-break: break-word;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    @media (min-width: 680px) {
-      .cal-pill {
-        font-size: 0.72rem;
-        padding: 3px 6px;
-        -webkit-line-clamp: 3;
-      }
-    }
-
-    .cal-pill-date {
-      font-weight: 900;
-      color: #facc15;
-    }
-
-    .cal-pill.paid { background: rgba(16, 185, 129, 0.28); color: #a7f3d0; border-left: 2.5px solid #10b981; }
-    .cal-pill.unpaid { background: rgba(239, 68, 68, 0.28); color: #fecaca; border-left: 2.5px solid #ef4444; }
-
-    .cal-hint {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    /* Painel do Gráfico de Barras Tecnológico */
-    .chart-panel {
-      width: 100%;
-      background: linear-gradient(180deg, rgba(8, 19, 38, 0.8) 0%, rgba(12, 30, 60, 0.7) 100%);
-      border: 1px solid rgba(56, 97, 163, 0.45);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.05);
-    }
-
-    .chart-panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .chart-title-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .chart-toggle-group {
-      display: inline-flex;
-      background: rgba(7, 18, 36, 0.6);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
-
-    .chart-toggle-btn {
-      background: transparent;
-      border: none;
-      border-radius: 7px;
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 5px 12px;
-      min-height: 26px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .chart-toggle-btn.active {
-      background: var(--primary);
-      color: var(--primary-text);
-      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
-    }
-
-    .chart-bars-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .chart-bar-item {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.015);
-      border: 1px solid rgba(255, 255, 255, 0.02);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      cursor: pointer;
-    }
-
-    .chart-bar-item:hover, .chart-bar-item.active-touch {
-      background: rgba(56, 97, 163, 0.22);
-      border-color: rgba(212, 175, 55, 0.35);
-      transform: translateX(4px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .chart-bar-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .chart-bar-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #f8fafc;
-    }
-
-    .chart-bar-val {
-      font-weight: 900;
-      color: #facc15;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chart-bar-pct {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1px 6px;
-      border-radius: 6px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 
-    .chart-bar-item:hover .chart-bar-pct {
-      background: rgba(212, 175, 55, 0.22);
-      color: #fff2cc;
+    /* Alerta flutuante + Modal 09h */
+    #btnAlertas {
+      position: fixed; right: 16px; bottom: 16px; z-index: 90;
+      border-radius: 999px; padding: 11px 16px; box-shadow: 0 12px 28px rgba(0,0,0,.5);
     }
-
-    .chart-bar-track {
-      height: 11px;
-      background: rgba(6, 15, 30, 0.7);
-      border-radius: 999px;
-      width: 100%;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      position: relative;
-    }
-
-    .chart-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      width: 0;
-      transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      background-size: 200% 200%;
-    }
-
-    .chart-bar-fill::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0) 100%);
-      animation: barGlowPulse 2.5s infinite linear;
-    }
-
-    @keyframes barGlowPulse {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-
-    .badge-peak {
-      font-size: 0.65rem;
-      font-weight: 900;
-      background: rgba(212, 175, 55, 0.25);
-      border: 1px solid #d4af37;
-      color: #f3d060;
-      padding: 1px 5px;
-      border-radius: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (min-width: 560px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 860px) { .cat-grid { grid-template-columns: repeat(5, 1fr); } }
-
-    .cat-box { background: rgba(8, 19, 38, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
-    .cat-box-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #e2e8f0; gap: 4px; }
-    .cat-box-val { font-size: 0.98rem; font-weight: 900; margin: 4px 0 6px; color: #facc15; }
-    .bar-bg { height: 6px; background: #060f1e; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-
-    .bill-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .col-full { grid-column: 1 / -1; }
-    @media (min-width: 680px) {
-      .bill-form-grid { grid-template-columns: repeat(3, 1fr); }
-      .col-span-2 { grid-column: span 2; }
-    }
-
-    .period-summary-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .summary-metric-total {
-      font-weight: 900;
-      color: #ff4d4f;
-    }
-
-    .summary-metric-paid {
-      font-weight: 900;
-      color: #22c55e;
-    }
-
-    .summary-metric-unpaid {
-      font-weight: 900;
-      color: #c084fc;
-    }
-
-    .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex-wrap: wrap; align-items: center; }
-    .chips-scroll::-webkit-scrollbar { display: none; }
-
-    .filter-chip {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      border-radius: 999px;
-      padding: 6px 12px;
-      min-height: 33px;
-      font-size: 0.78rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .filter-chip.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); font-weight: 800; }
-
-    .filter-chip-add {
-      background: rgba(212, 175, 55, 0.15);
-      border: 1px dashed rgba(212, 175, 55, 0.65);
-      color: #f3d060;
-      border-radius: 999px;
-      padding: 6px 12px;
-      min-height: 33px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .bills-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-
-    .bill-card {
-      border-radius: 15px;
-      padding: 13px 14px;
-      border: 1px solid var(--border);
-      border-left-width: 5px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    @media (min-width: 680px) { .bill-card { flex-direction: row; align-items: center; justify-content: space-between; } }
-
-    .bill-card.paid { background: var(--paid-bg); border-color: var(--paid-border); border-left-color: var(--paid); }
-    .bill-card.unpaid { background: var(--unpaid-bg); border-color: var(--unpaid-border); border-left-color: var(--unpaid); }
-
-    .bill-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-    .bill-due-highlight {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #facc15;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.42);
-      padding: 2px 9px;
-      border-radius: 9px;
-      letter-spacing: 0.01em;
-    }
-    .bill-title { font-size: 1rem; font-weight: 800; color: #ffffff; }
-
-    .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-    .tag-paid { background: rgba(16, 185, 129, 0.25); color: var(--paid-text); }
-    .tag-unpaid { background: rgba(239, 68, 68, 0.25); color: var(--unpaid-text); }
-    .tag-overdue { background: #dc2626; color: #ffffff; }
-    .tag-cat { background: rgba(255, 255, 255, 0.1); color: #e2e8f0; }
-
-    .bill-details { font-size: 0.79rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 5px; }
-    .bill-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .bill-price { font-size: 1.08rem; font-weight: 900; color: #ffffff; }
-    .bill-btns { display: flex; gap: 6px; }
-
-    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.78rem; border-radius: 10px; }
-    .btn-paid-toggle { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
-    .btn-unpaid-toggle { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
-    .btn-del { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
-
-    .save-card {
-      background: linear-gradient(145deg, #10284c 0%, #0b1c36 100%);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-save-main {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #ffffff;
-      min-height: 50px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      width: 100%;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    #modal09h {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(2,6,23,.8); align-items: center; justify-content: center; padding: 16px;
     }
-
-    .token-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: rgba(7, 18, 36, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .token-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
+    .modal-box {
+      width: 100%; max-width: 440px; background: var(--navy); border: 1px solid var(--gold);
+      border-radius: 16px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.7);
     }
-
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translate(-50%, -12px);
-      background: #0f2547;
-      border: 1px solid var(--primary);
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 100;
-      text-align: center;
-      max-width: 92%;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    .empty-msg {
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      border: 1px dashed var(--border);
-      border-radius: 14px;
+    .alert-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.05); border-left: 4px solid var(--red);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
     }
+    .status-msg { font-size: 12px; color: #86efac; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="app-brand">
-        <div class="brand-logo-wb-round">
-          <span class="crown">👑</span>
-          <span class="initials">WB</span>
-        </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">WB</div>
         <div>
-          <h1>Contas da Casa</h1>
-          <span>Wecsley &amp; Bruna</span>
+          <h1 style="margin:0;font-size:18px;">Contas da Casa</h1>
+          <small style="color:var(--muted);">Wecsley &amp; Bruna</small>
         </div>
       </div>
-
-      <div class="header-actions">
-        <input type="month" id="monthPicker" class="month-pill" aria-label="Selecionar mês">
-        <button type="button" class="btn-icon-pill" id="repeatPrevBtn" title="Repetir mês anterior">
-          🔁 Repetir
-        </button>
-        <button type="button" class="btn-save-json-pill" id="saveJsonTopBtn" title="Salvar dados.json automaticamente no GitHub">
-          💾 Salvar JSON
-        </button>
-        <button type="button" class="btn-install" id="installAppBtn">
-          📲 Instalar App
-        </button>
+      <div class="controls">
+        <input type="month" id="mesInput" value="2026-12" />
+        <button type="button" id="btnRepetir">🔁 Repetir</button>
+        <button type="button" class="btn-green" id="btnSalvarGitHub">💾 Salvar JSON</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <div class="view-section" data-view="home">
-      <section class="hero-card">
-        <div class="hero-top-grid">
-          <div>
-            <div class="hero-label">Saldo Geral do Mês</div>
-            <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.324,79</div>
-            <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.324,79</div>
-          </div>
+    <section class="panel">
+      <div class="summary-grid" id="resumoGrid"></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressoFill"></div></div>
+    </section>
 
-          <!-- Gráfico Donut Compacto Centralizado no Topo -->
-          <div class="donut-hero-container">
-            <div class="donut-hero-wrap">
-              <canvas id="heroDonutCanvas" class="donut-hero-canvas" width="64" height="64" aria-label="Percentual pago"></canvas>
-              <div class="donut-hero-center">
-                <span class="donut-hero-pct" id="heroDonutPct">0%</span>
-                <span class="donut-hero-lbl">Pago</span>
-              </div>
-            </div>
-            <div class="donut-hero-info">
-              <span class="donut-hero-title">Progresso</span>
-              <span class="donut-hero-sub" id="heroDonutText">R$&nbsp;0,00</span>
-            </div>
-          </div>
-
-          <div style="text-align:right;">
-            <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.851,19</span>
-            <div style="margin-top:4px;">
-              <span class="tag tag-paid" id="paidBadgeTop">Pago: R$&nbsp;4.473,60</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-mini-grid">
-          <div class="mini-stat">
-            <div class="mini-stat-label">Wecsley</div>
-            <div class="mini-stat-val" id="balanceWecsley">-R$&nbsp;1.517,85</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-label">Bruna</div>
-            <div class="mini-stat-val" id="balanceBruna">-R$&nbsp;2.763,56</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-label">Total Contas</div>
-            <div class="mini-stat-val" id="totalBillsTop">R$&nbsp;8.324,79</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card-header">
-          <span class="card-title">💰 Salários &amp; Entradas</span>
-          <button type="button" class="btn-ghost" id="toggleExtraBtn">
-            ➕ Salário / Fundo Adicional
-          </button>
-        </div>
-
-        <div class="salaries-grid">
-          <div class="field">
-            <label for="salaryWecsley">Salário Wecsley (R$)</label>
-            <input type="text" id="salaryWecsley" class="salary-field-input" placeholder="R$&nbsp;0,00" inputmode="decimal">
-          </div>
-          <div class="field">
-            <label for="salaryBruna">Salário Bruna (R$)</label>
-            <input type="text" id="salaryBruna" class="salary-field-input" placeholder="R$&nbsp;0,00" inputmode="decimal">
-          </div>
-          <div class="income-total-pill">
-            <span>Renda Total</span>
-            <span id="totalIncomeDisplay">R$&nbsp;0,00</span>
-          </div>
-        </div>
-
-        <div class="extra-panel" id="extraPanel">
-          <div class="extra-form-grid">
-            <div class="field">
-              <label for="extraDesc">Descrição</label>
-              <input type="text" id="extraDesc" placeholder="Ex: Comissão, 13º, Bônus...">
-            </div>
-            <div class="field">
-              <label for="extraAmount">Valor (R$)</label>
-              <input type="number" id="extraAmount" inputmode="decimal" step="0.01" min="0.01" placeholder="0,00">
-            </div>
-            <div class="field">
-              <label for="extraPerson">De quem</label>
-              <select id="extraPerson">
-                <option value="Wecsley">Wecsley</option>
-                <option value="Bruna">Bruna</option>
-                <option value="Casal">Casal</option>
-              </select>
-            </div>
-            <button type="button" class="btn-gold" id="addExtraBtn" style="min-height: 44px;">
-              Adicionar
-            </button>
-          </div>
-        </div>
-
-        <div class="extra-chips" id="extraList"></div>
-      </section>
-
-      <section class="card">
-        <div class="card-header">
-          <span class="card-title">📊 Gastos por Categoria</span>
-          <button type="button" class="btn-ghost" data-create-category>
-            ➕ Criar Categoria
-          </button>
-        </div>
-
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <div>
-              <div class="chart-title-sub">Distribuição de Despesas</div>
-              <span id="chartSummaryBadge" style="font-size:0.86rem; font-weight:800; color:#ffffff;"></span>
-            </div>
-            <div class="chart-toggle-group">
-              <button type="button" class="chart-toggle-btn active" id="chartViewValBtn">R$ Valores</button>
-              <button type="button" class="chart-toggle-btn" id="chartViewPctBtn">% Porcentagem</button>
-            </div>
-          </div>
-          <div class="chart-bars-stack" id="interactiveBarsContainer"></div>
-        </div>
-
-        <div class="cat-grid" id="categoriesSummary"></div>
-      </section>
-    </div>
-
-    <div class="view-section" data-view="calendar">
-      <section class="card">
-        <div class="card-header">
-          <span class="card-title" id="calendarTitle">🗓️ Calendário • Dezembro de 2026</span>
-          <div class="cal-legend">
-            <span><span class="dot" style="background:#10b981;"></span>Paga</span>
-            <span><span class="dot" style="background:#ef4444;"></span>Não Paga</span>
-          </div>
-        </div>
-
-        <div class="cal-wrapper">
-          <div class="cal-grid" id="monthCalendar"></div>
-        </div>
-        <div class="cal-hint">
-          <span>ℹ️ Calendário em modo somente visualização. Use os filtros na lista de <strong>Contas</strong> abaixo para filtrar ou alterar.</span>
-        </div>
-      </section>
-    </div>
-
-    <div class="view-section" data-view="bills" id="billsSection">
-      <section class="card">
-        <div class="card-header">
-          <span class="card-title">📋 Contas</span>
-        </div>
-
-        <div class="period-summary-bar" id="periodSummaryBar">
-          <span id="periodLabelText">📅 Dezembro de 2026</span>
-          <span id="periodTotalsText"></span>
-        </div>
-
-        <div class="chips-scroll" style="margin-bottom:6px;">
-          <button type="button" class="filter-chip active" data-status-filter="all">Todas</button>
-          <button type="button" class="filter-chip" data-status-filter="unpaid">🔴 Não Pagas</button>
-          <button type="button" class="filter-chip" data-status-filter="paid">🟢 Pagas</button>
-          <button type="button" class="filter-chip active" data-payer-filter="all">Todos</button>
-          <button type="button" class="filter-chip" data-payer-filter="Wecsley">Wecsley</button>
-          <button type="button" class="filter-chip" data-payer-filter="Bruna">Bruna</button>
-        </div>
-
-        <div class="chips-scroll" id="categoryFilterGroup"></div>
-
-        <div class="bills-stack" id="billsList"></div>
-      </section>
-    </div>
-
-    <div class="view-section" data-view="add" id="formView">
-      <section class="card">
-        <div class="card-header">
-          <span class="card-title" id="formTitle">➕ Nova Conta</span>
-          <button type="button" class="btn-ghost" id="cancelEditBtn" style="display: none;">
-            Cancelar
-          </button>
-        </div>
-
-        <form id="billForm" class="bill-form-grid">
-          <input type="hidden" id="editId" value="">
-
-          <div class="field col-full col-span-2">
-            <label for="billName">Nome da conta</label>
-            <input type="text" id="billName" required="" placeholder="Ex: Energia, Internet, Condomínio...">
-          </div>
-
-          <div class="field">
-            <div class="field-label-row">
-              <label for="billCategory">Categoria</label>
-              <button type="button" class="btn-mini-cat" data-create-category>+ Nova</button>
-            </div>
-            <select id="billCategory"></select>
-          </div>
-
-          <div class="field">
-            <label for="billAmount">Valor (R$)</label>
-            <input type="number" id="billAmount" inputmode="decimal" step="0.01" min="0.01" required="" placeholder="0,00">
-          </div>
-
-          <div class="field">
-            <label for="billDueDate">Data de vencimento</label>
-            <input type="date" id="billDueDate" required="">
-          </div>
-
-          <div class="field">
-            <label for="billPaymentDate">Data de pagamento</label>
-            <input type="date" id="billPaymentDate">
-          </div>
-
-          <div class="field">
-            <label for="billStatus">Status</label>
-            <select id="billStatus">
-              <option value="unpaid">Não Paga</option>
-              <option value="paid">Paga</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="billMethod">Como foi paga</label>
-            <select id="billMethod">
-              <option value=""></option>
-              <option value="Pix">Pix</option>
-              <option value="Cartão de Crédito">Cartão de Crédito</option>
-              <option value="Cartão de Débito">Cartão de Débito</option>
-              <option value="Boleto">Boleto</option>
-              <option value="Dinheiro">Dinheiro</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="billPayer">Paga por quem</label>
-            <select id="billPayer">
-              <option value=""></option>
-              <option value="Wecsley">Wecsley</option>
-              <option value="Bruna">Bruna</option>
-            </select>
-          </div>
-
-          <div class="col-full" style="margin-top:4px;">
-            <button type="submit" class="btn-gold" id="submitBillBtn">Salvar Conta</button>
-          </div>
-        </form>
-      </section>
-    </div>
-
-    <section class="card save-card" id="saveSection">
-      <button type="button" class="btn-save-main" id="saveAllBtn">
-        💾 Salvar JSON
-      </button>
-
-      <div class="token-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <label for="ghTokenInput" style="font-size:0.75rem; font-weight:700; color:#cbd5e1;">
-            🔑 Token GitHub (guardado apenas neste navegador, nunca no código público)
-          </label>
-          <button type="button" class="btn-ghost" id="clearTokenBtn" style="min-height:28px; padding:3px 9px; font-size:0.72rem;">
-            Limpar Token
-          </button>
-        </div>
-        <div class="token-row">
-          <input type="password" id="ghTokenInput" placeholder="Cole seu Fine-grained PAT (Contents: Read & Write)" autocomplete="off">
-        </div>
+    <section class="panel">
+      <div class="section-head">
+        <h2 style="margin:0;font-size:15px;">💰 Salários &amp; Entradas</h2>
+        <span id="rendaTotalTxt" style="font-weight:800;color:#86efac;"></span>
       </div>
-
-      <div style="font-size:0.74rem; color:var(--muted); text-align:center;" id="lastSavedText">
-        ✅ Alterações ficam salvas neste aparelho e enviam para dados.json no GitHub ao clicar em Salvar JSON.
+      <div class="salary-grid" style="margin-top:10px;">
+        <div class="kpi">
+          <small>Salário Wecsley (R$)</small>
+          <input type="number" step="0.01" id="salWecsley" style="width:100%;margin-top:6px;" />
+        </div>
+        <div class="kpi">
+          <small>Salário Bruna (R$)</small>
+          <input type="number" step="0.01" id="salBruna" style="width:100%;margin-top:6px;" />
+        </div>
       </div>
     </section>
-  </main>
 
-  <div id="toast" class="toast">Conta atualizada!</div>
+    <!-- GRÁFICO VERTICAL SEM LISTA REDUNDANTE ABAIXO -->
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2 style="margin:0;font-size:15px;">📊 Gastos por Categoria</h2>
+          <small id="totalCategoriasTxt" style="color:var(--muted);"></small>
+        </div>
+        <div class="controls">
+          <button type="button" id="btnModoValor" class="btn-active">R$ Valores</button>
+          <button type="button" id="btnModoPct">% Porcentagem</button>
+          <button type="button" id="btnNovaCat">➕ Criar Categoria</button>
+        </div>
+      </div>
+      <div class="vchart-wrap" id="graficoVertical"></div>
+    </section>
 
-  <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","customCategories":[],"months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"teste-3-2026-12","name":"TESTE 3","category":"Outros","amount":0,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797500000000}</script>
+    <section class="panel">
+      <h2 style="margin:0;font-size:15px;">🗓️ Calendário</h2>
+      <div class="cal-grid" id="calendarioGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 style="margin:0;font-size:15px;">📋 Contas</h2>
+        <span id="contasResumoTxt" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+      <div class="filters" id="filtrosStatus">
+        <button type="button" data-f="todas" class="btn-active">Todas</button>
+        <button type="button" data-f="abertas">🔴 Não Pagas</button>
+        <button type="button" data-f="pagas">🟢 Pagas</button>
+      </div>
+      <div class="filters" id="filtrosPessoa">
+        <button type="button" data-p="todos" class="btn-active">Todos</button>
+        <button type="button" data-p="Wecsley">Wecsley</button>
+        <button type="button" data-p="Bruna">Bruna</button>
+      </div>
+      <div class="filters" id="filtrosCategoria"></div>
+      <div id="listaContas"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 10px;font-size:15px;">➕ Nova Conta</h2>
+      <form id="formConta" class="form-grid">
+        <input type="text" id="nomeConta" placeholder="Ex: Energia, Internet..." required />
+        <select id="catConta"></select>
+        <input type="number" step="0.01" id="valorConta" placeholder="0,00" required />
+        <input type="date" id="vencConta" value="2026-12-20" required />
+        <select id="pessoaConta">
+          <option value="Wecsley">Wecsley</option>
+          <option value="Bruna">Bruna</option>
+        </select>
+        <select id="statusConta">
+          <option value="false">Não Paga</option>
+          <option value="true">Paga</option>
+        </select>
+        <button type="submit" class="btn-gold">Salvar Conta</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <label for="ghToken" style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">
+        🔑 Token GitHub (guardado apenas neste navegador, nunca no código público)
+      </label>
+      <div class="controls">
+        <input type="password" id="ghToken" placeholder="ghp_..." style="flex:1;min-width:220px;" />
+        <button type="button" id="btnLimparToken">Limpar Token</button>
+      </div>
+      <div class="status-msg" id="statusMsg">✅ Alterações ficam salvas neste aparelho e enviam para dados.json no GitHub ao clicar em Salvar JSON.</div>
+    </section>
+  </div>
+
+  <button type="button" id="btnAlertas" class="btn-gold">🔔 Alertas 09h</button>
+
+  <div id="modal09h" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px;color:#fbbf24;">⏰ Lembrete de Vencimento (09h)</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:#cbd5e1;">
+        Contas pendentes que vencem hoje. Toque em <b>Alarme</b> para fixar às 09h no celular.
+      </p>
+      <div id="listaModal09h" style="max-height:250px;overflow-y:auto;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <button type="button" id="btnVerVencidas">Ver vencidas/abertas</button>
+        <button type="button" id="btnFecharModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "contas_casa_wecsley_bruna_v1";
-    const GH_TOKEN_KEY = "contas_gh_token_v1";
-    const GH_OWNER = "wecsleyms-jpg";
-    const GH_REPO = "CONTAS_WB";
-    const GH_DATA_PATH = "dados.json";
+    const GH_OWNER = 'wecsleyms-jpg';
+    const GH_REPO = 'CONTAS_WB';
+    const GH_BRANCH = 'main';
+    const GH_PATH = 'dados.json';
+    const STORAGE_KEY = 'CONTAS_WB_STATE_V1';
+    const TOKEN_KEY = 'CONTAS_WB_GH_TOKEN';
 
-    const DEFAULT_CATEGORIES = [
-      { name: "Moradia", icon: "🏡", color: "#38bdf8" },
-      { name: "Alimentação", icon: "🛒", color: "#34d399" },
-      { name: "Transporte", icon: "🚗", color: "#fbbf24" },
-      { name: "Saúde", icon: "🩺", color: "#f472b6" },
-      { name: "Lazer", icon: "🎉", color: "#c084fc" },
-      { name: "Empréstimo", icon: "🏦", color: "#fb923c" },
-      { name: "Serviços / Assinaturas", icon: "📱", color: "#22d3ee" },
-      { name: "Avulsos", icon: "🧾", color: "#f59e0b" },
-      { name: "Outros", icon: "📌", color: "#94a3b8" }
+    const CATEGORIAS_PADRAO = [
+      '🏡 Moradia', '📌 Outros', '🏦 Empréstimo', '🩺 Saúde', '🧾 Avulsos',
+      '🛒 Alimentação', '📱 Serviços / Assinaturas', '🚗 Transporte',
+      '🏷️ 🍺 Riba', '🏷️ ⛽Combustível', '🏷️ 💞Beleza', '🏷️ 📞Telefonia',
+      '🏷️ 🛜 Internet', '🏷️ 🟠Shopee', '🏷️ 🍺 Distribuidora', '🏷️ Mineirinho', '🏷️ 🛞 Manutenção carro'
     ];
 
-    const EXTRA_COLORS = ["#60a5fa", "#4ade80", "#facc15", "#e879f9", "#2dd4bf", "#f87171"];
-
-    function normalizeCategoryName(cat) {
-      if (!cat) return "Outros";
-      const clean = String(cat).trim();
-      if (clean === "Saúde / Lazer") return "Saúde";
-      return clean;
-    }
-
-    function getAllCategories() {
-      const customList = Array.isArray(state?.customCategories) ? state.customCategories : [];
-      const map = new Map();
-
-      DEFAULT_CATEGORIES.forEach((c) => {
-        map.set(c.name.toLowerCase(), { ...c });
-      });
-
-      customList.forEach((item, idx) => {
-        const rawName = typeof item === "string" ? item : item?.name;
-        const normName = normalizeCategoryName(rawName);
-        if (!normName) return;
-        const key = normName.toLowerCase();
-        if (!map.has(key)) {
-          map.set(key, {
-            name: normName,
-            icon: (typeof item === "object" && item?.icon) ? item.icon : "🏷️",
-            color: (typeof item === "object" && item?.color) ? item.color : EXTRA_COLORS[idx % EXTRA_COLORS.length]
-          });
+    const DADOS_INICIAIS = {
+      mesAtual: '2026-12',
+      meses: {
+        '2026-12': {
+          salarios: { Wecsley: 4173.76, Bruna: 3573.60 },
+          categorias: [...CATEGORIAS_PADRAO],
+          contas: [
+            { id: 'c1', nome: 'CARTÃO BB', categoria: '📌 Outros', valor: 1732.78, vencimento: '2026-12-10', paga: false, pessoa: 'Wecsley' },
+            { id: 'c2', nome: 'CONTA CEL WECSLEY', categoria: '📱 Serviços / Assinaturas', valor: 104.57, vencimento: '2026-12-21', paga: false, pessoa: 'Wecsley' },
+            { id: 'c3', nome: 'GOOGLE ONE WECSLEY', categoria: '📱 Serviços / Assinaturas', valor: 49.99, vencimento: '2026-12-24', paga: false, pessoa: 'Wecsley' },
+            { id: 'c4', nome: 'ALUGUEL APTO', categoria: '🏡 Moradia', valor: 1850.00, vencimento: '2026-12-25', paga: false, pessoa: 'Wecsley' },
+            { id: 'c5', nome: 'SEGURO CARRO - PARC 3', categoria: '🚗 Transporte', valor: 113.85, vencimento: '2026-12-28', paga: false, pessoa: 'Wecsley' },
+            { id: 'c6', nome: 'EMPRÉSTIMO ITANA (PARC 5)', categoria: '🏦 Empréstimo', valor: 1517.85, vencimento: '2026-12-01', paga: true, pessoa: 'Wecsley' },
+            { id: 'c7', nome: 'NEOENERGIA', categoria: '🏡 Moradia', valor: 192.19, vencimento: '2026-12-03', paga: true, pessoa: 'Wecsley' },
+            { id: 'c8', nome: 'ALUGUEL NOVEMBRO 2026', categoria: '🏡 Moradia', valor: 1999.12, vencimento: '2026-12-08', paga: true, pessoa: 'Bruna' },
+            { id: 'c9', nome: 'CARTÃO NUBANK', categoria: '📌 Outros', valor: 2150.00, vencimento: '2026-12-07', paga: true, pessoa: 'Bruna' },
+            { id: 'c10', nome: 'GEAP SAÚDE WECSLEY', categoria: '🩺 Saúde', valor: 613.56, vencimento: '2026-12-10', paga: true, pessoa: 'Bruna' },
+            { id: 'c11', nome: 'CLARO INTERNET', categoria: '🏷️ 🛜 Internet', valor: 87.90, vencimento: '2026-12-07', paga: true, pessoa: 'Bruna' },
+            { id: 'c12', nome: 'CLARO BRUNA + HEITOR', categoria: '🏷️ 📞Telefonia', valor: 96.00, vencimento: '2026-12-07', paga: true, pessoa: 'Bruna' },
+            { id: 'c13', nome: 'SHOPEEPAY', categoria: '🏷️ 🟠Shopee', valor: 36.65, vencimento: '2026-12-07', paga: true, pessoa: 'Bruna' },
+            { id: 'c14', nome: 'GASOLINA', categoria: '🏷️ ⛽Combustível', valor: 109.18, vencimento: '2026-12-08', paga: true, pessoa: 'Bruna' },
+            { id: 'c15', nome: 'PERFUMARIA', categoria: '🏷️ 💞Beleza', valor: 105.70, vencimento: '2026-12-10', paga: true, pessoa: 'Bruna' },
+            { id: 'c16', nome: 'HERMANOS', categoria: '🏷️ 🍺 Distribuidora', valor: 15.00, vencimento: '2026-12-10', paga: true, pessoa: 'Bruna' },
+            { id: 'c17', nome: 'RIBA', categoria: '🏷️ 🍺 Riba', valor: 110.00, vencimento: '2026-12-10', paga: true, pessoa: 'Bruna' },
+            { id: 'c18', nome: 'ALIMENTAÇÃO E AVULSOS (DEZ)', categoria: '🧾 Avulsos', valor: 409.96, vencimento: '2026-12-10', paga: true, pessoa: 'Bruna' },
+            { id: 'c19', nome: 'MERCADO / PADARIA (DEZ)', categoria: '🛒 Alimentação', valor: 169.77, vencimento: '2026-12-10', paga: true, pessoa: 'Bruna' },
+            { id: 'c20', nome: 'UBER / TRANSPORTE (DEZ)', categoria: '🚗 Transporte', valor: 27.48, vencimento: '2026-12-10', paga: true, pessoa: 'Bruna' }
+          ]
         }
-      });
+      }
+    };
 
-      return Array.from(map.values());
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(DADOS_INICIAIS);
+    let modoGrafico = 'valor';
+    let filtroStatus = 'todas';
+    let filtroPessoa = 'todos';
+    let filtroCategoria = 'todas';
+    let contasModalAtual = [];
+
+    const brl = (v) => 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const hojeISO = () => new Date().toISOString().slice(0, 10);
+
+    function getMes() {
+      const m = state.mesAtual || '2026-12';
+      if (!state.meses[m]) {
+        state.meses[m] = { salarios: { Wecsley: 0, Bruna: 0 }, categorias: [...CATEGORIAS_PADRAO], contas: [] };
+      }
+      return state.meses[m];
     }
 
-    let deferredPrompt = null;
-    const installAppBtn = document.getElementById("installAppBtn");
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installAppBtn.style.display = "inline-flex";
-    });
-    installAppBtn.addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installAppBtn.style.display = "none";
-      }
-    });
+    function salvarLocal(msg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (msg) document.getElementById('statusMsg').textContent = msg;
+    }
 
-    let state = loadLocalState();
-    let statusFilter = "all";
-    let payerFilter = "all";
-    let categoryFilter = "all";
-    let chartViewMode = "val"; // 'val' ou 'pct'
-
-    const lastSavedText = document.getElementById("lastSavedText");
-    const ghTokenInput = document.getElementById("ghTokenInput");
-    const clearTokenBtn = document.getElementById("clearTokenBtn");
-    const saveJsonTopBtn = document.getElementById("saveJsonTopBtn");
-    const saveAllBtn = document.getElementById("saveAllBtn");
-
-    const monthPicker = document.getElementById("monthPicker");
-    const repeatPrevBtn = document.getElementById("repeatPrevBtn");
-    const salaryWecsleyInput = document.getElementById("salaryWecsley");
-    const salaryBrunaInput = document.getElementById("salaryBruna");
-    const totalIncomeDisplay = document.getElementById("totalIncomeDisplay");
-
-    const toggleExtraBtn = document.getElementById("toggleExtraBtn");
-    const extraPanel = document.getElementById("extraPanel");
-    const extraDescInput = document.getElementById("extraDesc");
-    const extraAmountInput = document.getElementById("extraAmount");
-    const extraPersonInput = document.getElementById("extraPerson");
-    const addExtraBtn = document.getElementById("addExtraBtn");
-    const extraListEl = document.getElementById("extraList");
-
-    const heroDonutCanvas = document.getElementById("heroDonutCanvas");
-    const heroDonutPctEl = document.getElementById("heroDonutPct");
-    const heroDonutTextEl = document.getElementById("heroDonutText");
-
-    const calendarTitleEl = document.getElementById("calendarTitle");
-    const monthCalendarEl = document.getElementById("monthCalendar");
-    const categoriesSummaryEl = document.getElementById("categoriesSummary");
-    const interactiveBarsContainerEl = document.getElementById("interactiveBarsContainer");
-    const chartSummaryBadgeEl = document.getElementById("chartSummaryBadge");
-    const chartViewValBtn = document.getElementById("chartViewValBtn");
-    const chartViewPctBtn = document.getElementById("chartViewPctBtn");
-    const categoryFilterGroupEl = document.getElementById("categoryFilterGroup");
-    const periodLabelTextEl = document.getElementById("periodLabelText");
-    const periodTotalsTextEl = document.getElementById("periodTotalsText");
-    const billsListEl = document.getElementById("billsList");
-
-    const billForm = document.getElementById("billForm");
-    const editIdInput = document.getElementById("editId");
-    const formTitle = document.getElementById("formTitle");
-    const cancelEditBtn = document.getElementById("cancelEditBtn");
-    const submitBillBtn = document.getElementById("submitBillBtn");
-
-    const billNameInput = document.getElementById("billName");
-    const billCategoryInput = document.getElementById("billCategory");
-    const billAmountInput = document.getElementById("billAmount");
-    const billDueDateInput = document.getElementById("billDueDate");
-    const billPaymentDateInput = document.getElementById("billPaymentDate");
-    const billStatusInput = document.getElementById("billStatus");
-    const billMethodInput = document.getElementById("billMethod");
-    const billPayerInput = document.getElementById("billPayer");
-    const toastEl = document.getElementById("toast");
-
-    try {
-      const savedToken = localStorage.getItem(GH_TOKEN_KEY);
-      if (savedToken) ghTokenInput.value = savedToken;
-    } catch (e) {}
-
-    ghTokenInput.addEventListener("input", () => {
+    async function tentarCarregarDadosJSON() {
       try {
-        const val = ghTokenInput.value.trim();
-        if (val) localStorage.setItem(GH_TOKEN_KEY, val);
-        else localStorage.removeItem(GH_TOKEN_KEY);
-      } catch (e) {}
-    });
-
-    clearTokenBtn.addEventListener("click", () => {
-      ghTokenInput.value = "";
-      try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
-      showToast("Token removido deste navegador.");
-    });
-
-    function getCurrentMonthKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-    }
-
-    function getTodayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function defaultDueDateForMonth(monthKey) {
-      return `${monthKey}-10`;
-    }
-
-    function deepClone(obj) {
-      return JSON.parse(JSON.stringify(obj || {}));
-    }
-
-    function readEmbeddedState() {
-      try {
-        const el = document.getElementById("app-data-store");
-        if (!el || !el.textContent) return null;
-        const parsed = JSON.parse(el.textContent.trim());
-        if (parsed && typeof parsed === "object") {
-          return parsed;
+        const res = await fetch(`${GH_PATH}?t=${Date.now()}`);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.meses && !localStorage.getItem(STORAGE_KEY)) {
+          state = remote;
+          salvarLocal('Dados carregados de dados.json.');
         }
-      } catch (e) {}
-      return null;
+      } catch (_) {}
     }
 
-    function mergeStates(aData, bData) {
-      if (!aData && !bData) {
-        return { selectedMonth: getCurrentMonthKey(), customCategories: [], months: {}, updatedAt: 0 };
-      }
-      if (!aData) {
-        return {
-          selectedMonth: bData.selectedMonth || getCurrentMonthKey(),
-          customCategories: deepClone(bData.customCategories || []),
-          months: deepClone(bData.months || {}),
-          updatedAt: Number(bData.updatedAt) || 0
-        };
-      }
-      if (!bData) {
-        return {
-          selectedMonth: aData.selectedMonth || getCurrentMonthKey(),
-          customCategories: deepClone(aData.customCategories || []),
-          months: deepClone(aData.months || {}),
-          updatedAt: Number(aData.updatedAt) || 0
-        };
-      }
+    function renderTudo() {
+      const mes = getMes();
+      document.getElementById('mesInput').value = state.mesAtual;
+      document.getElementById('salWecsley').value = mes.salarios.Wecsley ?? 0;
+      document.getElementById('salBruna').value = mes.salarios.Bruna ?? 0;
 
-      const aTime = Number(aData.updatedAt) || 0;
-      const bTime = Number(bData.updatedAt) || 0;
+      const renda = Number(mes.salarios.Wecsley || 0) + Number(mes.salarios.Bruna || 0);
+      const totalContas = mes.contas.reduce((s, c) => s + Number(c.valor || 0), 0);
+      const pago = mes.contas.filter(c => c.paga).reduce((s, c) => s + Number(c.valor || 0), 0);
+      const falta = totalContas - pago;
+      const saldo = renda - totalContas;
+      const pctPago = totalContas > 0 ? Math.round((pago / totalContas) * 100) : 0;
 
-      const primary = bTime >= aTime ? bData : aData;
-      const secondary = bTime >= aTime ? aData : bData;
+      const gastoW = mes.contas.filter(c => c.pessoa === 'Wecsley').reduce((s, c) => s + Number(c.valor || 0), 0);
+      const gastoB = mes.contas.filter(c => c.pessoa === 'Bruna').reduce((s, c) => s + Number(c.valor || 0), 0);
 
-      const mergedMonths = deepClone(secondary.months || {});
-      for (const [mKey, mVal] of Object.entries(primary.months || {})) {
-        mergedMonths[mKey] = deepClone(mVal);
-      }
+      document.getElementById('rendaTotalTxt').textContent = `Renda Total: ${brl(renda)}`;
+      document.getElementById('progressoFill').style.width = `${pctPago}%`;
+      document.getElementById('resumoGrid').innerHTML = `
+        <div class="kpi"><small>SALDO GERAL DO MÊS</small><strong style="color:${saldo >= 0 ? '#86efac' : '#fca5a5'}">${brl(saldo)}</strong></div>
+        <div class="kpi"><small>PROGRESSO (${pctPago}% PAGO)</small><strong>${brl(pago)}</strong></div>
+        <div class="kpi"><small>FALTA PAGAR</small><strong style="color:#fde68a">${brl(falta)}</strong></div>
+        <div class="kpi"><small>WECSLEY (GASTOS)</small><strong>${brl(gastoW)}</strong></div>
+        <div class="kpi"><small>BRUNA (GASTOS)</small><strong>${brl(gastoB)}</strong></div>
+        <div class="kpi"><small>TOTAL CONTAS</small><strong>${brl(totalContas)}</strong></div>
+      `;
 
-      const catMap = new Map();
-      [...(secondary.customCategories || []), ...(primary.customCategories || [])].forEach((c) => {
-        const name = normalizeCategoryName(typeof c === "string" ? c : c?.name);
-        if (name) catMap.set(name.toLowerCase(), typeof c === "string" ? { name, icon: "🏷️" } : { ...c, name });
-      });
-
-      return {
-        selectedMonth: primary.selectedMonth || secondary.selectedMonth || getCurrentMonthKey(),
-        customCategories: Array.from(catMap.values()),
-        months: mergedMonths,
-        updatedAt: Math.max(aTime, bTime)
-      };
+      renderGraficoVertical(mes, totalContas);
+      renderCalendario(mes);
+      renderFiltrosCategoria(mes);
+      renderListaContas(mes, totalContas, pago, falta);
+      renderSelectCategorias(mes);
     }
 
-    function loadLocalState() {
-      let localData = null;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) localData = JSON.parse(raw);
-      } catch (e) {}
+    function renderGraficoVertical(mes, totalContas) {
+      document.getElementById('totalCategoriasTxt').textContent = `Total em Contas: ${brl(totalContas)}`;
+      const mapa = new Map();
+      mes.categorias.forEach(cat => mapa.set(cat, 0));
+      mes.contas.forEach(c => mapa.set(c.categoria, (mapa.get(c.categoria) || 0) + Number(c.valor || 0)));
 
-      const embedded = readEmbeddedState();
-      const merged = mergeStates(localData, embedded);
-      if (!Array.isArray(merged.customCategories)) merged.customCategories = [];
+      const itens = Array.from(mapa.entries())
+        .map(([nome, valor]) => ({ nome, valor }))
+        .filter(i => i.valor > 0)
+        .sort((a, b) => b.valor - a.valor);
 
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-      } catch (e) {}
-
-      return merged;
-    }
-
-    async function fetchRemoteDadosJson() {
-      try {
-        const resp = await fetch(`./${GH_DATA_PATH}?t=${Date.now()}`, { cache: "no-store" });
-        if (!resp.ok) return null;
-        const remoteJson = await resp.json();
-        if (!remoteJson || typeof remoteJson !== "object") return null;
-
-        state = mergeStates(state, remoteJson);
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
-        initCategories(billCategoryInput.value);
-        render();
-        return remoteJson;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function saveState() {
-      state.updatedAt = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        lastSavedText.textContent = `✅ Alterado às ${nowStr} neste aparelho. Clique em Salvar JSON para enviar ao GitHub.`;
-      } catch (e) {}
-    }
-
-    function buildDadosJsonString() {
-      return JSON.stringify(state, null, 2) + "\n";
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
-      return btoa(bin);
-    }
-
-    async function pushDadosJsonToGitHub(jsonContent, token) {
-      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_DATA_PATH}`;
-      const headers = {
-        "Accept": "application/vnd.github+json",
-        "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json"
-      };
-
-      const getResp = await fetch(apiUrl, { headers, cache: "no-store" });
-      if (!getResp.ok) {
-        const errBody = await getResp.text().catch(() => "");
-        throw new Error(`Falha ao ler dados.json (${getResp.status}): ${errBody}`);
-      }
-      const fileInfo = await getResp.json();
-
-      const putResp = await fetch(apiUrl, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify({
-          message: `Atualiza dados.json (${new Date().toLocaleString("pt-BR")})`,
-          content: utf8ToBase64(jsonContent),
-          sha: fileInfo.sha
-        })
-      });
-
-      if (!putResp.ok) {
-        const errBody = await putResp.text().catch(() => "");
-        throw new Error(`Falha ao gravar dados.json (${putResp.status}): ${errBody}`);
-      }
-    }
-
-    async function handleSaveJsonToGitHub() {
-      handleSalaryChange();
-      let token = ghTokenInput.value.trim();
-      if (!token) {
-        const typed = window.prompt("Cole seu Fine-grained PAT do GitHub (salvo apenas neste navegador):");
-        if (typed && typed.trim()) {
-          token = typed.trim();
-          ghTokenInput.value = token;
-          try { localStorage.setItem(GH_TOKEN_KEY, token); } catch (e) {}
-        }
-      }
-
-      if (!token) {
-        document.getElementById("saveSection").scrollIntoView({ behavior: "smooth" });
-        ghTokenInput.focus();
-        showToast("Informe o Token do GitHub para salvar o JSON.");
+      const wrap = document.getElementById('graficoVertical');
+      if (!itens.length) {
+        wrap.innerHTML = '<p style="color:var(--muted);margin:auto;">Sem despesas neste mês.</p>';
         return;
       }
 
-      saveAllBtn.disabled = true;
-      saveJsonTopBtn.disabled = true;
-      const prevMainText = saveAllBtn.textContent;
-      const prevTopText = saveJsonTopBtn.textContent;
-      saveAllBtn.textContent = "⏳ Enviando dados.json para o GitHub...";
-      saveJsonTopBtn.textContent = "⏳ Salvando...";
-
-      try {
-        const jsonContent = buildDadosJsonString();
-        await pushDadosJsonToGitHub(jsonContent, token);
-        const nowStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        lastSavedText.textContent = `✅ dados.json enviado ao GitHub às ${nowStr}. O site atualiza em ~1-2 min.`;
-        showToast("✅ JSON salvo no GitHub!");
-      } catch (err) {
-        lastSavedText.textContent = `⚠️ Erro ao enviar ao GitHub: ${err.message}`;
-        showToast("❌ Erro ao salvar JSON no GitHub.");
-      } finally {
-        saveAllBtn.disabled = false;
-        saveJsonTopBtn.disabled = false;
-        saveAllBtn.textContent = prevMainText;
-        saveJsonTopBtn.textContent = prevTopText;
-      }
-    }
-
-    saveAllBtn.addEventListener("click", handleSaveJsonToGitHub);
-    saveJsonTopBtn.addEventListener("click", handleSaveJsonToGitHub);
-
-    function ensureMonthData(monthKey) {
-      if (!state.months[monthKey]) {
-        state.months[monthKey] = { salaries: { Wecsley: 0, Bruna: 0 }, extraIncomes: [], bills: [] };
-      }
-      if (!state.months[monthKey].salaries) state.months[monthKey].salaries = { Wecsley: 0, Bruna: 0 };
-      if (!Array.isArray(state.months[monthKey].extraIncomes)) state.months[monthKey].extraIncomes = [];
-      if (!Array.isArray(state.months[monthKey].bills)) state.months[monthKey].bills = [];
-      return state.months[monthKey];
-    }
-
-    function parseMoneyInput(val) {
-      if (val === null || val === undefined || val === "") return 0;
-      let clean = String(val).replace(/[R$\s]/g, "");
-      if (clean.includes(",") && clean.includes(".")) {
-        clean = clean.replace(/\./g, "").replace(",", ".");
-      } else if (clean.includes(",")) {
-        clean = clean.replace(",", ".");
-      }
-      const num = parseFloat(clean);
-      return Number.isFinite(num) ? Math.max(0, num) : 0;
-    }
-
-    function formatBRL(v) {
-      return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
-    function formatDateBR(iso) {
-      if (!iso) return "-";
-      const p = iso.split("-");
-      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
-    }
-
-    function formatMonthTitle(monthKey) {
-      const [y, m] = monthKey.split("-");
-      const months = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-      return `${months[Number(m) - 1] || m} de ${y}`;
-    }
-
-    function isOverdue(bill) {
-      return bill.status !== "paid" && bill.dueDate && bill.dueDate < getTodayISO();
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
-    }
-
-    function createCustomCategoryPrompt() {
-      const typed = window.prompt("Nome da nova categoria (ex: Mercado, Farmácia, Filho, Avulsos):");
-      if (!typed) return;
-      const name = normalizeCategoryName(typed);
-      if (!name) return;
-
-      const existing = getAllCategories().find((c) => c.name.toLowerCase() === name.toLowerCase());
-      if (existing) {
-        billCategoryInput.value = existing.name;
-        showToast(`Categoria "${existing.name}" já existe.`);
-        return;
-      }
-
-      if (!Array.isArray(state.customCategories)) state.customCategories = [];
-      const color = EXTRA_COLORS[state.customCategories.length % EXTRA_COLORS.length];
-      state.customCategories.push({ name, icon: "🏷️", color });
-
-      saveState();
-      initCategories(name);
-      render();
-      showToast(`Categoria "${name}" criada!`);
-    }
-
-    function initCategories(selectedCatName = "") {
-      const cats = getAllCategories();
-      const currentValue = normalizeCategoryName(selectedCatName || billCategoryInput.value || cats[0]?.name || "Moradia");
-
-      billCategoryInput.innerHTML = cats
-        .map((c) => `<option value="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</option>`)
-        .join("");
-
-      const hasOption = cats.some((c) => c.name.toLowerCase() === currentValue.toLowerCase());
-      billCategoryInput.value = hasOption
-        ? cats.find((c) => c.name.toLowerCase() === currentValue.toLowerCase()).name
-        : (cats[0]?.name || "Moradia");
-
-      if (categoryFilter !== "all" && !cats.some((c) => c.name.toLowerCase() === categoryFilter.toLowerCase())) {
-        categoryFilter = "all";
-      }
-
-      categoryFilterGroupEl.innerHTML = [
-        `<button type="button" class="filter-chip ${categoryFilter === "all" ? "active" : ""}" data-cat-filter="all">Todas Categorias</button>`,
-        ...cats.map(
-          (c) => `<button type="button" class="filter-chip ${categoryFilter.toLowerCase() === c.name.toLowerCase() ? "active" : ""}" data-cat-filter="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</button>`
-        ),
-        `<button type="button" class="filter-chip-add" data-create-category>+ Nova Categoria</button>`
-      ].join("");
-    }
-
-    function getCategoryMeta(name) {
-      const norm = normalizeCategoryName(name);
-      const cats = getAllCategories();
-      return cats.find((c) => c.name.toLowerCase() === norm.toLowerCase()) || { name: norm, icon: "🏷️", color: "#94a3b8" };
-    }
-
-    categoryFilterGroupEl.addEventListener("click", (e) => {
-      const addCatBtn = e.target.closest("[data-create-category]");
-      if (addCatBtn) {
-        createCustomCategoryPrompt();
-        return;
-      }
-      const btn = e.target.closest("[data-cat-filter]");
-      if (!btn) return;
-      categoryFilter = btn.dataset.catFilter;
-      initCategories(billCategoryInput.value);
-      render();
-    });
-
-    chartViewValBtn.addEventListener("click", () => {
-      chartViewMode = "val";
-      chartViewValBtn.classList.add("active");
-      chartViewPctBtn.classList.remove("active");
-      render();
-    });
-
-    chartViewPctBtn.addEventListener("click", () => {
-      chartViewMode = "pct";
-      chartViewPctBtn.classList.add("active");
-      chartViewValBtn.classList.remove("active");
-      render();
-    });
-
-    function formatFieldAsCurrency(inputEl) {
-      let val = inputEl.value.replace(/\D/g, "");
-      if (!val) {
-        inputEl.value = "";
-        return;
-      }
-      let number = parseFloat(val) / 100;
-      inputEl.value = number.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function setupSalaryInputListeners(inputEl) {
-      inputEl.addEventListener("focus", () => {
-        if (!inputEl.value) inputEl.value = "R$ 0,00";
-      });
-      inputEl.addEventListener("input", () => {
-        formatFieldAsCurrency(inputEl);
-        handleSalaryChange();
-      });
-      inputEl.addEventListener("blur", () => {
-        if (parseMoneyInput(inputEl.value) === 0) {
-          inputEl.value = "";
-        }
-      });
-    }
-
-    setupSalaryInputListeners(salaryWecsleyInput);
-    setupSalaryInputListeners(salaryBrunaInput);
-
-    document.addEventListener("click", (e) => {
-      const createCatTrigger = e.target.closest("[data-create-category]");
-      if (createCatTrigger && !categoryFilterGroupEl.contains(createCatTrigger)) {
-        createCustomCategoryPrompt();
-        return;
-      }
-
-      const statusBtn = e.target.closest("[data-status-filter]");
-      if (statusBtn) {
-        document.querySelectorAll("[data-status-filter]").forEach((b) => b.classList.remove("active"));
-        statusBtn.classList.add("active");
-        statusFilter = statusBtn.dataset.statusFilter;
-        render();
-        return;
-      }
-
-      const payerBtn = e.target.closest("[data-payer-filter]");
-      if (payerBtn) {
-        document.querySelectorAll("[data-payer-filter]").forEach((b) => b.classList.remove("active"));
-        payerBtn.classList.add("active");
-        payerFilter = payerBtn.dataset.payerFilter;
-        render();
-        return;
-      }
-
-      const delExtraBtn = e.target.closest("[data-del-extra]");
-      if (delExtraBtn) {
-        const id = delExtraBtn.dataset.delExtra;
-        const data = ensureMonthData(state.selectedMonth);
-        data.extraIncomes = data.extraIncomes.filter((x) => x.id !== id);
-        saveState();
-        render();
-        return;
-      }
-
-      const toggleBillBtn = e.target.closest("[data-toggle-bill]");
-      if (toggleBillBtn) {
-        const id = toggleBillBtn.dataset.toggleBill;
-        const data = ensureMonthData(state.selectedMonth);
-        const b = data.bills.find((x) => x.id === id);
-        if (!b) return;
-        if (b.status === "paid") {
-          b.status = "unpaid";
-          b.paymentDate = "";
-        } else {
-          b.status = "paid";
-          if (!b.paymentDate) b.paymentDate = getTodayISO();
-        }
-        saveState();
-        render();
-        showToast(b.status === "paid" ? `"${b.name}" paga!` : `"${b.name}" marcada como não paga.`);
-        return;
-      }
-
-      const editBillBtn = e.target.closest("[data-edit-bill]");
-      if (editBillBtn) {
-        const id = editBillBtn.dataset.editBill;
-        const data = ensureMonthData(state.selectedMonth);
-        const b = data.bills.find((x) => x.id === id);
-        if (!b) return;
-
-        const normCat = normalizeCategoryName(b.category);
-        initCategories(normCat);
-
-        editIdInput.value = b.id;
-        formTitle.textContent = "✏️ Editar Conta";
-        submitBillBtn.textContent = "Atualizar Conta";
-        cancelEditBtn.style.display = "inline-flex";
-
-        billNameInput.value = b.name;
-        billCategoryInput.value = normCat;
-        billAmountInput.value = b.amount;
-        billDueDateInput.value = b.dueDate || "";
-        billPaymentDateInput.value = b.paymentDate || "";
-        billStatusInput.value = b.status || "unpaid";
-        billMethodInput.value = b.method || "";
-        billPayerInput.value = b.payer || "";
-
-        document.getElementById("formView").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-
-      const delBillBtn = e.target.closest("[data-del-bill]");
-      if (delBillBtn) {
-        const id = delBillBtn.dataset.delBill;
-        const data = ensureMonthData(state.selectedMonth);
-        const b = data.bills.find((x) => x.id === id);
-        if (!b || !confirm(`Excluir "${b.name}"?`)) return;
-        data.bills = data.bills.filter((x) => x.id !== id);
-        saveState();
-        render();
-        showToast("Conta excluída.");
-      }
-    });
-
-    repeatPrevBtn.addEventListener("click", () => {
-      const [yStr, mStr] = state.selectedMonth.split("-");
-      let y = Number(yStr);
-      let m = Number(mStr) - 1;
-      if (m < 1) { m = 12; y -= 1; }
-      const prevKey = `${y}-${String(m).padStart(2, "0")}`;
-      const prevData = state.months[prevKey];
-
-      if (!prevData || (!prevData.bills.length && !prevData.salaries)) {
-        showToast(`Sem dados em ${prevKey} para repetir.`);
-        return;
-      }
-
-      const curr = ensureMonthData(state.selectedMonth);
-      if (curr.bills.length > 0 && !confirm(`Já há contas em ${state.selectedMonth}. Adicionar as de ${prevKey}?`)) {
-        return;
-      }
-
-      if (prevData.salaries) {
-        curr.salaries.Wecsley = Number(prevData.salaries.Wecsley) || 0;
-        curr.salaries.Bruna = Number(prevData.salaries.Bruna) || 0;
-      }
-
-      const [ty, tm] = state.selectedMonth.split("-").map(Number);
-      const lastDay = new Date(ty, tm, 0).getDate();
-
-      const cloned = (prevData.bills || []).map((b) => {
-        const day = b.dueDate ? Math.min(Number(b.dueDate.split("-")[2]) || 10, lastDay) : 10;
-        return {
-          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-          name: b.name,
-          category: normalizeCategoryName(b.category),
-          amount: Number(b.amount) || 0,
-          dueDate: `${state.selectedMonth}-${String(day).padStart(2, "0")}`,
-          paymentDate: "",
-          status: "unpaid",
-          method: "",
-          payer: ""
-        };
-      });
-
-      curr.bills.push(...cloned);
-      saveState();
-      render();
-      showToast(`${cloned.length} conta(s) copiada(s) de ${prevKey}!`);
-    });
-
-    toggleExtraBtn.addEventListener("click", () => {
-      extraPanel.classList.toggle("open");
-      if (extraPanel.classList.contains("open")) extraDescInput.focus();
-    });
-
-    addExtraBtn.addEventListener("click", () => {
-      const desc = extraDescInput.value.trim() || "Renda Adicional";
-      const amount = parseMoneyInput(extraAmountInput.value);
-      const person = extraPersonInput.value || "Casal";
-      if (!(amount > 0)) {
-        showToast("Digite um valor válido.");
-        return;
-      }
-      const data = ensureMonthData(state.selectedMonth);
-      data.extraIncomes.push({
-        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-        desc,
-        amount,
-        person
-      });
-      extraDescInput.value = "";
-      extraAmountInput.value = "";
-      saveState();
-      render();
-      showToast(`"${desc}" adicionado!`);
-    });
-
-    function resetForm() {
-      const cats = getAllCategories();
-      editIdInput.value = "";
-      formTitle.textContent = "➕ Nova Conta";
-      submitBillBtn.textContent = "Salvar Conta";
-      cancelEditBtn.style.display = "none";
-      billForm.reset();
-      billCategoryInput.value = cats[0]?.name || "Moradia";
-      billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
-      billPaymentDateInput.value = "";
-      billStatusInput.value = "unpaid";
-      billMethodInput.value = "";
-      billPayerInput.value = "";
-    }
-
-    billStatusInput.addEventListener("change", () => {
-      if (billStatusInput.value === "paid" && !billPaymentDateInput.value) {
-        billPaymentDateInput.value = getTodayISO();
-      } else if (billStatusInput.value === "unpaid") {
-        billPaymentDateInput.value = "";
-      }
-    });
-
-    billForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = billNameInput.value.trim();
-      const category = normalizeCategoryName(billCategoryInput.value);
-      const amount = parseMoneyInput(billAmountInput.value);
-      const dueDate = billDueDateInput.value;
-      const paymentDate = billPaymentDateInput.value || "";
-      const status = billStatusInput.value;
-      const method = billMethodInput.value || "";
-      const payer = billPayerInput.value || "";
-
-      if (!name || !(amount > 0) || !dueDate) return;
-
-      const data = ensureMonthData(state.selectedMonth);
-      const existingId = editIdInput.value;
-
-      if (existingId) {
-        const target = data.bills.find((b) => b.id === existingId);
-        if (target) {
-          Object.assign(target, { name, category, amount, dueDate, paymentDate, status, method, payer });
-          showToast("Conta atualizada!");
-        }
-      } else {
-        data.bills.push({
-          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-          name, category, amount, dueDate, paymentDate, status, method, payer
-        });
-        showToast("Conta salva!");
-      }
-
-      saveState();
-      resetForm();
-      render();
-      document.getElementById("billsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    cancelEditBtn.addEventListener("click", resetForm);
-
-    function handleSalaryChange() {
-      const data = ensureMonthData(state.selectedMonth);
-      data.salaries.Wecsley = parseMoneyInput(salaryWecsleyInput.value);
-      data.salaries.Bruna = parseMoneyInput(salaryBrunaInput.value);
-      saveState();
-      render(true);
-    }
-
-    monthPicker.addEventListener("change", (e) => {
-      if (!e.target.value) return;
-      state.selectedMonth = e.target.value;
-      billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
-      saveState();
-      render();
-    });
-
-    function renderHeroDonut(paidVal, totalBills) {
-      if (!heroDonutCanvas) return;
-      const ctx = heroDonutCanvas.getContext("2d");
-      const size = heroDonutCanvas.width;
-      const cx = size / 2;
-      const cy = size / 2;
-      const r = size / 2 - 4;
-      const thickness = 6;
-
-      ctx.clearRect(0, 0, size, size);
-
-      const pct = totalBills > 0 ? Math.min(1, Math.max(0, paidVal / totalBills)) : 0;
-      const pctDisplay = Math.round(pct * 100);
-
-      heroDonutPctEl.textContent = `${pctDisplay}%`;
-      heroDonutTextEl.textContent = formatBRL(paidVal);
-
-      // Fundo (Não Pago / Restante)
-      ctx.beginPath();
-      ctx.arc(cx, cy, r - thickness / 2, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(239, 68, 68, 0.3)";
-      ctx.lineWidth = thickness;
-      ctx.stroke();
-
-      // Arco de Pago (Verde)
-      if (pct > 0) {
-        const startAngle = -Math.PI / 2;
-        const endAngle = startAngle + pct * Math.PI * 2;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r - thickness / 2, startAngle, endAngle);
-        ctx.strokeStyle = "#10b981";
-        ctx.lineWidth = thickness;
-        ctx.lineCap = "round";
-        ctx.stroke();
-      }
-    }
-
-    function renderInteractiveBars(cats, catTotals, totalBills) {
-      if (!interactiveBarsContainerEl) return;
-
-      const activeCats = cats
-        .map((c) => ({ ...c, val: catTotals[c.name.toLowerCase()] || 0 }))
-        .filter((item) => item.val > 0)
-        .sort((a, b) => b.val - a.val);
-
-      chartSummaryBadgeEl.textContent = `Total em Contas: ${formatBRL(totalBills)}`;
-
-      if (!activeCats.length || totalBills <= 0) {
-        interactiveBarsContainerEl.innerHTML = `
-          <div style="text-align:center; color:var(--muted); font-size:0.8rem; padding:24px 10px;">
-            Nenhum gasto registrado para exibir no gráfico de barras.
-          </div>
-        `;
-        return;
-      }
-
-      const maxVal = Math.max(...activeCats.map((it) => it.val));
-
-      interactiveBarsContainerEl.innerHTML = activeCats
-        .map((item, index) => {
-          const pct = ((item.val / totalBills) * 100).toFixed(0);
-          const barWidthPct = maxVal > 0 ? (item.val / maxVal) * 100 : 0;
-          const displayVal = chartViewMode === "pct" ? `${pct}%` : formatBRL(item.val);
-          const isPeak = index === 0;
-
-          return `
-            <div class="chart-bar-item" data-cat="${escapeHtml(item.name)}" title="${escapeHtml(item.name)}: ${formatBRL(item.val)} (${pct}%)">
-              <div class="chart-bar-meta">
-                <span class="chart-bar-label">
-                  <span>${item.icon}</span>
-                  <strong>${escapeHtml(item.name)}</strong>
-                  ${isPeak ? `<span class="badge-peak">Maior Gasto 🔥</span>` : ""}
-                </span>
-                <span class="chart-bar-val">
-                  <span>${displayVal}</span>
-                  ${chartViewMode === "val" ? `<span class="chart-bar-pct">${pct}%</span>` : ""}
-                </span>
-              </div>
-              <div class="chart-bar-track">
-                <div class="chart-bar-fill" style="width: ${barWidthPct}%; background: linear-gradient(90deg, ${item.color}CC 0%, ${item.color} 100%);"></div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      document.querySelectorAll(".chart-bar-item").forEach((item) => {
-        item.addEventListener("touchstart", () => {
-          item.classList.add("active-touch");
-        });
-        item.addEventListener("touchend", () => {
-          setTimeout(() => item.classList.remove("active-touch"), 300);
-        });
-        item.addEventListener("click", () => {
-          const catName = item.getAttribute("data-cat");
-          categoryFilter = catName;
-          initCategories(billCategoryInput.value);
-          render();
-          document.getElementById("billsSection").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-    }
-
-    function renderCalendar(monthKey, bills) {
-      calendarTitleEl.textContent = `🗓️ Calendário • ${formatMonthTitle(monthKey)}`;
-
-      const [yStr, mStr] = monthKey.split("-");
-      const y = Number(yStr);
-      const mIdx = Number(mStr) - 1;
-      const firstWeekday = new Date(y, mIdx, 1).getDay();
-      const totalDays = new Date(y, mIdx + 1, 0).getDate();
-      const todayISO = getTodayISO();
-
-      const byDay = {};
-      for (const b of bills) {
-        if (b.dueDate && b.dueDate.startsWith(monthKey)) {
-          const d = Number(b.dueDate.split("-")[2]);
-          if (!byDay[d]) byDay[d] = [];
-          byDay[d].push(b);
-        }
-      }
-
-      const heads = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-      let html = heads.map((h) => `<div class="cal-head">${h}</div>`).join("");
-
-      for (let i = 0; i < firstWeekday; i++) {
-        html += `<div class="cal-cell empty"></div>`;
-      }
-
-      for (let day = 1; day <= totalDays; day++) {
-        const iso = `${monthKey}-${String(day).padStart(2, "0")}`;
-        const list = byDay[day] || [];
-        const pills = list
-          .map(
-            (b) => `
-              <div class="cal-pill ${b.status === "paid" ? "paid" : "unpaid"}" title="${formatDateBR(b.dueDate)} • ${escapeHtml(b.name)} - ${formatBRL(b.amount)}">
-                <span class="cal-pill-date">${formatDateBR(b.dueDate).slice(0, 5)}</span> ${escapeHtml(b.name)}
-              </div>
-            `
-          )
-          .join("");
-
-        html += `
-          <div class="cal-cell ${iso === todayISO ? "today" : ""}">
-            <div class="cal-num">
-              <span>${String(day).padStart(2, "0")}</span>
-              ${list.length > 0 ? `<span class="cal-day-badge">${list.length}</span>` : ""}
-            </div>
-            ${pills}
-          </div>
-        `;
-      }
-
-      const trailing = (7 - ((firstWeekday + totalDays) % 7)) % 7;
-      for (let i = 0; i < trailing; i++) {
-        html += `<div class="cal-cell empty"></div>`;
-      }
-
-      monthCalendarEl.innerHTML = html;
-    }
-
-    function render(skipSalarySync = false) {
-      monthPicker.value = state.selectedMonth;
-      if (!billDueDateInput.value) billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
-
-      const data = ensureMonthData(state.selectedMonth);
-      const cats = getAllCategories();
-      const salW = Number(data.salaries.Wecsley) || 0;
-      const salB = Number(data.salaries.Bruna) || 0;
-
-      let extW = 0, extB = 0, extC = 0;
-      for (const item of data.extraIncomes) {
-        const a = Number(item.amount) || 0;
-        if (item.person === "Wecsley") extW += a;
-        else if (item.person === "Bruna") extB += a;
-        else extC += a;
-      }
-
-      const totalIncome = salW + salB + extW + extB + extC;
-
-      if (!skipSalarySync) {
-        if (document.activeElement !== salaryWecsleyInput) {
-          salaryWecsleyInput.value = salW > 0 ? salW.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "";
-        }
-        if (document.activeElement !== salaryBrunaInput) {
-          salaryBrunaInput.value = salB > 0 ? salB.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "";
-        }
-      }
-      totalIncomeDisplay.textContent = formatBRL(totalIncome);
-
-      extraListEl.innerHTML = data.extraIncomes
-        .map(
-          (item) => `
-            <span class="extra-chip">
-              ➕ ${escapeHtml(item.desc)} (${escapeHtml(item.person)}): ${formatBRL(item.amount)}
-              <button type="button" data-del-extra="${item.id}">✕</button>
-            </span>
-          `
-        )
-        .join("");
-
-      let totalBills = 0, paidTotal = 0, unpaidTotal = 0, billsW = 0, billsB = 0;
-      const catTotals = {};
-      cats.forEach((c) => (catTotals[c.name.toLowerCase()] = 0));
-
-      for (const b of data.bills) {
-        const amt = Number(b.amount) || 0;
-        totalBills += amt;
-        if (b.status === "paid") paidTotal += amt;
-        else unpaidTotal += amt;
-
-        if (b.payer === "Wecsley") billsW += amt;
-        else if (b.payer === "Bruna") billsB += amt;
-
-        const cMeta = getCategoryMeta(b.category);
-        const key = cMeta.name.toLowerCase();
-        catTotals[key] = (catTotals[key] || 0) + amt;
-      }
-
-      const genBal = totalIncome - totalBills;
-      const balEl = document.getElementById("balanceGeneral");
-      balEl.textContent = formatBRL(genBal);
-      balEl.className = "hero-balance " + (genBal > 0 ? "positive" : genBal < 0 ? "negative" : "");
-      document.getElementById("balanceGeneralSub").textContent =
-        `Entradas ${formatBRL(totalIncome)} − Contas ${formatBRL(totalBills)}`;
-
-      document.getElementById("paidBadgeTop").textContent = `Pago: ${formatBRL(paidTotal)}`;
-      document.getElementById("unpaidBadgeTop").textContent = `Falta: ${formatBRL(unpaidTotal)}`;
-      document.getElementById("balanceWecsley").textContent = formatBRL(salW + extW - billsW);
-      document.getElementById("balanceBruna").textContent = formatBRL(salB + extB - billsB);
-      document.getElementById("totalBillsTop").textContent = formatBRL(totalBills);
-
-      renderHeroDonut(paidTotal, totalBills);
-      renderInteractiveBars(cats, catTotals, totalBills);
-
-      categoriesSummaryEl.innerHTML = cats.map((c) => {
-        const val = catTotals[c.name.toLowerCase()] || 0;
-        const pct = totalBills > 0 ? Math.min(100, (val / totalBills) * 100) : 0;
+      const maxVal = itens[0].valor;
+      wrap.innerHTML = itens.map((it, i) => {
+        const pct = totalContas > 0 ? Math.round((it.valor / totalContas) * 100) : 0;
+        const h = Math.max(5, Math.round((it.valor / maxVal) * 100));
+        const txt = modoGrafico === 'pct' ? `${pct}%` : brl(it.valor);
         return `
-          <div class="cat-box">
-            <div class="cat-box-top">
-              <span>${c.icon} ${escapeHtml(c.name)}</span>
-              <span>${pct.toFixed(0)}%</span>
-            </div>
-            <div class="cat-box-val">${formatBRL(val)}</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${c.color};"></div></div>
+          <div class="vcol ${i === 0 ? 'top' : ''}" title="${it.nome}: ${brl(it.valor)} (${pct}%)">
+            ${i === 0 ? '<span class="vbadge">MAIOR GASTO 🔥</span>' : ''}
+            <span class="vval">${txt}</span>
+            <div class="vtrack"><div class="vfill" data-h="${h}%"></div></div>
+            <span class="vlbl">${it.nome}</span>
           </div>
         `;
-      }).join("");
+      }).join('');
 
-      renderCalendar(state.selectedMonth, data.bills);
-
-      const filtered = data.bills
-        .filter((b) => {
-          if (statusFilter !== "all" && b.status !== statusFilter) return false;
-          if (payerFilter !== "all" && b.payer !== payerFilter) return false;
-          if (categoryFilter !== "all" && normalizeCategoryName(b.category).toLowerCase() !== categoryFilter.toLowerCase()) return false;
-          return true;
-        })
-        .sort((a, b) => {
-          if (a.status !== b.status) return a.status === "unpaid" ? -1 : 1;
-          return (a.dueDate || "").localeCompare(b.dueDate || "");
-        });
-
-      let pTotal = 0, pPaid = 0, pUnpaid = 0;
-      for (const b of filtered) {
-        const amt = Number(b.amount) || 0;
-        pTotal += amt;
-        if (b.status === "paid") pPaid += amt;
-        else pUnpaid += amt;
-      }
-
-      periodLabelTextEl.textContent = `📅 ${formatMonthTitle(state.selectedMonth)}`;
-      periodTotalsTextEl.innerHTML =
-        `<span class="summary-metric-total">TOTAL: ${formatBRL(pTotal)}</span> • ` +
-        `<span class="summary-metric-paid">PAGO: ${formatBRL(pPaid)}</span> • ` +
-        `<span class="summary-metric-unpaid">FALTA: ${formatBRL(pUnpaid)}</span>`;
-
-      if (!filtered.length) {
-        billsListEl.innerHTML = `<div class="empty-msg">Nenhuma conta encontrada neste filtro.</div>`;
-        return;
-      }
-
-      billsListEl.innerHTML = filtered
-        .map((b) => {
-          const paid = b.status === "paid";
-          const overdue = isOverdue(b);
-          const cat = getCategoryMeta(b.category);
-          return `
-            <div class="bill-card ${paid ? "paid" : "unpaid"}">
-              <div>
-                <div class="bill-title-row">
-                  <span class="bill-due-highlight">📅 ${formatDateBR(b.dueDate)}</span>
-                  <span class="bill-title">${escapeHtml(b.name)}</span>
-                  <span class="tag tag-cat">${cat.icon} ${escapeHtml(cat.name)}</span>
-                  <span class="tag ${paid ? "tag-paid" : "tag-unpaid"}">${paid ? "Paga" : "Não Paga"}</span>
-                  ${overdue ? `<span class="tag tag-overdue">Vencida</span>` : ""}
-                </div>
-                <div class="bill-details">
-                  ${b.paymentDate ? `<span>✅ Pago: <strong>${formatDateBR(b.paymentDate)}</strong></span>` : ""}
-                  ${b.method ? `<span>💳 ${escapeHtml(b.method)}</span>` : ""}
-                  ${b.payer ? `<span>👤 ${escapeHtml(b.payer)}</span>` : ""}
-                </div>
-              </div>
-              <div class="bill-footer">
-                <div class="bill-price">${formatBRL(b.amount)}</div>
-                <div class="bill-btns">
-                  <button type="button" class="btn-sm ${paid ? "btn-unpaid-toggle" : "btn-paid-toggle"}" data-toggle-bill="${b.id}">
-                    ${paid ? "Reabrir" : "Pagar"}
-                  </button>
-                  <button type="button" class="btn-ghost btn-sm" data-edit-bill="${b.id}">✏️</button>
-                  <button type="button" class="btn-del btn-sm" data-del-bill="${b.id}">🗑️</button>
-                </div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+      requestAnimationFrame(() => {
+        wrap.querySelectorAll('.vfill').forEach(el => { el.style.height = el.dataset.h; });
+      });
     }
 
-    initCategories();
-    billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
-    render();
-    fetchRemoteDadosJson();
+    function renderCalendario(mes) {
+      const [ano, m] = state.mesAtual.split('-').map(Number);
+      const diasNoMes = new Date(ano, m, 0).getDate();
+      const grid = document.getElementById('calendarioGrid');
+      let html = '';
+      for (let d = 1; d <= diasNoMes; d++) {
+        const iso = `${ano}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const doDia = mes.contas.filter(c => c.vencimento === iso);
+        const abertas = doDia.filter(c => !c.paga).length;
+        const pagas = doDia.filter(c => c.paga).length;
+        html += `
+          <div class="cal-day">
+            <strong>${String(d).padStart(2, '0')}</strong>
+            <div style="margin-top:6px;font-size:11px;">
+              ${abertas ? `<span class="dot-u">● ${abertas}</span> ` : ''}
+              ${pagas ? `<span class="dot-p">● ${pagas}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderFiltrosCategoria(mes) {
+      const box = document.getElementById('filtrosCategoria');
+      const cats = ['todas', ...new Set([...mes.categorias, ...mes.contas.map(c => c.categoria)])];
+      box.innerHTML = cats.map(cat => `
+        <button type="button" data-c="${cat}" class="${filtroCategoria === cat ? 'btn-active' : ''}">
+          ${cat === 'todas' ? 'Todas Categorias' : cat}
+        </button>
+      `).join('');
+      box.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => { filtroCategoria = btn.dataset.c; renderTudo(); };
+      });
+    }
+
+    function renderSelectCategorias(mes) {
+      const sel = document.getElementById('catConta');
+      const cats = [...new Set([...mes.categorias, ...mes.contas.map(c => c.categoria)])];
+      sel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function renderListaContas(mes, total, pago, falta) {
+      document.getElementById('contasResumoTxt').textContent =
+        `TOTAL: ${brl(total)} • PAGO: ${brl(pago)} • FALTA: ${brl(falta)}`;
+
+      const hoje = hojeISO();
+      const filtradas = mes.contas.filter(c => {
+        if (filtroStatus === 'abertas' && c.paga) return false;
+        if (filtroStatus === 'pagas' && !c.paga) return false;
+        if (filtroPessoa !== 'todos' && c.pessoa !== filtroPessoa) return false;
+        if (filtroCategoria !== 'todas' && c.categoria !== filtroCategoria) return false;
+        return true;
+      });
+
+      document.getElementById('listaContas').innerHTML = filtradas.map(c => {
+        const vencida = !c.paga && c.vencimento < hoje;
+        const badge = c.paga
+          ? '<span class="badge b-paga">Paga</span>'
+          : vencida
+            ? '<span class="badge b-venc">Vencida</span>'
+            : '<span class="badge b-aberta">Não Paga</span>';
+        return `
+          <div class="bill">
+            <div>
+              <strong>${c.nome}</strong>
+              <div style="font-size:12px;color:var(--muted);">
+                📅 ${c.vencimento.split('-').reverse().join('/')} • ${c.categoria} • 👤 ${c.pessoa} ${badge}
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>${brl(c.valor)}</strong>
+              <button type="button" onclick="togglePaga('${c.id}')">${c.paga ? 'Reabrir' : 'Pagar'}</button>
+              <button type="button" onclick="removerConta('${c.id}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('') || '<p style="color:var(--muted);">Nenhuma conta com este filtro.</p>';
+    }
+
+    window.togglePaga = (id) => {
+      const c = getMes().contas.find(x => x.id === id);
+      if (!c) return;
+      c.paga = !c.paga;
+      salvarLocal('Status da conta atualizado.');
+      renderTudo();
+    };
+
+    window.removerConta = (id) => {
+      const mes = getMes();
+      mes.contas = mes.contas.filter(x => x.id !== id);
+      salvarLocal('Conta removida.');
+      renderTudo();
+    };
+
+    /* Lembrete 09h + .ics */
+    function gerarICS(conta) {
+      const dt = conta.vencimento.replace(/-/g, '');
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        `DTSTART:${dt}T090000`, `DTEND:${dt}T093000`,
+        `SUMMARY:Pagar: ${conta.nome} (${brl(conta.valor)})`,
+        'BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY',
+        `DESCRIPTION:Vence hoje: ${conta.nome}`, 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `lembrete-${conta.vencimento}.ics`;
+      a.click();
+    }
+
+    function abrirModalLembrete(incluirVencidas = false) {
+      const hoje = hojeISO();
+      const todas = Object.values(state.meses).flatMap(m => m.contas || []);
+      const lista = todas.filter(c => !c.paga && (c.vencimento === hoje || (incluirVencidas && c.vencimento < hoje)));
+      contasModalAtual = lista;
+
+      document.getElementById('listaModal09h').innerHTML = lista.length
+        ? lista.map((c, idx) => `
+            <div class="alert-row">
+              <div>
+                <div style="font-weight:700;font-size:13px;">${c.nome}</div>
+                <div style="font-size:11px;color:var(--muted);">${c.vencimento.split('-').reverse().join('/')} • ${brl(c.valor)}</div>
+              </div>
+              <button type="button" class="btn-gold" style="padding:6px 10px;font-size:11px;" onclick="baixarAlarme(${idx})">📅 Alarme</button>
+            </div>
+          `).join('')
+        : '<p style="color:var(--muted);font-size:13px;">Nenhuma conta pendente para hoje.</p>';
+
+      document.getElementById('modal09h').style.display = 'flex';
+    }
+
+    window.baixarAlarme = (idx) => {
+      if (contasModalAtual[idx]) gerarICS(contasModalAtual[idx]);
+    };
+
+    function checarLembrete09h() {
+      const agora = new Date();
+      const chave = `WB_09H_${hojeISO()}`;
+      if (agora.getHours() >= 9 && !localStorage.getItem(chave)) {
+        const hoje = hojeISO();
+        const vencendo = Object.values(state.meses).flatMap(m => m.contas || []).filter(c => !c.paga && c.vencimento === hoje);
+        if (vencendo.length) {
+          localStorage.setItem(chave, '1');
+          abrirModalLembrete(false);
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(`⏰ ${vencendo.length} conta(s) vencem hoje!`, {
+              body: vencendo.map(c => `${c.nome} (${brl(c.valor)})`).join(' • '),
+              requireInteraction: true
+            });
+          }
+        }
+      }
+    }
+
+    async function salvarNoGitHub() {
+      const token = document.getElementById('ghToken').value.trim();
+      if (!token) {
+        alert('Informe o Token GitHub para enviar dados.json.');
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, token);
+      const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
+
+      let sha;
+      const getRes = await fetch(`${url}?ref=${GH_BRANCH}`, { headers });
+      if (getRes.ok) sha = (await getRes.json()).sha;
+
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(state, null, 2))));
+      const putRes = await fetch(url, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ message: `Atualiza contas (${state.mesAtual})`, content, branch: GH_BRANCH, ...(sha ? { sha } : {}) })
+      });
+
+      document.getElementById('statusMsg').textContent = putRes.ok
+        ? '✅ dados.json salvo no GitHub com sucesso!'
+        : '❌ Falha ao salvar no GitHub. Verifique o token e permissões.';
+    }
+
+    /* Eventos */
+    document.getElementById('mesInput').onchange = (e) => { state.mesAtual = e.target.value; salvarLocal(); renderTudo(); };
+    document.getElementById('salWecsley').onchange = (e) => { getMes().salarios.Wecsley = Number(e.target.value || 0); salvarLocal(); renderTudo(); };
+    document.getElementById('salBruna').onchange = (e) => { getMes().salarios.Bruna = Number(e.target.value || 0); salvarLocal(); renderTudo(); };
+
+    document.getElementById('btnModoValor').onclick = () => {
+      modoGrafico = 'valor';
+      document.getElementById('btnModoValor').classList.add('btn-active');
+      document.getElementById('btnModoPct').classList.remove('btn-active');
+      renderTudo();
+    };
+    document.getElementById('btnModoPct').onclick = () => {
+      modoGrafico = 'pct';
+      document.getElementById('btnModoPct').classList.add('btn-active');
+      document.getElementById('btnModoValor').classList.remove('btn-active');
+      renderTudo();
+    };
+
+    document.getElementById('btnNovaCat').onclick = () => {
+      const nome = prompt('Nome da nova categoria:');
+      if (!nome) return;
+      const mes = getMes();
+      if (!mes.categorias.includes(nome)) mes.categorias.push(nome);
+      salvarLocal('Categoria adicionada.');
+      renderTudo();
+    };
+
+    document.getElementById('btnRepetir').onclick = () => {
+      const [ano, m] = state.mesAtual.split('-').map(Number);
+      const proxM = m === 12 ? 1 : m + 1;
+      const proxA = m === 12 ? ano + 1 : ano;
+      const chaveProx = `${proxA}-${String(proxM).padStart(2, '0')}`;
+      const atual = getMes();
+      state.meses[chaveProx] = {
+        salarios: { ...atual.salarios },
+        categorias: [...atual.categorias],
+        contas: atual.contas.map((c, i) => ({
+          ...c,
+          id: `${chaveProx}-${i}-${Date.now()}`,
+          paga: false,
+          vencimento: `${chaveProx}-${c.vencimento.slice(8, 10)}`
+        }))
+      };
+      state.mesAtual = chaveProx;
+      salvarLocal(`Contas repetidas para ${chaveProx}.`);
+      renderTudo();
+    };
+
+    document.querySelectorAll('#filtrosStatus button').forEach(btn => {
+      btn.onclick = () => {
+        filtroStatus = btn.dataset.f;
+        document.querySelectorAll('#filtrosStatus button').forEach(b => b.classList.toggle('btn-active', b === btn));
+        renderTudo();
+      };
+    });
+    document.querySelectorAll('#filtrosPessoa button').forEach(btn => {
+      btn.onclick = () => {
+        filtroPessoa = btn.dataset.p;
+        document.querySelectorAll('#filtrosPessoa button').forEach(b => b.classList.toggle('btn-active', b === btn));
+        renderTudo();
+      };
+    });
+
+    document.getElementById('formConta').onsubmit = (e) => {
+      e.preventDefault();
+      const mes = getMes();
+      mes.contas.unshift({
+        id: 'c-' + Date.now(),
+        nome: document.getElementById('nomeConta').value.trim(),
+        categoria: document.getElementById('catConta').value,
+        valor: Number(document.getElementById('valorConta').value || 0),
+        vencimento: document.getElementById('vencConta').value,
+        pessoa: document.getElementById('pessoaConta').value,
+        paga: document.getElementById('statusConta').value === 'true'
+      });
+      e.target.reset();
+      document.getElementById('vencConta').value = `${state.mesAtual}-20`;
+      salvarLocal('Conta adicionada!');
+      renderTudo();
+    };
+
+    document.getElementById('btnSalvarGitHub').onclick = salvarNoGitHub;
+    document.getElementById('btnLimparToken').onclick = () => {
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById('ghToken').value = '';
+    };
+
+    document.getElementById('btnAlertas').onclick = async () => {
+      if ('Notification' in window && Notification.permission === 'default') {
+        await Notification.requestPermission();
+      }
+      abrirModalLembrete(true);
+    };
+    document.getElementById('btnVerVencidas').onclick = () => abrirModalLembrete(true);
+    document.getElementById('btnFecharModal').onclick = () => { document.getElementById('modal09h').style.display = 'none'; };
+
+    (async () => {
+      document.getElementById('ghToken').value = localStorage.getItem(TOKEN_KEY) || '';
+      await tentarCarregarDadosJSON();
+      renderTudo();
+      checarLembrete09h();
+      setInterval(checarLembrete09h, 60000);
+    })();
   </script>
-</body></html>
+</body>
+</html>
