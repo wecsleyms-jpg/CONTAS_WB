@@ -461,17 +461,6 @@
           "status": "paid",
           "method": "Pix",
           "payer": "Bruna"
-        },
-        {
-          "id": "a8136d0d-7067-451a-ab9c-452d7119c720",
-          "name": "Teste 5",
-          "category": "Moradia",
-          "amount": 500,
-          "dueDate": "2026-12-10",
-          "paymentDate": "",
-          "status": "unpaid",
-          "method": "",
-          "payer": ""
         }
       ]
     },
@@ -492,5 +481,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797615203495
+  "updatedAt": 1797615354327
 }
