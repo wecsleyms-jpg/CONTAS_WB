@@ -20,8 +20,8 @@
       --primary: #d4af37;
       --primary-glow: rgba(212, 175, 55, 0.35);
       --primary-text: #081326;
-      --input-bg: #fef08a; /* Fundo amarelo suave */
-      --input-text: #0284c7; /* Azul claro / celeste */
+      --input-bg: #fef08a;
+      --input-text: #0284c7;
       --input-border: #eab308;
       --paid: #10b981;
       --paid-bg: rgba(16, 185, 129, 0.14);
@@ -83,7 +83,6 @@
 
     .app-brand { display: flex; align-items: center; gap: 12px; }
 
-    /* Logomarca WB Redonda Melhorada */
     .brand-logo-wb-round {
       width: 48px;
       height: 48px;
@@ -222,61 +221,83 @@
 
     .card-title { font-size: 0.96rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 7px; }
 
+    /* Hero + Donut Tecnológico com Glow */
     .hero-card {
-      background: linear-gradient(145deg, #163363 0%, #0e2244 100%);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: linear-gradient(145deg, #163363 0%, #0b1b36 55%, #071224 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 28px rgba(16, 185, 129, 0.08);
       position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+      pointer-events: none;
     }
 
     .hero-top-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
+      position: relative;
+      z-index: 1;
     }
 
-    @media (min-width: 620px) {
+    @media (min-width: 680px) {
       .hero-top-grid {
-        grid-template-columns: 1fr auto auto;
+        grid-template-columns: 1.15fr auto auto;
         gap: 20px;
       }
     }
 
-    .hero-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); }
-    .hero-balance { font-size: 1.85rem; font-weight: 900; letter-spacing: -0.03em; margin-top: 2px; color: #ffffff; }
-    @media (min-width: 680px) { .hero-balance { font-size: 2.1rem; } }
-    .hero-balance.positive { color: #34d399; }
-    .hero-balance.negative { color: #f87171; }
-    .hero-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
+    .hero-label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); }
+    .hero-balance { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.03em; margin-top: 2px; color: #ffffff; }
+    @media (min-width: 680px) { .hero-balance { font-size: 2.2rem; } }
+    .hero-balance.positive { color: #34d399; text-shadow: 0 0 22px rgba(52, 211, 153, 0.25); }
+    .hero-balance.negative { color: #f87171; text-shadow: 0 0 22px rgba(248, 113, 113, 0.25); }
+    .hero-sub { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
 
-    /* Gráfico Donut Compacto no Topo */
     .donut-hero-container {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(8, 19, 38, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 8px 12px;
-      border-radius: 16px;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(6, 15, 30, 0.78) 0%, rgba(16, 40, 76, 0.65) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 10px 14px;
+      border-radius: 18px;
+      box-shadow: inset 0 0 18px rgba(16, 185, 129, 0.08), 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .donut-hero-container:hover {
+      transform: translateY(-2px) scale(1.015);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: inset 0 0 22px rgba(16, 185, 129, 0.14), 0 12px 26px rgba(0, 0, 0, 0.45);
     }
 
     .donut-hero-wrap {
       position: relative;
-      width: 64px;
-      height: 64px;
+      width: 96px;
+      height: 96px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .donut-hero-canvas {
       display: block;
-      width: 64px;
-      height: 64px;
+      width: 96px;
+      height: 96px;
     }
 
     .donut-hero-center {
@@ -290,38 +311,57 @@
     }
 
     .donut-hero-pct {
-      font-size: 0.72rem;
+      font-size: 1.05rem;
       font-weight: 900;
       color: #34d399;
-      line-height: 1;
+      line-height: 1.05;
+      text-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
     }
 
     .donut-hero-lbl {
-      font-size: 0.48rem;
-      font-weight: 700;
-      color: var(--muted);
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: #cbd5e1;
       text-transform: uppercase;
-      margin-top: 1px;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
     }
 
     .donut-hero-info {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
+      min-width: 112px;
     }
 
     .donut-hero-title {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
     .donut-hero-sub {
-      font-size: 0.72rem;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #6ee7b7;
+    }
+
+    .donut-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
       font-weight: 700;
-      color: #ffffff;
+      color: #cbd5e1;
+    }
+
+    .donut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
     }
 
     .hero-mini-grid {
@@ -331,9 +371,11 @@
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      z-index: 1;
     }
 
-    .mini-stat { background: rgba(7, 18, 36, 0.48); border-radius: 12px; padding: 9px 10px; }
+    .mini-stat { background: rgba(7, 18, 36, 0.55); border: 1px solid rgba(56, 97, 163, 0.25); border-radius: 12px; padding: 9px 10px; }
     .mini-stat-label { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .mini-stat-val { font-size: 0.88rem; font-weight: 800; color: #ffffff; margin-top: 2px; }
     @media (min-width: 680px) { .mini-stat-val { font-size: 0.96rem; } }
@@ -369,10 +411,9 @@
 
     input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
 
-    /* Inputs de Salário - Estilo Amarelo + Azul Claro Requisitado */
     .salary-field-input {
-      background: #fef08a !important; /* Amarelo ouro suave */
-      color: #0284c7 !important; /* Azul claro / celeste */
+      background: #fef08a !important;
+      color: #0284c7 !important;
       border: 2px solid #eab308 !important;
       font-size: 1.05rem !important;
       font-weight: 800 !important;
@@ -574,15 +615,15 @@
       margin-top: 8px;
     }
 
-    /* Painel do Gráfico de Barras Tecnológico */
+    /* Gráfico de Barras Verticais */
     .chart-panel {
       width: 100%;
-      background: linear-gradient(180deg, rgba(8, 19, 38, 0.8) 0%, rgba(12, 30, 60, 0.7) 100%);
+      background: linear-gradient(180deg, rgba(8, 19, 38, 0.85) 0%, rgba(12, 30, 60, 0.72) 100%);
       border: 1px solid rgba(56, 97, 163, 0.45);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.05);
+      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.06);
     }
 
     .chart-panel-header {
@@ -629,111 +670,108 @@
       box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
     }
 
-    .chart-bars-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .chart-columns-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
     }
 
-    .chart-bar-item {
+    .chart-columns-grid {
       display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.015);
-      border: 1px solid rgba(255, 255, 255, 0.02);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      cursor: pointer;
-    }
-
-    .chart-bar-item:hover, .chart-bar-item.active-touch {
-      background: rgba(56, 97, 163, 0.22);
-      border-color: rgba(212, 175, 55, 0.35);
-      transform: translateX(4px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .chart-bar-meta {
-      display: flex;
+      align-items: flex-end;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      font-weight: 700;
+      gap: 10px;
+      min-height: 230px;
+      padding: 16px 8px 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      background-image: repeating-linear-gradient(
+        to top,
+        rgba(148, 163, 184, 0.09) 0px,
+        rgba(148, 163, 184, 0.09) 1px,
+        transparent 1px,
+        transparent 44px
+      );
+      border-radius: 12px 12px 0 0;
     }
 
-    .chart-bar-label {
+    .chart-col-item {
+      flex: 1 1 78px;
+      min-width: 74px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      color: #f8fafc;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.22s ease;
     }
 
-    .chart-bar-val {
+    .chart-col-item:hover, .chart-col-item.active-touch {
+      transform: translateY(-4px);
+    }
+
+    .chart-col-val {
+      font-size: 0.74rem;
       font-weight: 900;
       color: #facc15;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      text-align: center;
+      white-space: nowrap;
     }
 
-    .chart-bar-pct {
+    .chart-col-track {
+      width: 100%;
+      max-width: 54px;
+      height: 150px;
+      background: rgba(6, 15, 30, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px 12px 6px 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 2px;
+      position: relative;
+    }
+
+    .chart-col-fill {
+      width: 100%;
+      height: 0;
+      border-radius: 10px 10px 4px 4px;
+      transition: height 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+      position: relative;
+    }
+
+    .chart-col-item:hover .chart-col-fill {
+      filter: brightness(1.18);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.28);
+    }
+
+    .chart-col-label {
       font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 700;
+      font-weight: 800;
+      color: #f8fafc;
+      text-align: center;
+      line-height: 1.15;
+      max-width: 86px;
+    }
+
+    .chart-col-pct {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #cbd5e1;
       background: rgba(255, 255, 255, 0.08);
       padding: 1px 6px;
-      border-radius: 6px;
-    }
-
-    .chart-bar-item:hover .chart-bar-pct {
-      background: rgba(212, 175, 55, 0.22);
-      color: #fff2cc;
-    }
-
-    .chart-bar-track {
-      height: 11px;
-      background: rgba(6, 15, 30, 0.7);
       border-radius: 999px;
-      width: 100%;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      position: relative;
-    }
-
-    .chart-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      width: 0;
-      transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      background-size: 200% 200%;
-    }
-
-    .chart-bar-fill::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0) 100%);
-      animation: barGlowPulse 2.5s infinite linear;
-    }
-
-    @keyframes barGlowPulse {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
     }
 
     .badge-peak {
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 900;
-      background: rgba(212, 175, 55, 0.25);
+      background: rgba(212, 175, 55, 0.24);
       border: 1px solid #d4af37;
       color: #f3d060;
       padding: 1px 5px;
-      border-radius: 5px;
+      border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -769,20 +807,9 @@
       color: #f8fafc;
     }
 
-    .summary-metric-total {
-      font-weight: 900;
-      color: #ff4d4f;
-    }
-
-    .summary-metric-paid {
-      font-weight: 900;
-      color: #22c55e;
-    }
-
-    .summary-metric-unpaid {
-      font-weight: 900;
-      color: #c084fc;
-    }
+    .summary-metric-total { font-weight: 900; color: #ff4d4f; }
+    .summary-metric-paid { font-weight: 900; color: #22c55e; }
+    .summary-metric-unpaid { font-weight: 900; color: #c084fc; }
 
     .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex-wrap: wrap; align-items: center; }
     .chips-scroll::-webkit-scrollbar { display: none; }
@@ -887,11 +914,7 @@
       padding: 10px;
     }
 
-    .token-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .token-row { display: flex; gap: 8px; align-items: center; }
 
     .toast {
       position: fixed;
@@ -956,53 +979,7 @@
 
   <main class="container">
     <div class="view-section" data-view="home">
-      <section class="hero-card">
-        <div class="hero-top-grid">
-          <div>
-            <div class="hero-label">Saldo Geral do Mês</div>
-            <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.324,79</div>
-            <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.324,79</div>
-          </div>
-
-          <!-- Gráfico Donut Compacto Centralizado no Topo -->
-          <div class="donut-hero-container">
-            <div class="donut-hero-wrap">
-              <canvas id="heroDonutCanvas" class="donut-hero-canvas" width="64" height="64" aria-label="Percentual pago"></canvas>
-              <div class="donut-hero-center">
-                <span class="donut-hero-pct" id="heroDonutPct">0%</span>
-                <span class="donut-hero-lbl">Pago</span>
-              </div>
-            </div>
-            <div class="donut-hero-info">
-              <span class="donut-hero-title">Progresso</span>
-              <span class="donut-hero-sub" id="heroDonutText">R$&nbsp;0,00</span>
-            </div>
-          </div>
-
-          <div style="text-align:right;">
-            <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.851,19</span>
-            <div style="margin-top:4px;">
-              <span class="tag tag-paid" id="paidBadgeTop">Pago: R$&nbsp;4.473,60</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-mini-grid">
-          <div class="mini-stat">
-            <div class="mini-stat-label">Wecsley</div>
-            <div class="mini-stat-val" id="balanceWecsley">-R$&nbsp;1.517,85</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-label">Bruna</div>
-            <div class="mini-stat-val" id="balanceBruna">-R$&nbsp;2.763,56</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-label">Total Contas</div>
-            <div class="mini-stat-val" id="totalBillsTop">R$&nbsp;8.324,79</div>
-          </div>
-        </div>
-      </section>
-
+      <!-- 1. Salários & Entradas (antes de Saldo Geral do Mês) -->
       <section class="card">
         <div class="card-header">
           <span class="card-title">💰 Salários &amp; Entradas</span>
@@ -1053,6 +1030,62 @@
         <div class="extra-chips" id="extraList"></div>
       </section>
 
+      <!-- 2. Saldo Geral do Mês com Donut Tecnológico Aprimorado -->
+      <section class="hero-card">
+        <div class="hero-top-grid">
+          <div>
+            <div class="hero-label">Saldo Geral do Mês</div>
+            <div class="hero-balance negative" id="balanceGeneral">-R$&nbsp;8.324,79</div>
+            <div class="hero-sub" id="balanceGeneralSub">Entradas R$&nbsp;0,00 − Contas R$&nbsp;8.324,79</div>
+          </div>
+
+          <div class="donut-hero-container" id="heroDonutCard" title="Passe o mouse para inspecionar Pago vs Falta">
+            <div class="donut-hero-wrap">
+              <canvas id="heroDonutCanvas" class="donut-hero-canvas" width="96" height="96" aria-label="Percentual pago"></canvas>
+              <div class="donut-hero-center">
+                <span class="donut-hero-pct" id="heroDonutPct">0%</span>
+                <span class="donut-hero-lbl">Pago</span>
+              </div>
+            </div>
+            <div class="donut-hero-info">
+              <span class="donut-hero-title">Liquidação do Mês</span>
+              <span class="donut-hero-sub" id="heroDonutText">R$&nbsp;0,00</span>
+              <div class="donut-legend-row">
+                <span class="donut-dot" style="background:#10b981; box-shadow:0 0 6px #10b981;"></span>
+                <span id="heroDonutPaidLeg">Pago</span>
+              </div>
+              <div class="donut-legend-row">
+                <span class="donut-dot" style="background:#ef4444; box-shadow:0 0 6px #ef4444;"></span>
+                <span id="heroDonutUnpaidLeg">Falta</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:right;">
+            <span class="tag tag-unpaid" id="unpaidBadgeTop">Falta: R$&nbsp;3.851,19</span>
+            <div style="margin-top:4px;">
+              <span class="tag tag-paid" id="paidBadgeTop">Pago: R$&nbsp;4.473,60</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-mini-grid">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Wecsley</div>
+            <div class="mini-stat-val" id="balanceWecsley">-R$&nbsp;1.517,85</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Bruna</div>
+            <div class="mini-stat-val" id="balanceBruna">-R$&nbsp;2.763,56</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Total Contas</div>
+            <div class="mini-stat-val" id="totalBillsTop">R$&nbsp;8.324,79</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Gastos por Categoria com Gráfico em Barras Verticais -->
       <section class="card">
         <div class="card-header">
           <span class="card-title">📊 Gastos por Categoria</span>
@@ -1064,7 +1097,7 @@
         <div class="chart-panel">
           <div class="chart-panel-header">
             <div>
-              <div class="chart-title-sub">Distribuição de Despesas</div>
+              <div class="chart-title-sub">Distribuição de Despesas (Barras Verticais)</div>
               <span id="chartSummaryBadge" style="font-size:0.86rem; font-weight:800; color:#ffffff;"></span>
             </div>
             <div class="chart-toggle-group">
@@ -1072,7 +1105,9 @@
               <button type="button" class="chart-toggle-btn" id="chartViewPctBtn">% Porcentagem</button>
             </div>
           </div>
-          <div class="chart-bars-stack" id="interactiveBarsContainer"></div>
+          <div class="chart-columns-scroll">
+            <div class="chart-columns-grid" id="interactiveBarsContainer"></div>
+          </div>
         </div>
 
         <div class="cat-grid" id="categoriesSummary"></div>
@@ -1301,7 +1336,8 @@
     let statusFilter = "all";
     let payerFilter = "all";
     let categoryFilter = "all";
-    let chartViewMode = "val"; // 'val' ou 'pct'
+    let chartViewMode = "val";
+    let donutHoverActive = false;
 
     const lastSavedText = document.getElementById("lastSavedText");
     const ghTokenInput = document.getElementById("ghTokenInput");
@@ -1323,9 +1359,12 @@
     const addExtraBtn = document.getElementById("addExtraBtn");
     const extraListEl = document.getElementById("extraList");
 
+    const heroDonutCard = document.getElementById("heroDonutCard");
     const heroDonutCanvas = document.getElementById("heroDonutCanvas");
     const heroDonutPctEl = document.getElementById("heroDonutPct");
     const heroDonutTextEl = document.getElementById("heroDonutText");
+    const heroDonutPaidLeg = document.getElementById("heroDonutPaidLeg");
+    const heroDonutUnpaidLeg = document.getElementById("heroDonutUnpaidLeg");
 
     const calendarTitleEl = document.getElementById("calendarTitle");
     const monthCalendarEl = document.getElementById("monthCalendar");
@@ -1355,6 +1394,8 @@
     const billPayerInput = document.getElementById("billPayer");
     const toastEl = document.getElementById("toast");
 
+    let lastDonutMetrics = { paid: 0, unpaid: 0, total: 0 };
+
     try {
       const savedToken = localStorage.getItem(GH_TOKEN_KEY);
       if (savedToken) ghTokenInput.value = savedToken;
@@ -1372,6 +1413,15 @@
       ghTokenInput.value = "";
       try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
       showToast("Token removido deste navegador.");
+    });
+
+    heroDonutCard.addEventListener("mouseenter", () => {
+      donutHoverActive = true;
+      renderHeroDonut(lastDonutMetrics.paid, lastDonutMetrics.total, lastDonutMetrics.unpaid);
+    });
+    heroDonutCard.addEventListener("mouseleave", () => {
+      donutHoverActive = false;
+      renderHeroDonut(lastDonutMetrics.paid, lastDonutMetrics.total, lastDonutMetrics.unpaid);
     });
 
     function getCurrentMonthKey() {
@@ -2004,40 +2054,66 @@
       render();
     });
 
-    function renderHeroDonut(paidVal, totalBills) {
+    function renderHeroDonut(paidVal, totalBills, unpaidVal) {
       if (!heroDonutCanvas) return;
+      lastDonutMetrics = { paid: paidVal, unpaid: unpaidVal, total: totalBills };
+
       const ctx = heroDonutCanvas.getContext("2d");
       const size = heroDonutCanvas.width;
       const cx = size / 2;
       const cy = size / 2;
-      const r = size / 2 - 4;
-      const thickness = 6;
+      const outerR = size / 2 - 7;
+      const thickness = donutHoverActive ? 12 : 10;
 
       ctx.clearRect(0, 0, size, size);
 
       const pct = totalBills > 0 ? Math.min(1, Math.max(0, paidVal / totalBills)) : 0;
       const pctDisplay = Math.round(pct * 100);
+      const unpaidPct = Math.max(0, 100 - pctDisplay);
 
       heroDonutPctEl.textContent = `${pctDisplay}%`;
       heroDonutTextEl.textContent = formatBRL(paidVal);
+      heroDonutPaidLeg.textContent = `Pago ${pctDisplay}%`;
+      heroDonutUnpaidLeg.textContent = `Falta ${unpaidPct}%`;
 
-      // Fundo (Não Pago / Restante)
+      // Anel interno decorativo
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, cy, r - thickness / 2, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(239, 68, 68, 0.3)";
+      ctx.arc(cx, cy, outerR - thickness - 5, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.24)";
+      ctx.setLineDash([3, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // Trilha base (Falta / Vermelho neon suave)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR - thickness / 2, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.34)";
       ctx.lineWidth = thickness;
       ctx.stroke();
+      ctx.restore();
 
-      // Arco de Pago (Verde)
+      // Arco de Pago com gradiente e glow
       if (pct > 0) {
         const startAngle = -Math.PI / 2;
         const endAngle = startAngle + pct * Math.PI * 2;
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, "#34d399");
+        grad.addColorStop(0.6, "#10b981");
+        grad.addColorStop(1, "#22d3ee");
+
+        ctx.save();
+        ctx.shadowColor = donutHoverActive ? "rgba(52, 211, 153, 0.85)" : "rgba(16, 185, 129, 0.55)";
+        ctx.shadowBlur = donutHoverActive ? 16 : 10;
         ctx.beginPath();
-        ctx.arc(cx, cy, r - thickness / 2, startAngle, endAngle);
-        ctx.strokeStyle = "#10b981";
+        ctx.arc(cx, cy, outerR - thickness / 2, startAngle, endAngle);
+        ctx.strokeStyle = grad;
         ctx.lineWidth = thickness;
         ctx.lineCap = "round";
         ctx.stroke();
+        ctx.restore();
       }
     }
 
@@ -2053,8 +2129,8 @@
 
       if (!activeCats.length || totalBills <= 0) {
         interactiveBarsContainerEl.innerHTML = `
-          <div style="text-align:center; color:var(--muted); font-size:0.8rem; padding:24px 10px;">
-            Nenhum gasto registrado para exibir no gráfico de barras.
+          <div style="width:100%; text-align:center; color:var(--muted); font-size:0.8rem; padding:36px 10px;">
+            Nenhum gasto registrado para exibir no gráfico de barras verticais.
           </div>
         `;
         return;
@@ -2065,32 +2141,25 @@
       interactiveBarsContainerEl.innerHTML = activeCats
         .map((item, index) => {
           const pct = ((item.val / totalBills) * 100).toFixed(0);
-          const barWidthPct = maxVal > 0 ? (item.val / maxVal) * 100 : 0;
+          const barHeightPct = maxVal > 0 ? Math.max(8, (item.val / maxVal) * 100) : 0;
           const displayVal = chartViewMode === "pct" ? `${pct}%` : formatBRL(item.val);
           const isPeak = index === 0;
 
           return `
-            <div class="chart-bar-item" data-cat="${escapeHtml(item.name)}" title="${escapeHtml(item.name)}: ${formatBRL(item.val)} (${pct}%)">
-              <div class="chart-bar-meta">
-                <span class="chart-bar-label">
-                  <span>${item.icon}</span>
-                  <strong>${escapeHtml(item.name)}</strong>
-                  ${isPeak ? `<span class="badge-peak">Maior Gasto 🔥</span>` : ""}
-                </span>
-                <span class="chart-bar-val">
-                  <span>${displayVal}</span>
-                  ${chartViewMode === "val" ? `<span class="chart-bar-pct">${pct}%</span>` : ""}
-                </span>
+            <div class="chart-col-item" data-cat="${escapeHtml(item.name)}" title="${escapeHtml(item.name)}: ${formatBRL(item.val)} (${pct}%)">
+              <div class="chart-col-val">${displayVal}</div>
+              <div class="chart-col-track">
+                <div class="chart-col-fill" style="height:${barHeightPct}%; background:linear-gradient(180deg, ${item.color} 0%, ${item.color}88 100%);"></div>
               </div>
-              <div class="chart-bar-track">
-                <div class="chart-bar-fill" style="width: ${barWidthPct}%; background: linear-gradient(90deg, ${item.color}CC 0%, ${item.color} 100%);"></div>
-              </div>
+              <div class="chart-col-label">${item.icon} ${escapeHtml(item.name)}</div>
+              <span class="chart-col-pct">${pct}%</span>
+              ${isPeak ? `<span class="badge-peak">Maior Gasto</span>` : ""}
             </div>
           `;
         })
         .join("");
 
-      document.querySelectorAll(".chart-bar-item").forEach((item) => {
+      document.querySelectorAll(".chart-col-item").forEach((item) => {
         item.addEventListener("touchstart", () => {
           item.classList.add("active-touch");
         });
@@ -2236,7 +2305,7 @@
       document.getElementById("balanceBruna").textContent = formatBRL(salB + extB - billsB);
       document.getElementById("totalBillsTop").textContent = formatBRL(totalBills);
 
-      renderHeroDonut(paidTotal, totalBills);
+      renderHeroDonut(paidTotal, totalBills, unpaidTotal);
       renderInteractiveBars(cats, catTotals, totalBills);
 
       categoriesSummaryEl.innerHTML = cats.map((c) => {
