@@ -138,8 +138,8 @@
           "category": "Transporte",
           "amount": 113.85,
           "dueDate": "2026-12-28",
-          "paymentDate": "",
-          "status": "unpaid",
+          "paymentDate": "2026-12-18",
+          "status": "paid",
           "method": "",
           "payer": ""
         },
@@ -461,6 +461,17 @@
           "status": "paid",
           "method": "Pix",
           "payer": "Bruna"
+        },
+        {
+          "id": "a8136d0d-7067-451a-ab9c-452d7119c720",
+          "name": "Teste 5",
+          "category": "Moradia",
+          "amount": 500,
+          "dueDate": "2026-12-10",
+          "paymentDate": "",
+          "status": "unpaid",
+          "method": "",
+          "payer": ""
         }
       ]
     },
@@ -481,5 +492,5 @@
       "bills": []
     }
   },
-  "updatedAt": 1797538274863
+  "updatedAt": 1797615203495
 }
