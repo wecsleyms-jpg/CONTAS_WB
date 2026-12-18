@@ -147,6 +147,21 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      position: relative;
+    }
+
+    .alert-count-dot {
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
     }
 
     .btn-save-json-pill {
@@ -221,7 +236,6 @@
 
     .card-title { font-size: 0.96rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 7px; }
 
-    /* Hero + Donut Tecnológico com Glow */
     .hero-card {
       background: linear-gradient(145deg, #163363 0%, #0b1b36 55%, #071224 100%);
       border: 1px solid rgba(212, 175, 55, 0.45);
@@ -294,11 +308,7 @@
       flex-shrink: 0;
     }
 
-    .donut-hero-canvas {
-      display: block;
-      width: 96px;
-      height: 96px;
-    }
+    .donut-hero-canvas { display: block; width: 96px; height: 96px; }
 
     .donut-hero-center {
       position: absolute;
@@ -327,42 +337,11 @@
       margin-top: 2px;
     }
 
-    .donut-hero-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 112px;
-    }
-
-    .donut-hero-title {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .donut-hero-sub {
-      font-size: 0.86rem;
-      font-weight: 900;
-      color: #6ee7b7;
-    }
-
-    .donut-legend-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #cbd5e1;
-    }
-
-    .donut-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .donut-hero-info { display: flex; flex-direction: column; gap: 4px; min-width: 112px; }
+    .donut-hero-title { font-size: 0.7rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; }
+    .donut-hero-sub { font-size: 0.86rem; font-weight: 900; color: #6ee7b7; }
+    .donut-legend-row { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; color: #cbd5e1; }
+    .donut-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
     .hero-mini-grid {
       display: grid;
@@ -395,7 +374,7 @@
       font-weight: 800;
     }
 
-    input[type="text"], input[type="number"], input[type="date"], input[type="password"], select {
+    input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="password"], select {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
@@ -519,12 +498,7 @@
     .cal-legend { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; flex-wrap: wrap; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
 
-    .cal-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
-    }
+    .cal-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
 
     .cal-grid {
       display: grid;
@@ -594,28 +568,14 @@
       overflow: hidden;
     }
     @media (min-width: 680px) {
-      .cal-pill {
-        font-size: 0.72rem;
-        padding: 3px 6px;
-        -webkit-line-clamp: 3;
-      }
+      .cal-pill { font-size: 0.72rem; padding: 3px 6px; -webkit-line-clamp: 3; }
     }
 
-    .cal-pill-date {
-      font-weight: 900;
-      color: #facc15;
-    }
-
+    .cal-pill-date { font-weight: 900; color: #facc15; }
     .cal-pill.paid { background: rgba(16, 185, 129, 0.28); color: #a7f3d0; border-left: 2.5px solid #10b981; }
     .cal-pill.unpaid { background: rgba(239, 68, 68, 0.28); color: #fecaca; border-left: 2.5px solid #ef4444; }
+    .cal-hint { font-size: 0.74rem; color: var(--muted); margin-top: 8px; }
 
-    .cal-hint {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    /* Gráfico de Barras Verticais */
     .chart-panel {
       width: 100%;
       background: linear-gradient(180deg, rgba(8, 19, 38, 0.85) 0%, rgba(12, 30, 60, 0.72) 100%);
@@ -635,21 +595,8 @@
       flex-wrap: wrap;
     }
 
-    .chart-title-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .chart-toggle-group {
-      display: inline-flex;
-      background: rgba(7, 18, 36, 0.6);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
+    .chart-title-sub { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .chart-toggle-group { display: inline-flex; background: rgba(7, 18, 36, 0.6); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
 
     .chart-toggle-btn {
       background: transparent;
@@ -664,17 +611,8 @@
       transition: all 0.2s ease;
     }
 
-    .chart-toggle-btn.active {
-      background: var(--primary);
-      color: var(--primary-text);
-      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
-    }
-
-    .chart-columns-scroll {
-      width: 100%;
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
+    .chart-toggle-btn.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25); }
+    .chart-columns-scroll { width: 100%; overflow-x: auto; padding-bottom: 6px; }
 
     .chart-columns-grid {
       display: flex;
@@ -694,28 +632,9 @@
       border-radius: 12px 12px 0 0;
     }
 
-    .chart-col-item {
-      flex: 1 1 78px;
-      min-width: 74px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: transform 0.22s ease;
-    }
-
-    .chart-col-item:hover, .chart-col-item.active-touch {
-      transform: translateY(-4px);
-    }
-
-    .chart-col-val {
-      font-size: 0.74rem;
-      font-weight: 900;
-      color: #facc15;
-      text-align: center;
-      white-space: nowrap;
-    }
+    .chart-col-item { flex: 1 1 78px; min-width: 74px; display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; transition: transform 0.22s ease; }
+    .chart-col-item:hover, .chart-col-item.active-touch { transform: translateY(-4px); }
+    .chart-col-val { font-size: 0.74rem; font-weight: 900; color: #facc15; text-align: center; white-space: nowrap; }
 
     .chart-col-track {
       width: 100%;
@@ -731,36 +650,10 @@
       position: relative;
     }
 
-    .chart-col-fill {
-      width: 100%;
-      height: 0;
-      border-radius: 10px 10px 4px 4px;
-      transition: height 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
-      position: relative;
-    }
-
-    .chart-col-item:hover .chart-col-fill {
-      filter: brightness(1.18);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.28);
-    }
-
-    .chart-col-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #f8fafc;
-      text-align: center;
-      line-height: 1.15;
-      max-width: 86px;
-    }
-
-    .chart-col-pct {
-      font-size: 0.66rem;
-      font-weight: 800;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
+    .chart-col-fill { width: 100%; height: 0; border-radius: 10px 10px 4px 4px; transition: height 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease; position: relative; }
+    .chart-col-item:hover .chart-col-fill { filter: brightness(1.18); box-shadow: 0 0 18px rgba(250, 204, 21, 0.28); }
+    .chart-col-label { font-size: 0.72rem; font-weight: 800; color: #f8fafc; text-align: center; line-height: 1.15; max-width: 86px; }
+    .chart-col-pct { font-size: 0.66rem; font-weight: 800; color: #cbd5e1; background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 999px; }
 
     .badge-peak {
       font-size: 0.6rem;
@@ -932,7 +825,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
-      z-index: 100;
+      z-index: 120;
       text-align: center;
       max-width: 92%;
     }
@@ -945,6 +838,133 @@
       font-size: 0.86rem;
       border: 1px dashed var(--border);
       border-radius: 14px;
+    }
+
+    /* Pop-up de Vencimentos (Mobile Bottom-Sheet + Desktop Modal) */
+    .alert-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(2, 8, 20, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 680px) {
+      .alert-backdrop { align-items: center; padding: 20px; }
+    }
+    .alert-backdrop.open { display: flex; }
+
+    .alert-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #132d57 0%, #09162c 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: popupIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popupIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .alert-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+    }
+
+    .alert-modal-title { font-size: 1.05rem; font-weight: 900; color: #ffffff; }
+    .alert-modal-sub { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
+
+    .alert-close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      min-height: 34px;
+      padding: 0;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .alert-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .alert-item {
+      background: rgba(7, 18, 36, 0.72);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-left: 4px solid #ef4444;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .alert-item.today-due { border-color: rgba(250, 204, 21, 0.65); border-left-color: #facc15; }
+    .alert-item.upcoming-due { border-color: rgba(56, 189, 248, 0.45); border-left-color: #38bdf8; }
+
+    .alert-item-name { font-size: 0.9rem; font-weight: 800; color: #ffffff; }
+    .alert-item-meta { font-size: 0.74rem; color: #cbd5e1; margin-top: 2px; }
+    .alert-item-actions { display: flex; align-items: center; gap: 6px; }
+
+    .alert-schedule-box {
+      background: rgba(7, 18, 36, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .alert-schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 520px) {
+      .alert-schedule-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .alert-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    .alert-check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .alert-footer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
@@ -964,6 +984,9 @@
 
       <div class="header-actions">
         <input type="month" id="monthPicker" class="month-pill" aria-label="Selecionar mês">
+        <button type="button" class="btn-icon-pill" id="openAlertsBtn" title="Configurar e ver alertas de vencimento">
+          🔔 Alertas <span class="alert-count-dot" id="alertBadgeCount">0</span>
+        </button>
         <button type="button" class="btn-icon-pill" id="repeatPrevBtn" title="Repetir mês anterior">
           🔁 Repetir
         </button>
@@ -979,7 +1002,6 @@
 
   <main class="container">
     <div class="view-section" data-view="home">
-      <!-- 1. Salários & Entradas (antes de Saldo Geral do Mês) -->
       <section class="card">
         <div class="card-header">
           <span class="card-title">💰 Salários &amp; Entradas</span>
@@ -1030,7 +1052,6 @@
         <div class="extra-chips" id="extraList"></div>
       </section>
 
-      <!-- 2. Saldo Geral do Mês com Donut Tecnológico Aprimorado -->
       <section class="hero-card">
         <div class="hero-top-grid">
           <div>
@@ -1085,7 +1106,6 @@
         </div>
       </section>
 
-      <!-- 3. Gastos por Categoria com Gráfico em Barras Verticais -->
       <section class="card">
         <div class="card-header">
           <span class="card-title">📊 Gastos por Categoria</span>
@@ -1260,12 +1280,71 @@
     </section>
   </main>
 
+  <!-- Pop-up de Vencimentos e Agendamento -->
+  <div class="alert-backdrop" id="dueAlertBackdrop" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+    <div class="alert-modal">
+      <div class="alert-modal-header">
+        <div>
+          <div class="alert-modal-title" id="alertModalTitle">🔔 Alerta de Contas &amp; Vencimentos</div>
+          <div class="alert-modal-sub" id="alertModalSub">Acompanhamento automático para celular e computador</div>
+        </div>
+        <button type="button" class="alert-close-btn" id="closeAlertsBtn" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="alert-list" id="alertBillsList"></div>
+
+      <div class="alert-schedule-box">
+        <div style="font-size:0.8rem; font-weight:800; color:#f3d060;">⏰ Programar Pop-up de Aviso</div>
+        <div class="alert-schedule-grid">
+          <div class="field">
+            <label for="alertTimeInput">Horário programado</label>
+            <input type="time" id="alertTimeInput" value="08:00">
+          </div>
+          <div class="field">
+            <label for="alertLeadDaysInput">Avisar antes (dias)</label>
+            <select id="alertLeadDaysInput">
+              <option value="0">Só no dia (0d)</option>
+              <option value="1">1 dia antes</option>
+              <option value="3">3 dias antes</option>
+              <option value="5">5 dias antes</option>
+              <option value="7">7 dias antes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="alertCustomDateInput">Data extra (opcional)</label>
+            <input type="date" id="alertCustomDateInput">
+          </div>
+        </div>
+
+        <div class="alert-check-row">
+          <label>
+            <input type="checkbox" id="alertAutoDueToggle" checked>
+            Avisar no dia do vencimento
+          </label>
+          <button type="button" class="btn-ghost btn-sm" id="requestPushPermBtn">
+            📲 Notificação do aparelho
+          </button>
+        </div>
+      </div>
+
+      <div class="alert-footer-actions">
+        <button type="button" class="btn-gold" id="saveAlertConfigBtn" style="flex:1; min-height:42px;">
+          Salvar Agendamento
+        </button>
+        <button type="button" class="btn-ghost" id="snoozeTodayBtn" style="min-height:42px;">
+          Adiar hoje
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast">Conta atualizada!</div>
 
   <script id="app-data-store" type="application/json">{"selectedMonth":"2026-12","customCategories":[],"months":{"2026-12":{"salaries":{"Wecsley":0,"Bruna":0},"extraIncomes":[],"bills":[{"id":"114b6bbe-2e66-4e4e-baec-976757e02aec","name":"ALUGUEL APTO","category":"Moradia","amount":1850,"dueDate":"2026-12-25","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"d3a7cbc0-068a-43b3-ac52-f2abe499711d","name":"GEAP SAÚDE WECSLEY","category":"Saúde / Lazer","amount":613.56,"dueDate":"2026-12-10","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Bruna"},{"id":"91632f07-3c8d-4985-bbb8-d095fb79c880","name":"EMPRÉSTIMO ITANA (PARC 5)","category":"Empréstimo","amount":1517.85,"dueDate":"2026-12-01","paymentDate":"2026-12-16","status":"paid","method":"Pix","payer":"Wecsley"},{"id":"61ff8b2c-8736-4cae-a4a0-7d3dbe491aea","name":"CARTÃO NUBANK","category":"Outros","amount":2150,"dueDate":"2026-12-07","paymentDate":"2026-12-07","status":"paid","method":"Pix","payer":"Bruna"},{"id":"12f46850-0210-4a19-beef-5039da9b6e68","name":"NEOENERGIA","category":"Moradia","amount":192.19,"dueDate":"2026-12-03","paymentDate":"2026-12-16","status":"paid","method":"","payer":""},{"id":"c544b0a6-7ef4-46f7-a3f7-abb403ea4d75","name":"CARTÃO BB","category":"Outros","amount":1732.78,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"9d269f0e-1872-460f-b0c5-1c1b465a9f3d","name":"CONTA CEL WECSLEY","category":"Serviços / Assinaturas","amount":104.57,"dueDate":"2026-12-21","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"ccf031e2-b521-4652-9198-4a5966e4871c","name":"SEGURO CARRO - PARC 3","category":"Transporte","amount":113.85,"dueDate":"2026-12-28","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"3386cfb7-777c-4176-95cc-3a34f6379e3b","name":"GOOGLE ONE WECSLEY","category":"Serviços / Assinaturas","amount":49.99,"dueDate":"2026-12-24","paymentDate":"","status":"unpaid","method":"","payer":""},{"id":"teste-3-2026-12","name":"TESTE 3","category":"Outros","amount":0,"dueDate":"2026-12-10","paymentDate":"","status":"unpaid","method":"","payer":""}]}},"updatedAt":1797500000000}</script>
   <script>
     const STORAGE_KEY = "contas_casa_wecsley_bruna_v1";
     const GH_TOKEN_KEY = "contas_gh_token_v1";
+    const ALERT_CFG_KEY = "contas_alert_config_v1";
     const GH_OWNER = "wecsleyms-jpg";
     const GH_REPO = "CONTAS_WB";
     const GH_DATA_PATH = "dados.json";
@@ -1333,6 +1412,7 @@
     });
 
     let state = loadLocalState();
+    let alertConfig = loadAlertConfig();
     let statusFilter = "all";
     let payerFilter = "all";
     let categoryFilter = "all";
@@ -1344,6 +1424,20 @@
     const clearTokenBtn = document.getElementById("clearTokenBtn");
     const saveJsonTopBtn = document.getElementById("saveJsonTopBtn");
     const saveAllBtn = document.getElementById("saveAllBtn");
+
+    const openAlertsBtn = document.getElementById("openAlertsBtn");
+    const alertBadgeCountEl = document.getElementById("alertBadgeCount");
+    const dueAlertBackdrop = document.getElementById("dueAlertBackdrop");
+    const closeAlertsBtn = document.getElementById("closeAlertsBtn");
+    const alertBillsListEl = document.getElementById("alertBillsList");
+    const alertModalSubEl = document.getElementById("alertModalSub");
+    const alertTimeInput = document.getElementById("alertTimeInput");
+    const alertLeadDaysInput = document.getElementById("alertLeadDaysInput");
+    const alertCustomDateInput = document.getElementById("alertCustomDateInput");
+    const alertAutoDueToggle = document.getElementById("alertAutoDueToggle");
+    const requestPushPermBtn = document.getElementById("requestPushPermBtn");
+    const saveAlertConfigBtn = document.getElementById("saveAlertConfigBtn");
+    const snoozeTodayBtn = document.getElementById("snoozeTodayBtn");
 
     const monthPicker = document.getElementById("monthPicker");
     const repeatPrevBtn = document.getElementById("repeatPrevBtn");
@@ -1396,6 +1490,28 @@
 
     let lastDonutMetrics = { paid: 0, unpaid: 0, total: 0 };
 
+    function loadAlertConfig() {
+      const defaults = {
+        autoDue: true,
+        leadDays: 0,
+        scheduledTime: "08:00",
+        customDate: "",
+        snoozedDate: "",
+        lastShownKey: ""
+      };
+      try {
+        const raw = localStorage.getItem(ALERT_CFG_KEY);
+        if (!raw) return defaults;
+        return { ...defaults, ...JSON.parse(raw) };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    function saveAlertConfig() {
+      try { localStorage.setItem(ALERT_CFG_KEY, JSON.stringify(alertConfig)); } catch (e) {}
+    }
+
     try {
       const savedToken = localStorage.getItem(GH_TOKEN_KEY);
       if (savedToken) ghTokenInput.value = savedToken;
@@ -1434,6 +1550,15 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    function diffDaysISO(targetISO, todayISO) {
+      if (!targetISO) return 999;
+      const [ty, tm, td] = targetISO.split("-").map(Number);
+      const [oy, om, od] = todayISO.split("-").map(Number);
+      const tUtc = Date.UTC(ty, tm - 1, td);
+      const oUtc = Date.UTC(oy, om - 1, od);
+      return Math.round((tUtc - oUtc) / 86400000);
+    }
+
     function defaultDueDateForMonth(monthKey) {
       return `${monthKey}-10`;
     }
@@ -1447,9 +1572,7 @@
         const el = document.getElementById("app-data-store");
         if (!el || !el.textContent) return null;
         const parsed = JSON.parse(el.textContent.trim());
-        if (parsed && typeof parsed === "object") {
-          return parsed;
-        }
+        if (parsed && typeof parsed === "object") return parsed;
       } catch (e) {}
       return null;
     }
@@ -1477,7 +1600,6 @@
 
       const aTime = Number(aData.updatedAt) || 0;
       const bTime = Number(bData.updatedAt) || 0;
-
       const primary = bTime >= aTime ? bData : aData;
       const secondary = bTime >= aTime ? aData : bData;
 
@@ -1511,10 +1633,7 @@
       const merged = mergeStates(localData, embedded);
       if (!Array.isArray(merged.customCategories)) merged.customCategories = [];
 
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-      } catch (e) {}
-
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (e) {}
       return merged;
     }
 
@@ -1526,11 +1645,10 @@
         if (!remoteJson || typeof remoteJson !== "object") return null;
 
         state = mergeStates(state, remoteJson);
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         initCategories(billCategoryInput.value);
         render();
+        evaluateDueAlerts(false);
         return remoteJson;
       } catch (e) {
         return null;
@@ -1553,9 +1671,7 @@
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let bin = "";
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
       return btoa(bin);
     }
 
@@ -1693,6 +1809,180 @@
       showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
     }
 
+    function collectAlertBills() {
+      const todayISO = getTodayISO();
+      const leadDays = Number(alertConfig.leadDays) || 0;
+      const customDate = alertConfig.customDate || "";
+      const allMonths = Object.values(state.months || {});
+      const results = [];
+
+      for (const mData of allMonths) {
+        const bills = Array.isArray(mData?.bills) ? mData.bills : [];
+        for (const b of bills) {
+          if (b.status === "paid" || !b.dueDate) continue;
+          const diff = diffDaysISO(b.dueDate, todayISO);
+          const isToday = diff === 0;
+          const isPast = diff < 0;
+          const isUpcoming = diff > 0 && diff <= leadDays;
+          const isCustomMatch = customDate && b.dueDate === customDate;
+
+          if ((alertConfig.autoDue && (isToday || isPast)) || isUpcoming || isCustomMatch) {
+            results.push({
+              ...b,
+              diff,
+              kind: isToday ? "today" : isPast ? "overdue" : "upcoming"
+            });
+          }
+        }
+      }
+
+      results.sort((a, b) => (a.dueDate || "").localeCompare(b.dueDate || ""));
+      return results;
+    }
+
+    function syncAlertFormInputs() {
+      alertTimeInput.value = alertConfig.scheduledTime || "08:00";
+      alertLeadDaysInput.value = String(alertConfig.leadDays ?? 0);
+      alertCustomDateInput.value = alertConfig.customDate || "";
+      alertAutoDueToggle.checked = alertConfig.autoDue !== false;
+    }
+
+    function openAlertPopup(reasonText = "") {
+      syncAlertFormInputs();
+      const items = collectAlertBills();
+      const todayISO = getTodayISO();
+
+      if (reasonText) {
+        alertModalSubEl.textContent = reasonText;
+      } else if (items.length > 0) {
+        const todayCount = items.filter((i) => i.kind === "today").length;
+        const overdueCount = items.filter((i) => i.kind === "overdue").length;
+        alertModalSubEl.textContent = `Hoje (${formatDateBR(todayISO)}): ${todayCount} vencendo hoje • ${overdueCount} vencida(s) • ${items.length} no total.`;
+      } else {
+        alertModalSubEl.textContent = `Nenhuma conta pendente nos critérios atuais (${formatDateBR(todayISO)}).`;
+      }
+
+      if (!items.length) {
+        alertBillsListEl.innerHTML = `<div class="empty-msg">Nenhuma conta vencendo hoje ou no período programado.</div>`;
+      } else {
+        alertBillsListEl.innerHTML = items
+          .map((item) => {
+            const cls = item.kind === "today" ? "today-due" : item.kind === "upcoming" ? "upcoming-due" : "";
+            const label =
+              item.kind === "today"
+                ? "⚡ VENCE HOJE"
+                : item.kind === "overdue"
+                  ? "🚨 VENCIDA"
+                  : `⏳ Em ${item.diff} dia(s)`;
+            return `
+              <div class="alert-item ${cls}">
+                <div>
+                  <div class="alert-item-name">${escapeHtml(item.name)}</div>
+                  <div class="alert-item-meta">${label} • Venc: <strong>${formatDateBR(item.dueDate)}</strong> • ${formatBRL(item.amount)}</div>
+                </div>
+                <div class="alert-item-actions">
+                  <button type="button" class="btn-sm btn-paid-toggle" data-alert-pay="${item.id}">Pagar</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      dueAlertBackdrop.classList.add("open");
+    }
+
+    function triggerSystemNotification(items) {
+      if (!("Notification" in window) || Notification.permission !== "granted" || !items.length) return;
+      const first = items[0];
+      const body =
+        items.length === 1
+          ? `${first.name} (${formatBRL(first.amount)}) • Venc. ${formatDateBR(first.dueDate)}`
+          : `${items.length} contas pendentes. Ex: ${first.name} (${formatBRL(first.amount)})`;
+      try {
+        new Notification("Contas da Casa • Vencimento", { body });
+      } catch (e) {}
+    }
+
+    function evaluateDueAlerts(allowPopup = true) {
+      const items = collectAlertBills();
+      alertBadgeCountEl.textContent = String(items.length);
+
+      if (!allowPopup || !items.length) return;
+      const todayISO = getTodayISO();
+      if (alertConfig.snoozedDate === todayISO) return;
+
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const sched = alertConfig.scheduledTime || "08:00";
+      const hasTodayOrOverdue = items.some((i) => i.kind === "today" || i.kind === "overdue");
+      const timeReached = hhmm >= sched;
+      const key = `${todayISO}-${sched}-${items.map((i) => i.id).join(",")}`;
+
+      if ((hasTodayOrOverdue || timeReached) && alertConfig.lastShownKey !== key) {
+        alertConfig.lastShownKey = key;
+        saveAlertConfig();
+        openAlertPopup(
+          hasTodayOrOverdue
+            ? `Aviso automático: há contas vencendo hoje ou vencidas (${sched}).`
+            : `Aviso programado para ${sched}.`
+        );
+        triggerSystemNotification(items);
+      }
+    }
+
+    openAlertsBtn.addEventListener("click", () => openAlertPopup("Visualização manual de alertas e agendamento."));
+    closeAlertsBtn.addEventListener("click", () => dueAlertBackdrop.classList.remove("open"));
+    dueAlertBackdrop.addEventListener("click", (e) => {
+      if (e.target === dueAlertBackdrop) dueAlertBackdrop.classList.remove("open");
+    });
+
+    requestPushPermBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        showToast("Este navegador não suporta notificação nativa.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      showToast(perm === "granted" ? "Notificações ativadas no aparelho!" : "Permissão não concedida.");
+    });
+
+    saveAlertConfigBtn.addEventListener("click", () => {
+      alertConfig.scheduledTime = alertTimeInput.value || "08:00";
+      alertConfig.leadDays = Number(alertLeadDaysInput.value) || 0;
+      alertConfig.customDate = alertCustomDateInput.value || "";
+      alertConfig.autoDue = alertAutoDueToggle.checked;
+      alertConfig.snoozedDate = "";
+      alertConfig.lastShownKey = "";
+      saveAlertConfig();
+      evaluateDueAlerts(false);
+      showToast(`Pop-up programado para ${alertConfig.scheduledTime}!`);
+    });
+
+    snoozeTodayBtn.addEventListener("click", () => {
+      alertConfig.snoozedDate = getTodayISO();
+      saveAlertConfig();
+      dueAlertBackdrop.classList.remove("open");
+      showToast("Alertas adiados por hoje.");
+    });
+
+    alertBillsListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-alert-pay]");
+      if (!btn) return;
+      const id = btn.dataset.alertPay;
+      for (const mData of Object.values(state.months || {})) {
+        const bill = (mData?.bills || []).find((b) => b.id === id);
+        if (bill) {
+          bill.status = "paid";
+          bill.paymentDate = getTodayISO();
+          saveState();
+          render();
+          openAlertPopup("Conta marcada como paga!");
+          showToast(`"${bill.name}" paga!`);
+          break;
+        }
+      }
+    });
+
     function createCustomCategoryPrompt() {
       const typed = window.prompt("Nome da nova categoria (ex: Mercado, Farmácia, Filho, Avulsos):");
       if (!typed) return;
@@ -1750,10 +2040,7 @@
 
     categoryFilterGroupEl.addEventListener("click", (e) => {
       const addCatBtn = e.target.closest("[data-create-category]");
-      if (addCatBtn) {
-        createCustomCategoryPrompt();
-        return;
-      }
+      if (addCatBtn) { createCustomCategoryPrompt(); return; }
       const btn = e.target.closest("[data-cat-filter]");
       if (!btn) return;
       categoryFilter = btn.dataset.catFilter;
@@ -1777,10 +2064,7 @@
 
     function formatFieldAsCurrency(inputEl) {
       let val = inputEl.value.replace(/\D/g, "");
-      if (!val) {
-        inputEl.value = "";
-        return;
-      }
+      if (!val) { inputEl.value = ""; return; }
       let number = parseFloat(val) / 100;
       inputEl.value = number.toLocaleString("pt-BR", {
         style: "currency",
@@ -1799,9 +2083,7 @@
         handleSalaryChange();
       });
       inputEl.addEventListener("blur", () => {
-        if (parseMoneyInput(inputEl.value) === 0) {
-          inputEl.value = "";
-        }
+        if (parseMoneyInput(inputEl.value) === 0) inputEl.value = "";
       });
     }
 
@@ -1849,13 +2131,8 @@
         const data = ensureMonthData(state.selectedMonth);
         const b = data.bills.find((x) => x.id === id);
         if (!b) return;
-        if (b.status === "paid") {
-          b.status = "unpaid";
-          b.paymentDate = "";
-        } else {
-          b.status = "paid";
-          if (!b.paymentDate) b.paymentDate = getTodayISO();
-        }
+        if (b.status === "paid") { b.status = "unpaid"; b.paymentDate = ""; }
+        else { b.status = "paid"; if (!b.paymentDate) b.paymentDate = getTodayISO(); }
         saveState();
         render();
         showToast(b.status === "paid" ? `"${b.name}" paga!` : `"${b.name}" marcada como não paga.`);
@@ -1917,9 +2194,7 @@
       }
 
       const curr = ensureMonthData(state.selectedMonth);
-      if (curr.bills.length > 0 && !confirm(`Já há contas em ${state.selectedMonth}. Adicionar as de ${prevKey}?`)) {
-        return;
-      }
+      if (curr.bills.length > 0 && !confirm(`Já há contas em ${state.selectedMonth}. Adicionar as de ${prevKey}?`)) return;
 
       if (prevData.salaries) {
         curr.salaries.Wecsley = Number(prevData.salaries.Wecsley) || 0;
@@ -1959,16 +2234,11 @@
       const desc = extraDescInput.value.trim() || "Renda Adicional";
       const amount = parseMoneyInput(extraAmountInput.value);
       const person = extraPersonInput.value || "Casal";
-      if (!(amount > 0)) {
-        showToast("Digite um valor válido.");
-        return;
-      }
+      if (!(amount > 0)) { showToast("Digite um valor válido."); return; }
       const data = ensureMonthData(state.selectedMonth);
       data.extraIncomes.push({
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-        desc,
-        amount,
-        person
+        desc, amount, person
       });
       extraDescInput.value = "";
       extraAmountInput.value = "";
@@ -1993,11 +2263,8 @@
     }
 
     billStatusInput.addEventListener("change", () => {
-      if (billStatusInput.value === "paid" && !billPaymentDateInput.value) {
-        billPaymentDateInput.value = getTodayISO();
-      } else if (billStatusInput.value === "unpaid") {
-        billPaymentDateInput.value = "";
-      }
+      if (billStatusInput.value === "paid" && !billPaymentDateInput.value) billPaymentDateInput.value = getTodayISO();
+      else if (billStatusInput.value === "unpaid") billPaymentDateInput.value = "";
     });
 
     billForm.addEventListener("submit", (e) => {
@@ -2076,7 +2343,6 @@
       heroDonutPaidLeg.textContent = `Pago ${pctDisplay}%`;
       heroDonutUnpaidLeg.textContent = `Falta ${unpaidPct}%`;
 
-      // Anel interno decorativo
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, outerR - thickness - 5, 0, Math.PI * 2);
@@ -2086,7 +2352,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Trilha base (Falta / Vermelho neon suave)
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, outerR - thickness / 2, 0, Math.PI * 2);
@@ -2095,7 +2360,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Arco de Pago com gradiente e glow
       if (pct > 0) {
         const startAngle = -Math.PI / 2;
         const endAngle = startAngle + pct * Math.PI * 2;
@@ -2160,12 +2424,8 @@
         .join("");
 
       document.querySelectorAll(".chart-col-item").forEach((item) => {
-        item.addEventListener("touchstart", () => {
-          item.classList.add("active-touch");
-        });
-        item.addEventListener("touchend", () => {
-          setTimeout(() => item.classList.remove("active-touch"), 300);
-        });
+        item.addEventListener("touchstart", () => item.classList.add("active-touch"));
+        item.addEventListener("touchend", () => setTimeout(() => item.classList.remove("active-touch"), 300));
         item.addEventListener("click", () => {
           const catName = item.getAttribute("data-cat");
           categoryFilter = catName;
@@ -2198,9 +2458,7 @@
       const heads = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
       let html = heads.map((h) => `<div class="cal-head">${h}</div>`).join("");
 
-      for (let i = 0; i < firstWeekday; i++) {
-        html += `<div class="cal-cell empty"></div>`;
-      }
+      for (let i = 0; i < firstWeekday; i++) html += `<div class="cal-cell empty"></div>`;
 
       for (let day = 1; day <= totalDays; day++) {
         const iso = `${monthKey}-${String(day).padStart(2, "0")}`;
@@ -2227,9 +2485,7 @@
       }
 
       const trailing = (7 - ((firstWeekday + totalDays) % 7)) % 7;
-      for (let i = 0; i < trailing; i++) {
-        html += `<div class="cal-cell empty"></div>`;
-      }
+      for (let i = 0; i < trailing; i++) html += `<div class="cal-cell empty"></div>`;
 
       monthCalendarEl.innerHTML = html;
     }
@@ -2391,11 +2647,15 @@
           `;
         })
         .join("");
+
+      alertBadgeCountEl.textContent = String(collectAlertBills().length);
     }
 
     initCategories();
     billDueDateInput.value = defaultDueDateForMonth(state.selectedMonth);
     render();
+    evaluateDueAlerts(true);
+    setInterval(() => evaluateDueAlerts(true), 60000);
     fetchRemoteDadosJson();
   </script>
 </body></html>
